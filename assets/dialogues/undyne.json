@@ -1,0 +1,1910 @@
+[
+    {
+        "face": "undyne_0",
+        "text": [
+            {
+                "text": "* My favorite thing\n  about winter?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* It's gotta be winter\n  sports!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_0",
+        "text": [
+            {
+                "text": "* Snow wrestling, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "now\n  baseball, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "now\n  football, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd of"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_0",
+        "text": [
+            {
+                "text": "  baseball, snow\n  football, and of\n",
+                "wait": 0
+            },
+            {
+                "text": "  course"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_encourage",
+        "text": [
+            {
+                "text": "* Snow hockey!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "* The last match we all\n  played was\n  UNFORGETTABLE!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* Me, "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": "sgore, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd Sans\n  versus Alphys, "
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "oriel,\n  "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd Papyrus!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* Action! "
+            },
+            {
+                "text": "B",
+                "wait": 10
+            },
+            {
+                "text": "etrayal!\n  "
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "eamwork! "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "t could\n  have been a movie!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "mettaton_1_8",
+        "text": [
+            {
+                "text": "* Hmmm... "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": " disaster\n  movie, "
+            },
+            {
+                "text": "m",
+                "wait": 10
+            },
+            {
+                "text": "aybe."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* Hey, "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "hat the heck are\n  you doing in my\n  monologue!?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "mettaton_1_3",
+        "text": [
+            {
+                "text": "* I was the referee,\n  "
+            },
+            {
+                "text": "d",
+                "wait": 10
+            },
+            {
+                "text": "arling."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "undyne_5",
+        "text": [
+            {
+                "text": "* Ref!? "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": "ll you did is\n  sit on the side in a\n  super tall chair,"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* Taking selfies with\n  giant sunglasses on!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "mettaton_1_5",
+        "text": [
+            {
+                "text": "* I can't help that the\n  sun sparkling off the\n  ice highlights my"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_5",
+        "text": [
+            {
+                "text": "  sun sparkling off the\n  ice highlights my\n",
+                "wait": 0
+            },
+            {
+                "text": "  natural beauty..."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "undyne_5",
+        "text": [
+            {
+                "text": "* (Natural?)"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* Anyway, "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "t was a great\n  match! "
+            },
+            {
+                "text": "E",
+                "wait": 10
+            },
+            {
+                "text": "veryone had a\n  blast!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "mettaton_defeated_7",
+        "text": [
+            {
+                "text": "* Alphys was running\n  from you and yelling\n  the whole time."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* You've gotta tackle\n  the person with the\n  puck!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "mettaton_defeated_8",
+        "text": [
+            {
+                "text": "* ... which got\n  accidentally stuck to\n  her stick from the"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_8",
+        "text": [
+            {
+                "text": "  accidentally stuck to\n  her stick from the\n",
+                "wait": 0
+            },
+            {
+                "text": "  cold?"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "undyne_9_2",
+        "text": [
+            {
+                "text": "* Uhh... "
+            },
+            {
+                "text": "r",
+                "wait": 10
+            },
+            {
+                "text": "eally? "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "\n  thought she was just\n  playing really well."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9_2",
+        "text": [
+            {
+                "text": "  thought she was just\n  playing really well.\n",
+                "wait": 0
+            },
+            {
+                "text": "  Hahaha."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "mettaton_defeated_4",
+        "text": [
+            {
+                "text": "* Bursting from the ice\n  like a shark didn't\n  help her either."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* LOOK, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " WANTED her on\n  my team, "
+            },
+            {
+                "text": "b",
+                "wait": 10
+            },
+            {
+                "text": "ut Papyrus\n  chose her first!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "papyrus_laugh",
+        "text": [
+            {
+                "text": "DON'T WORRY\nALPHYS, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " WON'T\nLET YOU GET"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_laugh",
+        "text": [
+            {
+                "text": "ALPHYS, I WON'T\nLET YOU GET\n",
+                "wait": 0
+            },
+            {
+                "text": "PICKED LAST!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* I was going to pick\n  her, "
+            },
+            {
+                "text": "P",
+                "wait": 10
+            },
+            {
+                "text": "apyrus!! "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " was\n  going to!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* Speaking of Papyrus,\n  "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "e was on me the whole\n  match!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9_2",
+        "text": [
+            {
+                "text": "* Almost, "
+            },
+            {
+                "text": "l",
+                "wait": 10
+            },
+            {
+                "text": "iterally."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* He kept tackling me\n  the whole time!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* But, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "h, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "e put on so\n  much protective gear,"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "* He'd just bounce off\n  me with a noise like a\n  squeaky toy!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* When he did get the\n  puck, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "e'd just pass\n  it back to Alphys..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_5",
+        "text": [
+            {
+                "text": "* Except for once, "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "hen\n  he passed it to Sans,"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* Because he forgot they\n  weren't on the same\n  team."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* ... Sans gave it back\n  though."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* Sans!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_5",
+        "text": [
+            {
+                "text": "* That's right, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " was\n  playing with a\n  handicap, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "oo, "
+            },
+            {
+                "text": "y",
+                "wait": 10
+            },
+            {
+                "text": "ou"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_5",
+        "text": [
+            {
+                "text": "  playing with a\n  handicap, too, you\n",
+                "wait": 0
+            },
+            {
+                "text": "  know!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* My teammates were\n  BARELY playing!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* Toriel and Sans just\n  stood at the center of\n  the ice,"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* Slapping their hockey\n  sticks together over\n  and over and saying"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "  sticks together over\n  and over and saying\n",
+                "wait": 0
+            },
+            {
+                "text": "  stuff like,"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "* \"Is this how you play?\n  "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "s this how you play?\""
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* While pretending not\n  to understand the\n  rules."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* Meanwhile, "
+            },
+            {
+                "text": "m",
+                "wait": 10
+            },
+            {
+                "text": "y other\n  teammate, "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": "sgore..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9_2",
+        "text": [
+            {
+                "text": "... ended up falling\n  into a fishing hole in\n  the ice,"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* Getting his, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "h, "
+            },
+            {
+                "text": "l",
+                "wait": 10
+            },
+            {
+                "text": "egs\n  stuck inside!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* I was, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "hh, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "o into\n  the game, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " didn't\n  notice, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd he, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "hh..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9_2",
+        "text": [
+            {
+                "text": "* Didn't really say\n  anything, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "o..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "* Anyway, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " eventually\n  pulled him out!!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_4",
+        "text": [
+            {
+                "text": "* ... only to discover\n  \"some king\" had been\n  written on his behind"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_4",
+        "text": [
+            {
+                "text": "  \"some king\" had been\n  written on his behind\n",
+                "wait": 0
+            },
+            {
+                "text": "  in magic marker...?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* Eventually, "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": "lphs got\n  a headache and had to\n  take a break..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "mettaton_1_8",
+        "text": [
+            {
+                "text": "* (To watch Mew Mew's\n  virtual streamer\n  event...)"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "undyne_0",
+        "text": [
+            {
+                "text": "* So I decided to swap\n  the teams around to\n  something more fair"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_dialogue_only_face_1",
+        "text": [
+            {
+                "text": "* EVERYONE against ME!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "* They agreed!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "papyrus_evil",
+        "text": [
+            {
+                "text": "WE WILL NOT LOSE,\nUNDYNE!!\nWE'LL SHOW YOU"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_evil",
+        "text": [
+            {
+                "text": "WE'LL SHOW YOU\n",
+                "wait": 0
+            },
+            {
+                "text": "THE POWER OF LOVE\nAND HOCKEY!!!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "undyne_0",
+        "text": [
+            {
+                "text": "* Papyrus rallied his\n  team together for a\n  huddle to discuss"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_0",
+        "text": [
+            {
+                "text": "  team together for a\n  huddle to discuss\n",
+                "wait": 0
+            },
+            {
+                "text": "  strategies!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* ... or so they\n  thought!! "
+            },
+            {
+                "text": "H",
+                "wait": 10
+            },
+            {
+                "text": "a!! "
+            },
+            {
+                "text": "Y",
+                "wait": 10
+            },
+            {
+                "text": "ou\n  left yourselves wide"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "  thought!! Ha!! You\n  left yourselves wide\n",
+                "wait": 0
+            },
+            {
+                "text": "  open!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_3",
+        "text": [
+            {
+                "text": "* I knocked everyone\n  down like bowling pins\n  and scored repeatedly!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* The game timer reached\n  the three-quarters\n  point in a flash!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_3",
+        "text": [
+            {
+                "text": "* HAHAHA!!! "
+            },
+            {
+                "text": "7",
+                "wait": 10
+            },
+            {
+                "text": "7 points to\n  0!!  "
+            },
+            {
+                "text": "Y",
+                "wait": 10
+            },
+            {
+                "text": "ou thought you\n  could WIN!?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "* I laughed in\n  everyone's face\n  individually while"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "  everyone's face\n  individually while\n",
+                "wait": 0
+            },
+            {
+                "text": "  flexing!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* Then... "
+            },
+            {
+                "text": "P",
+                "wait": 10
+            },
+            {
+                "text": "apyrus...\n  "
+            },
+            {
+                "text": "l",
+                "wait": 10
+            },
+            {
+                "text": "ooked... "
+            },
+            {
+                "text": "d",
+                "wait": 10
+            },
+            {
+                "text": "ejected."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "papyrus_dejected",
+        "text": [
+            {
+                "text": "*THE POWER OF\nLOVE... "
+            },
+            {
+                "text": "W",
+                "wait": 10
+            },
+            {
+                "text": "ASN'T\nENOUGH...?*"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* D... "
+            },
+            {
+                "text": "d",
+                "wait": 10
+            },
+            {
+                "text": "amn it!\n"
+            },
+            {
+                "text": "*",
+                "wait": 10
+            },
+            {
+                "text": " Papyrus!! "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "... "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " went\n  too far!!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_7",
+        "text": [
+            {
+                "text": "* I was about to\n  apologize to him..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* When suddenly, "
+            },
+            {
+                "text": "S",
+                "wait": 10
+            },
+            {
+                "text": "ans\n  scored a goal behind\n  me!?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_5",
+        "text": [
+            {
+                "text": "* Then he went over to\n  Alphys, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "umming,"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* And did some kind\n  of... "
+            },
+            {
+                "text": "f",
+                "wait": 10
+            },
+            {
+                "text": "inger-pointy\n  arm-crossy dance?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9_2",
+        "text": [
+            {
+                "text": "* Alphys pushed him away\n  and told him to stop\n  being \"cringe"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9_2",
+        "text": [
+            {
+                "text": "  and told him to stop\n  being \"cringe\n",
+                "wait": 0
+            },
+            {
+                "text": "  culture\"..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_0",
+        "text": [
+            {
+                "text": "* Then, "
+            },
+            {
+                "text": "P",
+                "wait": 10
+            },
+            {
+                "text": "apyrus had the\n  puck!! "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " was gonna\n  steal it, "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "hen..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* Toriel tackled me from\n  the side, "
+            },
+            {
+                "text": "l",
+                "wait": 10
+            },
+            {
+                "text": "etting him\n  score!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* Y... "
+            },
+            {
+                "text": "y",
+                "wait": 10
+            },
+            {
+                "text": "ou've got guts,\n  "
+            },
+            {
+                "text": "o",
+                "wait": 10
+            },
+            {
+                "text": "ld lady!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "* (Though, "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "t wasn't too\n  bad being pinned by\n  something so fluffy!)"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* And so it kept going!!\n  "
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "oriel tackling, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "he\n  puck suddenly"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "  Toriel tackling, the\n  puck suddenly\n",
+                "wait": 0
+            },
+            {
+                "text": "  disappearing,"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_5",
+        "text": [
+            {
+                "text": "* Papyrus scoring, "
+            },
+            {
+                "text": "S",
+                "wait": 10
+            },
+            {
+                "text": "ans\n  dancing, "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": "lphys and\n  Asgore watching"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_5",
+        "text": [
+            {
+                "text": "  dancing, Alphys and\n  Asgore watching\n",
+                "wait": 0
+            },
+            {
+                "text": "  videos..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* W-wait, "
+            },
+            {
+                "text": "e",
+                "wait": 10
+            },
+            {
+                "text": "ven Alphys\n  scored at one point!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* ALPHYS, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " THOUGHT YOU\n  WEREN'T PLAYING!!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "alphys_17",
+        "text": [
+            {
+                "text": "* Eheh... "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "... "
+            },
+            {
+                "text": "j",
+                "wait": 10
+            },
+            {
+                "text": "ust\n  wanted to know what it\n  felt like..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "undyne_0",
+        "text": [
+            {
+                "text": "* Finally, "
+            },
+            {
+                "text": "o",
+                "wait": 10
+            },
+            {
+                "text": "nly a few\n  minutes left in the\n  match!!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "* 100 to 99!! "
+            },
+            {
+                "text": "B",
+                "wait": 10
+            },
+            {
+                "text": "ite your\n  nails!!! "
+            },
+            {
+                "text": "B",
+                "wait": 10
+            },
+            {
+                "text": "ite your\n  fins!!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* It was all down to\n  THIS, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "s we squared\n  off on the ice!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_dialogue_only_face_2",
+        "text": [
+            {
+                "text": "* Then, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": " little white\n  dog showed up."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* AND STOLE THE PUCK!!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* Nobody could catch the\n  damn little thing!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_1",
+        "text": [
+            {
+                "text": "* It ended up running in\n  circles,"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* Jittering in and out\n  of the goal, racking\n  up hundreds of points!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_dialogue_only_face_2",
+        "text": [
+            {
+                "text": "* Eventually, "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "t dropped\n  the puck in front of\n  Papyrus, "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "agging its"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_dialogue_only_face_2",
+        "text": [
+            {
+                "text": "  the puck in front of\n  Papyrus, wagging its\n",
+                "wait": 0
+            },
+            {
+                "text": "  tail..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "* And I SMASHED it into\n  the sky!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9_2",
+        "text": [
+            {
+                "text": "* The puck, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " mean."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_0",
+        "text": [
+            {
+                "text": "* The dog jumped after\n  it, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "p into the light\n  of the sun..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9_2",
+        "text": [
+            {
+                "text": "* ... and never came\n  down.\n"
+            },
+            {
+                "text": "*",
+                "wait": 10
+            },
+            {
+                "text": " ..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_0",
+        "text": [
+            {
+                "text": "* Our final score...?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "* 100 to 99 to 255."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_8",
+        "text": [
+            {
+                "text": "* Winner: Dog!"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* HOW DOES THAT COUNT!?!?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* So nobody won!?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* What the hell was the\n  point of all that\n  struggle!?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_7",
+        "text": [
+            {
+                "text": "* Everything seemed\n  lost..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_4",
+        "text": [
+            {
+                "text": "* Until Toriel took out\n  a thermos,"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* And poured everyone\n  some warm alphabet\n  soup."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* You KNOW, "
+            },
+            {
+                "text": "r",
+                "wait": 10
+            },
+            {
+                "text": "elaxing on\n  a snowy blanket next\n  to the heater,"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "  to the heater,\n",
+                "wait": 0
+            },
+            {
+                "text": "* Drinking homemade soup\n  together after a tough"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* Drinking homemade soup\n  together after a tough\n",
+                "wait": 0
+            },
+            {
+                "text": "  match..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_encourage",
+        "text": [
+            {
+                "text": "* Kinda makes you feel\n  like EVERYONE's a\n  winner, "
+            },
+            {
+                "text": "r",
+                "wait": 10
+            },
+            {
+                "text": "ight?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_encourage",
+        "text": [
+            {
+                "text": "  like EVERYONE's a\n  winner, right?\n",
+                "wait": 0
+            },
+            {
+                "text": "* ..."
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "* HAHA!! "
+            },
+            {
+                "text": "P",
+                "wait": 10
+            },
+            {
+                "text": "SYCHE!! "
+            },
+            {
+                "text": "S",
+                "wait": 10
+            },
+            {
+                "text": "crew\n  that dog!! "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " WON!! "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "\n  totally won!!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "mettaton_defeated_8",
+        "text": [
+            {
+                "text": "* (Did you just call me\n  \"the heater\"?)"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* oh... "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": " drank some\n  too..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* even though it passed\n  through me... "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "t was a\n  little warm..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* ... but, "
+            },
+            {
+                "text": "b",
+                "wait": 10
+            },
+            {
+                "text": "est of all..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* there was a special\n  message at the bottom\n  of the alphabet soup"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* one that made me...\n  "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "ear up"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* it was the lyrics to\n  my favorite holiday\n  song"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* \"oooooooooooooooo\""
+            }
+        ],
+        "sounds": "generic_textbox"
+    }
+]

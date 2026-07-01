@@ -1,0 +1,461 @@
+[
+    {
+        "face": "flowey",
+        "face_fixed": true,
+        "text": [
+            {
+                "text": "* (Is this for real? "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": "\n  boss monster? "
+            },
+            {
+                "text": "B",
+                "wait": 10
+            },
+            {
+                "text": "ut they\n  don't break out of"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "flowey",
+        "face_fixed": true,
+        "text": [
+            {
+                "text": "  boss monster? But they\n  don't break out of\n",
+                "wait": 0
+            },
+            {
+                "text": "  golden flower seeds!)"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "flowey",
+        "face_fixed": true,
+        "text": [
+            {
+                "text": "* (I cannot take care of\n  this. I will be a\n  terrible father.)"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "flowey",
+        "face_fixed": true,
+        "text": [
+            {
+                "text": "* (Though his\n  grandparents could...)"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "text": [
+            {
+                "text": "Video call ",
+                "wait": 0
+            },
+            {
+                "text": ">",
+                "wait": 10
+            },
+            {
+                "text": " Phone number\n",
+                "wait": 0
+            },
+            {
+                "text": "6",
+                "wait": 10
+            },
+            {
+                "text": "1855591911",
+                "wait": 5
+            },
+            {
+                "text": " [Contact: Frisk]\n",
+                "wait": 0
+            },
+            {
+                "text": "Call",
+                "color": "#FFFF00",
+                "wait": 0
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "text": [
+            {
+                "text": "* Ring..."
+            }
+        ],
+        "sounds": "generic_textbox",
+        "phone_sound": true
+    },
+    {
+        "face": "flowey_nice",
+        "text": [
+            {
+                "text": "* Frisk! "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "t's me! "
+            },
+            {
+                "text": "F",
+                "wait": 10
+            },
+            {
+                "text": "lowey!"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "* Hi Flowey!"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "* Why are you calling me\n  after you told me to\n  forget about you?"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "* What makes you come\n  crawling back?"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "* It's okay, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " can help."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "* See that guy?"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "* I and Mom paid a\n  security team to block\n  random people from"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "  random people from\n",
+                "wait": 0
+            },
+            {
+                "text": "  entering Mt. Ebott\n  through any of the"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "  through any of the\n",
+                "wait": 0
+            },
+            {
+                "text": "  three entrances, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "o how\n  did he make it in?"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "* He didn't cross any of\n  them. "
+            },
+            {
+                "text": "H"
+            },
+            {
+                "text": "e was born here."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "* Is there some Dreemurr\n  family business I have\n  not been told about?"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "* Uhh... yeah?\n"
+            },
+            {
+                "text": "*",
+                "wait": 10
+            },
+            {
+                "text": " If I still count as\n  Asriel?"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "* Then explain his\n  presence."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "flowey_nice",
+        "text": [
+            {
+                "text": "* I wanted to make more\n  flowers. "
+            },
+            {
+                "text": "I"
+            },
+            {
+                "text": "t's only\n  natural for a flower."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "* Why is there not some\n  \"smaller Flowey?\" or\n  a normal small flower?"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "* No idea. "
+            },
+            {
+                "text": "P"
+            },
+            {
+                "text": "robably\n  something to do with\n  the dust?"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "* And so I am an\n  accidental father."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_sassy",
+        "text": [
+            {
+                "text": "* Which is great. "
+            },
+            {
+                "text": "J",
+                "wait": 10
+            },
+            {
+                "text": "UST\n  great. "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " still have no\n  soul, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "o I can't love."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_pissed",
+        "text": [
+            {
+                "text": "* Not even for my own\n  son."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "* What have you done with\n  him?"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "* Trying to take care of\n  him, "
+            },
+            {
+                "text": "b",
+                "wait": 10
+            },
+            {
+                "text": "ut I know this\n  will not end well."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "* Which is why I called\n  you."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "* I know I said I would\n  never come up to the\n  surface, but it's not"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "  surface, but it's not\n",
+                "wait": 0
+            },
+            {
+                "text": "  fair to force a kid to\n  stay down just because"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "  fair to force a kid to\n  stay down just because\n",
+                "wait": 0
+            },
+            {
+                "text": "  I was super evil."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "* So I want out."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "* Before I let you out,\n  what is his name? "
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "flowey",
+        "text": [
+            {
+                "text": "* Asriel Jr."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "frisk",
+        "text": [
+            {
+                "text": "* I should probably\n  escort you personally."
+            }
+        ],
+        "sounds": "generic_textbox"
+    }
+]

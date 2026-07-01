@@ -1,0 +1,416 @@
+[
+    {
+        "face": "sans",
+        "text": [
+            {
+                "text": "* winter's cool, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "uh?"
+            }
+        ],
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* well, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "hat's putting\n  it mildly."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans",
+        "text": [
+            {
+                "text": "* this winter, "
+            },
+            {
+                "text": "p",
+                "wait": 10
+            },
+            {
+                "text": "apyrus\n  threw a holiday party\n  for everyone."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* he pretty much set up\n  everything himself."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_wink",
+        "text": [
+            {
+                "text": "* honestly, "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "'m pretty\n  proud of him."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans",
+        "text": [
+            {
+                "text": "* all i helped him with\n  was de-boning the food."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* so i removed the bones\n  put in the uh, "
+            },
+            {
+                "text": "c",
+                "wait": 10
+            },
+            {
+                "text": "ake,"
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans",
+        "text": [
+            {
+                "text": "* the salsa,"
+            }
+        ],
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* the guac dip,"
+            }
+        ],
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* the punch, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "he..."
+            }
+        ],
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans",
+        "text": [
+            {
+                "text": "* oh, "
+            },
+            {
+                "text": "y",
+                "wait": 10
+            },
+            {
+                "text": "eah, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "e even made\n  a, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "h, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": " \"welcoming\n  puzzle\" for the party."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans",
+        "text": [
+            {
+                "text": "* a giant labyrinth made\n  of ice, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "now, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd\n  musical ornaments,"
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* \"to baffle and\n  confound his friends\n  with holiday cheer.\""
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans",
+        "text": [
+            {
+                "text": "* you, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "h, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "ad to get\n  through it to get to\n  the front door."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* think asgore got lost\n  in there for a while."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans",
+        "text": [
+            {
+                "text": "* undyne had to go save\n  him."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* she found him huddled\n  around a home-made\n  fire,"
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_2",
+        "text": [
+            {
+                "text": "* eating a fruitcake\n  like it was an mre."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* uh..."
+            }
+        ],
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_wink",
+        "text": [
+            {
+                "text": "* think everyone else\n  kinda came through the\n  back door."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_wink",
+        "text": [
+            {
+                "text": "* not gonna lie. "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "he\n  party was kinda a mess."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans",
+        "text": [
+            {
+                "text": "* ... but y'know, "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "sn't\n  that nice?"
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* startin' something's\n  half the deal."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans",
+        "text": [
+            {
+                "text": "* nothing happens if you\n  don't reach for the\n  stars."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* or, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "t least, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "hat's\n  what he's always\n  saying, "
+            },
+            {
+                "text": "c",
+                "wait": 10
+            },
+            {
+                "text": "onstantly,"
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_wink",
+        "text": [
+            {
+                "text": "* trying to wash his\n  hands in his giant\n  sink."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    }
+]

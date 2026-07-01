@@ -1,0 +1,42 @@
+[
+    {
+        "text": [
+            {
+                "text": "Only dialogues marked\n"
+            },
+            {
+                "text": "\"(Official)\"",
+                "color": "#FFFF00"
+            },
+            {
+                "text": " are written by Toby\nFox. Everything else is"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "text": [
+            {
+                "text": "\"(Official)\"",
+                "color": "#FFFF00",
+                "wait": 0
+            },
+            {
+                "text": " are written by Toby\nFox. Everything else is\n",
+                "wait": 0
+            },
+            {
+                "text": "fanfiction written by me."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "text": [
+            {
+                "text": "Each one is separate and takes\nplace in a different universe."
+            }
+        ],
+        "sounds": "generic_textbox"
+    }
+]

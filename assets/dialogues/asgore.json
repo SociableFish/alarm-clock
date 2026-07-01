@@ -1,0 +1,1340 @@
+[
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* I like Santa Claus."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_closed",
+        "text": [
+            {
+                "text": "* He's a nice old man\n  that never changes."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* No matter how cruel\n  everything gets, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "e\n  laughs, "
+            },
+            {
+                "text": "c",
+                "wait": 10
+            },
+            {
+                "text": "almly..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_partially_open",
+        "text": [
+            {
+                "text": "* And comforts the\n  people of the world."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_4",
+        "text": [
+            {
+                "text": "* Don't you think he's a\n  bit like a \"super\"\n  hero?"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* To tell you the truth,\n  "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " was never an\n  excellent leader."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_4",
+        "text": [
+            {
+                "text": "* But, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " think I might\n  be a nice Santa Claus."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_4",
+        "text": [
+            {
+                "text": "* Hohoho!!!"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_3",
+        "text": [
+            {
+                "text": "* ... though, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " cannot\n  fit inside the chimney."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_dialogue_only_face_1",
+        "text": [
+            {
+                "text": "* Last time I tried, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "\n  just got stuck..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* They ended up drawing\n  a face on my behind..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* Gee whillikers!"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* Rudy... "
+            },
+            {
+                "text": "l",
+                "wait": 10
+            },
+            {
+                "text": "oved the\n  holidays, "
+            },
+            {
+                "text": "y",
+                "wait": 10
+            },
+            {
+                "text": "ou know."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_closed",
+        "text": [
+            {
+                "text": "* Around that time of\n  year..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_closed",
+        "text": [
+            {
+                "text": "* He'd put on his\n  glowing red nose..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_closed",
+        "text": [
+            {
+                "text": "* And we'd walk into the\n  night together,\n"
+            },
+            {
+                "text": "*",
+                "wait": 10
+            },
+            {
+                "text": " Placing presents side"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_closed",
+        "text": [
+            {
+                "text": "  night together,\n* Placing presents side\n",
+                "wait": 0
+            },
+            {
+                "text": "  by side in the snow."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_3",
+        "text": [
+            {
+                "text": "* ..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_partially_open",
+        "text": [
+            {
+                "text": "* I was... "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "is Santa."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_closed",
+        "text": [
+            {
+                "text": "* He was..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_partially_open",
+        "text": [
+            {
+                "text": "* My Rudolph."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* I can still hear him\n  tapping on his\n  doorframe saying,"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* \"Don't forget the\n  mistletoe, "
+            },
+            {
+                "text": "b",
+                "wait": 10
+            },
+            {
+                "text": "ig guy!\""
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* As I walk into his\n  Snowdin cottage,"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_partially_open",
+        "text": [
+            {
+                "text": "* With a warm slice of\n  fruitcake on the table.\n"
+            },
+            {
+                "text": "*",
+                "wait": 10
+            },
+            {
+                "text": " His youngest daughter"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_partially_open",
+        "text": [
+            {
+                "text": "* His youngest daughter\n",
+                "wait": 0
+            },
+            {
+                "text": "  peeking shyly from\n  around the corner..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* For a little while, "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "t\n  was like..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_dialogue_only_face_2",
+        "text": [
+            {
+                "text": "* Another home..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* I knew him for a long\n  time."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* Even when I first met\n  him at Hotland\n  University,"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* He always called me\n  \"big guy.\""
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* As time passed, "
+            },
+            {
+                "text": "o",
+                "wait": 10
+            },
+            {
+                "text": "ne\n  day..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_3",
+        "text": [
+            {
+                "text": "* He started looking\n  older than I."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_3",
+        "text": [
+            {
+                "text": "* I remember him saying,"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* \"Guess I have to call\n  you little guy now,\n  "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "uh?\""
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* Then he paused, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd\n  said..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* \"Nah, "
+            },
+            {
+                "text": "y",
+                "wait": 10
+            },
+            {
+                "text": "ou'll always be\n  big guy to me.\""
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* \"You wanna know why?\""
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* Why, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " asked him."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* \"Because, "
+            },
+            {
+                "text": "G",
+                "wait": 10
+            },
+            {
+                "text": "orey...\""
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_partially_open",
+        "text": [
+            {
+                "text": "* \"You're bigger than\n  me, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "tupid!\""
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_dialogue_only_face_2",
+        "text": [
+            {
+                "text": "* Then he just kept\n  laughing..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* \"Physically bigger,\n  "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "diot! "
+            },
+            {
+                "text": "H",
+                "wait": 10
+            },
+            {
+                "text": "ahaha!\""
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* What a funny man!"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* I was there for it all."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* His youth."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* His marriage."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* His fatherhood."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_3",
+        "text": [
+            {
+                "text": "* Then, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "uddenly, "
+            },
+            {
+                "text": "o",
+                "wait": 10
+            },
+            {
+                "text": "ne\n  day..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_dialogue_only_face_3",
+        "text": [
+            {
+                "text": "* ... He fell down."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_dialogue_only_face_3",
+        "text": [
+            {
+                "text": "* ..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_dialogue_only_face_3",
+        "text": [
+            {
+                "text": "* Rudy..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_partially_open",
+        "text": [
+            {
+                "text": "* I... "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "as never able to\n  show you the sun."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* ... "
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_dialogue_only_face_2",
+        "text": [
+            {
+                "text": "* But Rudy would be\n  happy to see our world\n  today."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_0",
+        "text": [
+            {
+                "text": "* His daughters get to\n  grow up in the\n  sunlight."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_dialogue_only_face_2",
+        "text": [
+            {
+                "text": "* The youngest one has\n  such a kind face."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_dialogue_only_face_2",
+        "text": [
+            {
+                "text": "* I think she'll make\n  many new friends."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_4",
+        "text": [
+            {
+                "text": "* Isn't that nice?"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* Asgore! "
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "he heck are\n  you standing alone in\n  the cold?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "asgore_3",
+        "text": [
+            {
+                "text": "* I finished putting out\n  all the presents..."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_eyes_partially_open",
+        "text": [
+            {
+                "text": "* Not much for me to do\n  now, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "'m afraid."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* What!? "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": "re you\n  kidding!?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "undyne_9",
+        "text": [
+            {
+                "text": "* C'mon, "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "e're about to\n  light up the tree!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "asgore_dialogue_only_face_2",
+        "text": [
+            {
+                "text": "* O-oh, "
+            },
+            {
+                "text": "o",
+                "wait": 10
+            },
+            {
+                "text": "f course!"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "asgore_4",
+        "text": [
+            {
+                "text": "* ... Golly! "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "t's quite\n  a large one this year!\n  "
+            },
+            {
+                "text": "H",
+                "wait": 10
+            },
+            {
+                "text": "o ho ho!"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "undyne_6",
+        "text": [
+            {
+                "text": "* Yeah!! "
+            },
+            {
+                "text": "H",
+                "wait": 10
+            },
+            {
+                "text": "aha!! "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "\n  smashed a few together\n  to make a supertree!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* Supertree?"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "LOOK, "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": "SGORE!!\n"
+            },
+            {
+                "text": "M",
+                "wait": 10
+            },
+            {
+                "text": "ATCHING RED\nSCARVES!!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "asgore_2",
+        "text": [
+            {
+                "text": "* Matching? "
+            },
+            {
+                "text": "W",
+                "wait": 10
+            },
+            {
+                "text": "ith who?"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "ME AND MY...\n"
+            },
+            {
+                "text": "W",
+                "wait": 10
+            },
+            {
+                "text": "HERE'D HE GO?"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "alphys_0",
+        "text": [
+            {
+                "text": "* Alright everyone, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "ime\n  to flip the switch!"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_6",
+        "text": [
+            {
+                "text": "* 3... "
+            },
+            {
+                "text": "2",
+                "wait": 10
+            },
+            {
+                "text": "... "
+            },
+            {
+                "text": "1",
+                "wait": 10
+            },
+            {
+                "text": "... "
+            },
+            {
+                "text": "L",
+                "wait": 10
+            },
+            {
+                "text": "...\n  "
+            },
+            {
+                "text": "L",
+                "wait": 10
+            },
+            {
+                "text": "ights on!!!"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "toriel_laugh",
+        "text": [
+            {
+                "text": "* Oh, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "ow wonderful!"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "papyrus_cry",
+        "text": [
+            {
+                "text": "THIS TREE... "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "T'S\nBEAUTIFUL!!!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "sans",
+        "text": [
+            {
+                "text": "* yeah."
+            }
+        ],
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* there's even a\n  decorated one with\n  lights, "
+            },
+            {
+                "text": "o",
+                "wait": 10
+            },
+            {
+                "text": "ver here."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "papyrus_cry",
+        "text": [
+            {
+                "text": "WOW!!! "
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "HAT TREE\nIS ALSO\nBEAUTIFUL!!!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "toriel_happy_left",
+        "text": [
+            {
+                "text": "* Here, "
+            },
+            {
+                "text": "e",
+                "wait": 10
+            },
+            {
+                "text": "veryone, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": " cup\n  of warm soup."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "sans_chuckle_1",
+        "text": [
+            {
+                "text": "* woah, "
+            },
+            {
+                "text": "y",
+                "wait": 10
+            },
+            {
+                "text": "ou really\n  filled it up, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "uh."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "asgore_eyes_partially_open",
+        "text": [
+            {
+                "text": "* Of course! "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "t's more\n  efficient that way!"
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "toriel_laugh",
+        "text": [
+            {
+                "text": "* ... it is, "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "sn't it?"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "undyne_encourage",
+        "text": [
+            {
+                "text": "* Hey, "
+            },
+            {
+                "text": "e",
+                "wait": 10
+            },
+            {
+                "text": "veryone!! "
+            },
+            {
+                "text": "L",
+                "wait": 10
+            },
+            {
+                "text": "et's\n  sing carols!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "toriel_laugh",
+        "text": [
+            {
+                "text": "* Oh, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "hall we!?"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "mettaton_1_3",
+        "text": [
+            {
+                "text": "* Don't forget the star,\n  "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "t the top of the\n  tree..."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* oh... "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "t's a winter\n  miracle..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "alphys_6",
+        "text": [
+            {
+                "text": "* G-get down from there!"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* mew mew, "
+            },
+            {
+                "text": "c",
+                "wait": 10
+            },
+            {
+                "text": "ue the dance\n  music..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* How the heck can we\n  sing carols to this!?"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "sans_wink",
+        "text": [
+            {
+                "text": "* no way to know if you\n  don't try."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "toriel_dialogue_only_face_2",
+        "text": [
+            {
+                "text": "* Then, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "hall we?"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "alphys_smarmy",
+        "text": [
+            {
+                "text": "* (Not like you'd get\n  the original lyrics\n  right anyway?)"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "papyrus_evil",
+        "text": [
+            {
+                "text": "UNDYNE!! "
+            },
+            {
+                "text": "W",
+                "wait": 10
+            },
+            {
+                "text": "E'LL\nSHOW YOU THE\nPOWER OF WINTER!!!"
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "undyne_2",
+        "text": [
+            {
+                "text": "* HEY!! "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "'M ON YOUR\n  SIDE!!!"
+            }
+        ],
+        "sounds": "undyne_1"
+    },
+    {
+        "face": "asgore_eyes_partially_open",
+        "text": [
+            {
+                "text": "* Ho ho ho... "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "hat a\n  wonderful winter."
+            }
+        ],
+        "sounds": "asgore"
+    },
+    {
+        "face": "flowey_sassy",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* September."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_pissed",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* DID NOBODY NOTICE IT\n  WAS SEPTEMBER???"
+            }
+        ],
+        "sounds": "flowey_1"
+    }
+]

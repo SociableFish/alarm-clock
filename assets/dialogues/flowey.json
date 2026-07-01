@@ -1,0 +1,888 @@
+[
+    {
+        "face": "flowey_nice_side_um",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Golly, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "he best part\n  about Winter?"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_nice",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Probably the beautiful\n  white snow, "
+            },
+            {
+                "text": "b",
+                "wait": 10
+            },
+            {
+                "text": "lanketing\n  the ground..."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_grin",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Completely\n  indistinguishable from\n  the dust of your"
+            }
+        ],
+        "sounds": "flowey_2"
+    },
+    {
+        "face": "flowey_grin",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "  indistinguishable from\n  the dust of your\n",
+                "wait": 0
+            },
+            {
+                "text": "  friends."
+            }
+        ],
+        "sounds": "flowey_2"
+    },
+    {
+        "face": "flowey_evil",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Hahahaha..."
+            }
+        ],
+        "sounds": "flowey_2"
+    },
+    {
+        "face": "flowey",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Huh...?\n"
+            },
+            {
+                "text": "*",
+                "wait": 10
+            },
+            {
+                "text": " What do I want this\n  year...?"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "omega_flowey_c_5",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* When you grow up,\n"
+            },
+            {
+                "text": "*",
+                "wait": 10
+            },
+            {
+                "text": " You stop wanting\n  things for the"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "omega_flowey_c_5",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* You stop wanting\n  things for the\n",
+                "wait": 0
+            },
+            {
+                "text": "  holidays."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_sassy",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Besides, "
+            },
+            {
+                "text": "e",
+                "wait": 10
+            },
+            {
+                "text": "ven if you\n  bought me, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "ay, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": " bike,"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_pissed",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Where would I even put\n  it,"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_pissed",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* And how would I even\n  ride it."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_evil",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* It'd be a complete\n  waste of everybody's\n  time."
+            }
+        ],
+        "sounds": "flowey_2"
+    },
+    {
+        "face": "flowey_nice",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* A red bike with a\n  golden basket."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_l_5",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* It'd be completely\n  useless."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_nice",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* You hear me? "
+            },
+            {
+                "text": "U",
+                "wait": 10
+            },
+            {
+                "text": "seless!"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* This... "
+            },
+            {
+                "text": "r",
+                "wait": 10
+            },
+            {
+                "text": "ibbon?"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_sassy",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Who cares who gave it\n  to me?"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_nice",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* I haven't lost the\n  right to be snug, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "ave\n  I!?"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_wink",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Hee hee hee. "
+            },
+            {
+                "text": "Y",
+                "wait": 10
+            },
+            {
+                "text": "ou're\n  jealous!"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_l_4",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Golly, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "hat's right.\n  "
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "he party."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "omega_flowey_9",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* They left her there."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_toriel",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Abandoned her in the\n  garage to rot in the\n  cold."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_toriel_2",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Her mind burnt to\n  nothing from all that\n  merrymaking."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_l_4",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Hee hee... "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "o think\n  she's made so many\n  \"friends.\""
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "omega_flowey_9",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* They're lucky they\n  never saw her in the\n  RUINS,"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_l_4",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Living in loneliness."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_frisk",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Waiting for someone to\n  fall down."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_skull",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* At her very worst,\n  "
+            },
+            {
+                "text": "e",
+                "wait": 10
+            },
+            {
+                "text": "ven forgetting to eat\n  or sleep..."
+            }
+        ],
+        "sounds": "flowey_2"
+    },
+    {
+        "face": "flowey_evil",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Pathetic!"
+            }
+        ],
+        "sounds": "flowey_2"
+    },
+    {
+        "face": "flowey_grin",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* I remember finding her\n  and laughing."
+            }
+        ],
+        "sounds": "flowey_2"
+    },
+    {
+        "face": "flowey_laugh",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Laughing at how\n  miserable she looked,\n"
+            },
+            {
+                "text": "*",
+                "wait": 10
+            },
+            {
+                "text": " Splayed out on the"
+            }
+        ],
+        "sounds": "flowey_2"
+    },
+    {
+        "face": "flowey_laugh",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "  miserable she looked,\n* Splayed out on the\n",
+                "wait": 0
+            },
+            {
+                "text": "  ground in weakness."
+            }
+        ],
+        "sounds": "flowey_2"
+    },
+    {
+        "face": "flowey_toriel",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Guardian of the RUINS?"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_toriel_2",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Ha!! "
+            },
+            {
+                "text": "Y",
+                "wait": 10
+            },
+            {
+                "text": "ou can't even\n  take care of YOURSELF!!"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_side",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* ... And then,"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* I don't know why,"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* But with half closed\n  eyes,"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* She touched my face\n  and said,"
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Asriel... "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "'ll never\n  let you go again..."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey_l_9",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* And fell asleep."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* ..."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "flowey",
+        "ribbon": true,
+        "text": [
+            {
+                "text": "* Idiot."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "text": [
+            {
+                "text": "* ...You can't even take care\n  of yourself."
+            }
+        ],
+        "sounds": "flowey_1"
+    },
+    {
+        "face": "toriel_embarrassed",
+        "text": [
+            {
+                "text": "* Er? "
+            },
+            {
+                "text": "W",
+                "wait": 10
+            },
+            {
+                "text": "hy, yes. "
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "here\n  was a time in the\n  RUINS when..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_side",
+        "text": [
+            {
+                "text": "* I had... "
+            },
+            {
+                "text": "f",
+                "wait": 10
+            },
+            {
+                "text": "allen asleep\n  on the floor."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_embarrassed",
+        "text": [
+            {
+                "text": "* ... How did you know\n  that?"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_cold",
+        "text": [
+            {
+                "text": "* ..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_cold",
+        "text": [
+            {
+                "text": "* The strangest thing,\n  "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "as that...\n"
+            },
+            {
+                "text": "*",
+                "wait": 10
+            },
+            {
+                "text": " When I woke up, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " was"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_cold",
+        "text": [
+            {
+                "text": "  was that...\n* When I woke up, I was\n",
+                "wait": 0
+            },
+            {
+                "text": "  in bed, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_embarrassed",
+        "text": [
+            {
+                "text": "* ... there was a glass\n  of water next to me."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_side",
+        "text": [
+            {
+                "text": "* I always assumed I had\n  forgotten to get up,\n  "
+            },
+            {
+                "text": "b",
+                "wait": 10
+            },
+            {
+                "text": "ut..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_side",
+        "text": [
+            {
+                "text": "* ..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel",
+        "text": [
+            {
+                "text": "* A long time ago, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "\n  knew someone that\n  always filled up their"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel",
+        "text": [
+            {
+                "text": "  always filled up their\n",
+                "wait": 0
+            },
+            {
+                "text": "  glass,\n"
+            },
+            {
+                "text": "*",
+                "wait": 10
+            },
+            {
+                "text": " so the liquid was just"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel",
+        "text": [
+            {
+                "text": "  glass,\n* so the liquid was just\n",
+                "wait": 0
+            },
+            {
+                "text": "  peeking over the brim."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_side",
+        "text": [
+            {
+                "text": "* It was the most\n  efficient way to fill\n  it, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "hey said."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel",
+        "text": [
+            {
+                "text": "* Regardless of how\n  thirsty they were."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel",
+        "text": [
+            {
+                "text": "* Because of this, "
+            },
+            {
+                "text": "m",
+                "wait": 10
+            },
+            {
+                "text": "y\n  son started doing it\n  too, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_what_side",
+        "text": [
+            {
+                "text": "* There were a lot of\n  spills in the house."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_side",
+        "text": [
+            {
+                "text": "* ...\n"
+            },
+            {
+                "text": "*",
+                "wait": 10
+            },
+            {
+                "text": " In the RUINS that\n  time..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel",
+        "text": [
+            {
+                "text": "* The glass was full,\n  "
+            },
+            {
+                "text": "j",
+                "wait": 10
+            },
+            {
+                "text": "ust like that."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_side",
+        "text": [
+            {
+                "text": "* And, "
+            },
+            {
+                "text": "r",
+                "wait": 10
+            },
+            {
+                "text": "ecently when I\n  woke up after the\n  party,"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel",
+        "text": [
+            {
+                "text": "* The glass next to me\n  was, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "oo."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel",
+        "text": [
+            {
+                "text": "* ..."
+            }
+        ],
+        "sounds": "toriel_1"
+    }
+]

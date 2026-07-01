@@ -1,0 +1,192 @@
+[
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* oh.... "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": " like winter"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* you can go out to a\n  great big field, "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "here\n  it's all quiet"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* and let the snow fall\n  right through you..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* until you're buried\n  deep into a snowbank"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* ..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* um.... "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": " wouldn't do\n  that... "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "f you aren't\n  a ghost..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* when it gets freezing\n  outside"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* and im feeling a\n  little melancholy"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* sometimes i like to\n  have a cry"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* and watch my tears\n  turn into beautiful\n  ice crystals..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* oh..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* sometimes it's so\n  beautiful, "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "t just\n  makes me cry even"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "  beautiful, it just\n  makes me cry even\n",
+                "wait": 0
+            },
+            {
+                "text": "  more..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* mettaton wants to hire\n  me for a ski resort"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* crying to ice up the\n  slopes with my tears..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "napstablook",
+        "text": [
+            {
+                "text": "* oh... "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": " always wanted\n  to do that..."
+            }
+        ],
+        "sounds": "generic_textbox"
+    }
+]

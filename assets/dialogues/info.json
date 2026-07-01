@@ -1,0 +1,69 @@
+[
+    [
+        "Important Notes",
+        [
+            [
+                "Important Notes",
+                "important_notes.json"
+            ]
+        ]
+    ],
+    [
+        "(Official) Winter Party & Snow Hockey Game",
+        [
+            [
+                "Toriel",
+                "toriel.json"
+            ],
+            [
+                "Napstablook",
+                "napstablook.json"
+            ],
+            [
+                "Papyrus",
+                "papyrus.json"
+            ],
+            [
+                "Sans",
+                "sans.json"
+            ],
+            [
+                "Alphys",
+                "alphys.json"
+            ],
+            [
+                "Mettaton",
+                "mettaton.json"
+            ],
+            [
+                "Undyne",
+                "undyne.json"
+            ],
+            [
+                "Flowey",
+                "flowey.json"
+            ],
+            [
+                "Asgore",
+                "asgore.json"
+            ]
+        ]
+    ],
+    [
+        "Flowey Has Kids",
+        [
+            [
+                "Chapter 1",
+                "flowey_has_kids_1.json"
+            ],
+            [
+                "Chapter 2",
+                "flowey_has_kids_2.json"
+            ],
+            [
+                "Chapter 3",
+                "flowey_has_kids_3.json"
+            ]
+        ]
+    ]
+]

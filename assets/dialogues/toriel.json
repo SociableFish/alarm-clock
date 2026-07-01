@@ -1,0 +1,362 @@
+[
+    {
+        "face": "toriel",
+        "text": [
+            {
+                "text": "* The most wonderful\n  thing about Winter?"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_happy_left",
+        "text": [
+            {
+                "text": "* Oh, "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "t has to be\n  coming home at night\n  with the snow still"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_happy_left",
+        "text": [
+            {
+                "text": "  coming home at night\n  with the snow still\n",
+                "wait": 0
+            },
+            {
+                "text": "  sparkling..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_laugh",
+        "text": [
+            {
+                "text": "* Getting out of the\n  cold into a warm,\n  "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "arm, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "ouse..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_what",
+        "text": [
+            {
+                "text": "* ...which is still\n  freezing, "
+            },
+            {
+                "text": "b",
+                "wait": 10
+            },
+            {
+                "text": "ecause a dog\n  is sleeping on the"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_what",
+        "text": [
+            {
+                "text": "  freezing, because a dog\n  is sleeping on the\n",
+                "wait": 0
+            },
+            {
+                "text": "  vent..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_happy_right",
+        "text": [
+            {
+                "text": "* Ah well..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_sigh",
+        "text": [
+            {
+                "text": "* That is what fire\n  magic is for!"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "sans_chuckle_2",
+        "text": [
+            {
+                "text": "* woah, "
+            },
+            {
+                "text": "y",
+                "wait": 10
+            },
+            {
+                "text": "ou'd do that to\n  a dog?"
+            }
+        ],
+        "align_asterisk_lines": true,
+        "font": "Undertale Sans",
+        "sounds": "sans_1"
+    },
+    {
+        "face": "toriel_happy_right",
+        "text": [
+            {
+                "text": "*"
+            },
+            {
+                "text": " Leave",
+                "wait": 0
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel",
+        "text": [
+            {
+                "text": "* I want to knit\n  something for all of\n  my friends."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_happy_left",
+        "text": [
+            {
+                "text": "* Fin-muffs for Undyne..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_side",
+        "text": [
+            {
+                "text": "* A tail-warmer for\n  Alphys..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel",
+        "text": [
+            {
+                "text": "* A horribly ugly\n  sweater for Sans..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_happy_down",
+        "text": [
+            {
+                "text": "* Mittens for Papyrus..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_what",
+        "text": [
+            {
+                "text": "* ... that I suppose he\n  can just... "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "ear over\n  his gloves..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_revenge",
+        "text": [
+            {
+                "text": "* Oh, "
+            },
+            {
+                "text": "S",
+                "wait": 10
+            },
+            {
+                "text": "ans is just\n  terrible during the\n  wintertime."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_dialogue_only_face_1",
+        "text": [
+            {
+                "text": "* There was this evil\n  thing he did\n  recently..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_what",
+        "text": [
+            {
+                "text": "* He intentionally stood\n  outside in the cold..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_dreamworks",
+        "text": [
+            {
+                "text": "* Until his bones were\n  absolutely chilled..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_sigh",
+        "text": [
+            {
+                "text": "* Then he said, "
+            },
+            {
+                "text": "\"",
+                "wait": 10
+            },
+            {
+                "text": "tori,\n  "
+            },
+            {
+                "text": "c",
+                "wait": 10
+            },
+            {
+                "text": "an we talk about\n  something...?\""
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_up",
+        "text": [
+            {
+                "text": "* So I leaned down to\n  listen to him..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_surprised",
+        "text": [
+            {
+                "text": "* And he just put his\n  horrible freezing\n  hands right on my face!"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_up",
+        "text": [
+            {
+                "text": "* I am going to start\n  pouring hot water on\n  him before I let him"
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_up",
+        "text": [
+            {
+                "text": "  pouring hot water on\n  him before I let him\n",
+                "wait": 0
+            },
+            {
+                "text": "  in..."
+            }
+        ],
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_embarrassed",
+        "text": [
+            {
+                "text": "* The winter party?"
+            }
+        ],
+        "align_asterisk_lines": true,
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_laugh",
+        "text": [
+            {
+                "text": "* Oh, "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "a ha ha ha ha!"
+            }
+        ],
+        "align_asterisk_lines": true,
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_happy_left",
+        "text": [
+            {
+                "text": "* a... "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "a..."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "sounds": "toriel_1"
+    },
+    {
+        "face": "toriel_mad",
+        "text": [
+            {
+                "text": "* We will not discuss\n  this."
+            }
+        ],
+        "align_asterisk_lines": true,
+        "sounds": "toriel_1"
+    }
+]

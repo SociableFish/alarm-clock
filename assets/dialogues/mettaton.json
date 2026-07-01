@@ -1,0 +1,910 @@
+[
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "* House looking barren?\n  "
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "ired of tacky tinsel?"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_9",
+        "text": [
+            {
+                "text": "* Why top your tree with\n  a five-pointed star,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_5",
+        "text": [
+            {
+                "text": "* When you can top your\n  tree with a TV Star??"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "* Try MTT-brand Holiday\n  Ornament!"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_6",
+        "text": [
+            {
+                "text": "* MTT-Brand Ornament\n  will Rotate and Dance!"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_7",
+        "text": [
+            {
+                "text": "* MTT-Brand Ornament can\n  speak several poorly\n  digitized phrases!"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "* Warning: "
+            },
+            {
+                "text": "M",
+                "wait": 10
+            },
+            {
+                "text": "TT-Brand\n  Ornament may destroy\n  other ornaments out of"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "  Ornament may destroy\n  other ornaments out of\n",
+                "wait": 0
+            },
+            {
+                "text": "  jealousy."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "* Warning: "
+            },
+            {
+                "text": "D",
+                "wait": 10
+            },
+            {
+                "text": "o not\n  antagonize MTT-Brand\n  Ornament."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "* Warning: "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "f MTT-Brand\n  Ornament escapes, "
+            },
+            {
+                "text": "c",
+                "wait": 10
+            },
+            {
+                "text": "all\n  the authorities"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "  Ornament escapes, call\n  the authorities\n",
+                "wait": 0
+            },
+            {
+                "text": "  immediately."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_8",
+        "text": [
+            {
+                "text": "* Papyrus's holiday\n  party? "
+            },
+            {
+                "text": "O",
+                "wait": 10
+            },
+            {
+                "text": "hhhh YES!"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_9",
+        "text": [
+            {
+                "text": "* I was just offering to\n  Ms. Toriel,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_6",
+        "text": [
+            {
+                "text": "* A sample of my\n  MTT-Brand Super Adult\n  Winter Eggnog, "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "hen,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_2",
+        "text": [
+            {
+                "text": "* Out of the corner of\n  my optical-sockets,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_8",
+        "text": [
+            {
+                "text": "* I spied a certain\n  pink-haired hussy in\n  the kitchen, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "ninvited!"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_5",
+        "text": [
+            {
+                "text": "* Pouring Blooky a cup\n  of ghost juice in the\n  most unrefined manner,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_8",
+        "text": [
+            {
+                "text": "* And generally making\n  an incorporeal mess\n  all over the floor!"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_4",
+        "text": [
+            {
+                "text": "* Oh my STARS!"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_8",
+        "text": [
+            {
+                "text": "* Look, "
+            },
+            {
+                "text": "d",
+                "wait": 10
+            },
+            {
+                "text": "arling."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_2",
+        "text": [
+            {
+                "text": "* If you can't properly\n  lift a teacup,\n  "
+            },
+            {
+                "text": "d",
+                "wait": 10
+            },
+            {
+                "text": "elicately,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_3",
+        "text": [
+            {
+                "text": "* With the tip of your\n  high-heeled boots,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_5",
+        "text": [
+            {
+                "text": "* Then just turn 360\n  degrees,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_5",
+        "text": [
+            {
+                "text": "* And walk directly in\n  front of you out the\n  door."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_8",
+        "text": [
+            {
+                "text": "* I'm sure you'll have a\n  better time in the\n  Mind Maze!"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_6",
+        "text": [
+            {
+                "text": "* Then. "
+            },
+            {
+                "text": "O",
+                "wait": 10
+            },
+            {
+                "text": "h my."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_5",
+        "text": [
+            {
+                "text": "* She had the absolute\n  robotic GALL,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_8",
+        "text": [
+            {
+                "text": "* To challenge ME, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "o a\n  chainsaw duel."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_8",
+        "text": [
+            {
+                "text": "* Please, "
+            },
+            {
+                "text": "d",
+                "wait": 10
+            },
+            {
+                "text": "arling."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "* I would NEVER engage\n  in such BARBARIC\n  activity,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "* If it's not being\n  recorded."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_6",
+        "text": [
+            {
+                "text": "* But still, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "he\n  escalated the\n  situation,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_7",
+        "text": [
+            {
+                "text": "* Pouring Ghost Juice\n  into my smile sensors."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_4",
+        "text": [
+            {
+                "text": "* And it wasn't even a\n  flavor I liked."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_1",
+        "text": [
+            {
+                "text": "* Haha, "
+            },
+            {
+                "text": "n",
+                "wait": 10
+            },
+            {
+                "text": "ot that I know\n  anything about Ghost\n  Flavors."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_7",
+        "text": [
+            {
+                "text": "* The situation had gone\n  flipsy-dipsy, "
+            },
+            {
+                "text": "d",
+                "wait": 10
+            },
+            {
+                "text": "arling."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "* So we decided to settle\n  things as responsible\n  adults."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_hurt_1",
+        "text": [
+            {
+                "text": "* With bombs, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd\n  various bullets. "
+            },
+            {
+                "text": "Y",
+                "wait": 10
+            },
+            {
+                "text": "ou\n  know."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_8",
+        "text": [
+            {
+                "text": "* I ended up so dazzled\n  by my own moves,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_8",
+        "text": [
+            {
+                "text": "* I can hardly recall\n  the details of the\n  event."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_2",
+        "text": [
+            {
+                "text": "* But I remember Alphys\n  and Undyne, "
+            },
+            {
+                "text": "p",
+                "wait": 10
+            },
+            {
+                "text": "eeling us\n  off the floor."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_8",
+        "text": [
+            {
+                "text": "* My head lying on\n  Alphys's extremely\n  small knee..."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_1",
+        "text": [
+            {
+                "text": "* \"Where.... "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "here is\n  Napstablook?\" I asked."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "alphys_1",
+        "text": [
+            {
+                "text": "* \"Stop pretending to\n  die dramatically. "
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "hey\n  left.\""
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "mettaton_defeated_0",
+        "text": [
+            {
+                "text": "* \"They left!? "
+            },
+            {
+                "text": "W",
+                "wait": 10
+            },
+            {
+                "text": "hy!?\" "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "\n  asked, "
+            },
+            {
+                "text": "d",
+                "wait": 10
+            },
+            {
+                "text": "ying\n  dramatically."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "alphys_2",
+        "text": [
+            {
+                "text": "* \"They don't like\n  fighting...\""
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "mettaton_defeated_7",
+        "text": [
+            {
+                "text": "* Mew Mew and I looked\n  outside."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_7",
+        "text": [
+            {
+                "text": "* Our hands\n  conspicuously close on\n  the windowpane."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_0",
+        "text": [
+            {
+                "text": "* Blooky was out there,\n  "
+            },
+            {
+                "text": "c",
+                "wait": 10
+            },
+            {
+                "text": "rying..."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_7",
+        "text": [
+            {
+                "text": "* Tears forming into\n  beautiful ice crystals."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_7",
+        "text": [
+            {
+                "text": "* I felt... "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": " strange\n  feeling... "
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "wo of them."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_0",
+        "text": [
+            {
+                "text": "* One, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": " pang of...\n  "
+            },
+            {
+                "text": "r",
+                "wait": 10
+            },
+            {
+                "text": "egret."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_7",
+        "text": [
+            {
+                "text": "* And two..."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_1",
+        "text": [
+            {
+                "text": "* I bet it would be\n  really popular,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_1",
+        "text": [
+            {
+                "text": "* If they could cry up\n  ice for my ski resort."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_2",
+        "text": [
+            {
+                "text": "* Alphys went back to\n  the living room with\n  Undyne."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_1",
+        "text": [
+            {
+                "text": "* Leaving Mew Mew and I\n  alone in the kitchen."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_6",
+        "text": [
+            {
+                "text": "* \"Undyne, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "he sure is\n  happy with Alphys,\n  "
+            },
+            {
+                "text": "h",
+                "wait": 10
+            },
+            {
+                "text": "uh, "
+            },
+            {
+                "text": "m",
+                "wait": 10
+            },
+            {
+                "text": "ew?\""
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_5",
+        "text": [
+            {
+                "text": "* She said, "
+            },
+            {
+                "text": "f",
+                "wait": 10
+            },
+            {
+                "text": "orcing a\n  smile."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_0",
+        "text": [
+            {
+                "text": "* \"Yes, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd Alphys, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "he\n  sure is happy with\n  Undyne.\""
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_7",
+        "text": [
+            {
+                "text": "* I said, "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "ith a\n  dazzling grin."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_1",
+        "text": [
+            {
+                "text": "* ..."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_2",
+        "text": [
+            {
+                "text": "* And so we stood there\n  in silence."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_1",
+        "text": [
+            {
+                "text": "* Drinking ghost juice,"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_8",
+        "text": [
+            {
+                "text": "* That neither of us\n  could taste."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    }
+]

@@ -1,0 +1,1127 @@
+[
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "WINTER??"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_laugh",
+        "text": [
+            {
+                "text": "NOW THAT'S MY\nTIME OF YEAR!!!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "AS IN, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "T'S\nESSENTIALLY\nDEFAULT TO ME,"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "SO IT DOESN'T\nREALLY EXCITE ME\nTHAT MUCH."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "BUT!!! "
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "HIS YEAR\nWAS VERY\nSPECIAL!!!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_dialogue_only_face",
+        "text": [
+            {
+                "text": "WE WERE ABLE TO\nPUT ON..."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "A BIG HOLIDAY\nCELEBRATION FOR\nALL OUR FRIENDS!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "ALL SORTS OF\nPEOPLE CAME TO\nTHE PARTY BEARING"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "PEOPLE CAME TO\nTHE PARTY BEARING\n",
+                "wait": 0
+            },
+            {
+                "text": "GIFTS."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "FOR EXAMPLE,\n"
+            },
+            {
+                "text": "U",
+                "wait": 10
+            },
+            {
+                "text": "NDYNE & ALPHYS\nBROUGHT A PAIR OF"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "UNDYNE & ALPHYS\nBROUGHT A PAIR OF\n",
+                "wait": 0
+            },
+            {
+                "text": "TREATS:"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "UNDYNE BROUGHT A\nCONTAINER OF HER\nFAMOUS SPAGHETTI,"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "WHICH, "
+            },
+            {
+                "text": "W",
+                "wait": 10
+            },
+            {
+                "text": "HEN IT\nWAS OPENED,"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_sweat",
+        "text": [
+            {
+                "text": "SEEMED TO ONLY\nCONTAIN FLAMES,"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "AND ALPHYS\nBROUGHT A COOKIE\nTIN,"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "TIN,\n",
+                "wait": 0
+            },
+            {
+                "text": "CONTAINING A\nSMALL FIRE"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "SMALL FIRE\n",
+                "wait": 0
+            },
+            {
+                "text": "EXTINGUISHER,\n"
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "O WASH IT DOWN"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "EXTINGUISHER,\nTO WASH IT DOWN\n",
+                "wait": 0
+            },
+            {
+                "text": "WITH."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "MUCH MERRIMENT WAS\nHAD, "
+            },
+            {
+                "text": "G",
+                "wait": 10
+            },
+            {
+                "text": "ATHERED\nAROUND THE"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "HAD, GATHERED\nAROUND THE\n",
+                "wait": 0
+            },
+            {
+                "text": "TELEVISION..."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "WATCHING SEASONAL\nSPECIALS,\n"
+            },
+            {
+                "text": "L",
+                "wait": 10
+            },
+            {
+                "text": "IKE *METTATON"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "LIKE *METTATON\n",
+                "wait": 0
+            },
+            {
+                "text": "SAVES SANTA\nCLAUS,* "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": "ND"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "CLAUS,* AND\n",
+                "wait": 0
+            },
+            {
+                "text": "*METTATON-THE-\nRED-NOSED-"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "*METTATON-THE-\nRED-NOSED-\n",
+                "wait": 0
+            },
+            {
+                "text": "REINDEER,*"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "I NOTICED ASGORE\nGETTING TEARY AS\nHE WATCHED..."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_laugh",
+        "text": [
+            {
+                "text": "HE MUST HAVE BEEN\nSTUNNED BY THE\nRAW EMOTIONAL"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_laugh",
+        "text": [
+            {
+                "text": "STUNNED BY THE\nRAW EMOTIONAL\n",
+                "wait": 0
+            },
+            {
+                "text": "BEAUTY,"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_laugh",
+        "text": [
+            {
+                "text": "OF THE 30 MINUTE\nLONG DANCE PARTY\nIN THE MIDDLE OF"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_laugh",
+        "text": [
+            {
+                "text": "LONG DANCE PARTY\nIN THE MIDDLE OF\n",
+                "wait": 0
+            },
+            {
+                "text": "EVERY MOVIE..."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_sweat",
+        "text": [
+            {
+                "text": "AS THE NIGHT\nPROGRESSED, "
+            },
+            {
+                "text": "M",
+                "wait": 10
+            },
+            {
+                "text": "S.\nTORIEL GOT VERY"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_sweat",
+        "text": [
+            {
+                "text": "PROGRESSED, MS.\nTORIEL GOT VERY\n",
+                "wait": 0
+            },
+            {
+                "text": "ROWDY."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "I THINK SHE HAD\nTOO MUCH EGGNOG."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "SHE STARTED\nDRAWING HAIR ON\nMY BROTHER'S HEAD"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "DRAWING HAIR ON\nMY BROTHER'S HEAD\n",
+                "wait": 0
+            },
+            {
+                "text": "WITH A MARKER..."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "AND SINGING\nHOLIDAY SONGS\nVERY LOUD."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_mad",
+        "text": [
+            {
+                "text": "BUT, "
+            },
+            {
+                "text": "R",
+                "wait": 10
+            },
+            {
+                "text": "EPLACING\nTHE LYRICS WITH\nCURSED WORDS."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "SHE KEPT TRYING\nTO GET ALPHYS TO\nSING WITH HER,"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_sweat",
+        "text": [
+            {
+                "text": "HOLDING HER\nLITTLE YELLOW\nARMS AND WAVING"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_sweat",
+        "text": [
+            {
+                "text": "ARMS AND WAVING\n",
+                "wait": 0
+            },
+            {
+                "text": "THEM BACK AND\nFORTH."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "WE... "
+            },
+            {
+                "text": "E",
+                "wait": 10
+            },
+            {
+                "text": "NDED UP\nLOCKING HER IN\nTHE GARAGE, "
+            },
+            {
+                "text": "W",
+                "wait": 10
+            },
+            {
+                "text": "HERE"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "LOCHING HER IN\nTHE GARAGE, WHERE\n",
+                "wait": 0
+            },
+            {
+                "text": "SHE FELL ASLEEP."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "SHE... "
+            },
+            {
+                "text": "L",
+                "wait": 10
+            },
+            {
+                "text": "OOKED\nKIND OF BAD JUST\nLYING THERE, "
+            },
+            {
+                "text": "S",
+                "wait": 10
+            },
+            {
+                "text": "O..."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "I PUT A CLOTH\nOVER HER..."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "AND SOME\nCANDELABRAS\nON TOP,"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "TO MAKE HER MATCH\nTHE DECOR."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "AT THE END OF THE\nNIGHT, "
+            },
+            {
+                "text": "S",
+                "wait": 10
+            },
+            {
+                "text": "ANS WAS\nCURLED UP ON THE"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "CURLED UP ON THE\n",
+                "wait": 0
+            },
+            {
+                "text": "COUCH,\n"
+            },
+            {
+                "text": "S",
+                "wait": 10
+            },
+            {
+                "text": "LEEPING IN HIS"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "COUCH,\nSLEEPING IN HIS\n",
+                "wait": 0
+            },
+            {
+                "text": "CLOTHES, "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": "S USUAL."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_mad",
+        "text": [
+            {
+                "text": "COME ON, "
+            },
+            {
+                "text": "S",
+                "wait": 10
+            },
+            {
+                "text": "ANS!!!\n"
+            },
+            {
+                "text": "Y",
+                "wait": 10
+            },
+            {
+                "text": "OU DON'T EVEN\nHAVE A BLANKET!!!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_mad",
+        "text": [
+            {
+                "text": "HAVE A BLANKET!!!\n",
+                "wait": 0
+            },
+            {
+                "text": "IT'S DISHONORABLE\nTO SLEEP WITHOUT"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_mad",
+        "text": [
+            {
+                "text": "IT'S DISHONORABLE\nTO SLEEP WITHOUT\n",
+                "wait": 0
+            },
+            {
+                "text": "A BLANKET!!!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "... BUT HE DIDN'T\nHEAR ME."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_mad",
+        "text": [
+            {
+                "text": "SO I HAD TO PUT A\nBLANKET ON HIM\nMYSELF!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "SIGH... "
+            },
+            {
+                "text": "P",
+                "wait": 10
+            },
+            {
+                "text": "ATHETIC,\nISN'T IT?\n"
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": " GROWN MAN"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "A GROWN MAN\n",
+                "wait": 0
+            },
+            {
+                "text": "GETTING TUCKED\nIN..."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_evil",
+        "text": [
+            {
+                "text": "WITHOUT EVEN\nTELLING ME A\nBEDTIME STORY!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_mad",
+        "text": [
+            {
+                "text": "WHAT A MESS!!!\n"
+            },
+            {
+                "text": "B",
+                "wait": 10
+            },
+            {
+                "text": "OTTLES AND\nCONFETTI"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_mad",
+        "text": [
+            {
+                "text": "BOTTLES AND\nCONFETTI\n",
+                "wait": 0
+            },
+            {
+                "text": "EVERYWHERE,"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "BROKEN EGGS AND\nSPEARS ON THE\nFLOOR,"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_mad",
+        "text": [
+            {
+                "text": "ONE OF METTATON'S\nLEGS, "
+            },
+            {
+                "text": "L",
+                "wait": 10
+            },
+            {
+                "text": "OST IN THE\n"
+            },
+            {
+                "text": "CONFUSION..."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_mad",
+        "text": [
+            {
+                "text": "CONFUSION...\n",
+                "wait": 0
+            },
+            {
+                "text": "SANS HAD BETTER\nHELP ME CLEAN"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_mad",
+        "text": [
+            {
+                "text": "HELP ME CLEAN\n",
+                "wait": 0
+            },
+            {
+                "text": "THIS!!!\n"
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " HAD HALF A MIND"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_mad",
+        "text": [
+            {
+                "text": "THIS!!!\nI HAD HALF A MIND\n",
+                "wait": 0
+            },
+            {
+                "text": "TO WAKE HIM UP!!!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "...\nBUT, SEEING SANS\nSLEEPING SO"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "SLEEPING SO\n",
+                "wait": 0
+            },
+            {
+                "text": "SOUNDLY, "
+            },
+            {
+                "text": "M",
+                "wait": 10
+            },
+            {
+                "text": "ADE ME\nTHINK..."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "THINK...\n",
+                "wait": 0
+            },
+            {
+                "text": "HE NEVER SAID SO,\nBUT..."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "I THINK HE WAS\nHAPPY TO\nCELEBRATE THE"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "CELEBRATE THE\n",
+                "wait": 0
+            },
+            {
+                "text": "HOLIDAYS,\n"
+            },
+            {
+                "text": "W",
+                "wait": 10
+            },
+            {
+                "text": "ITH SO MANY"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "HOLIDAYS,\nWITH SO MANY\n",
+                "wait": 0
+            },
+            {
+                "text": "FRIENDS."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "I CAN'T REMEMBER\nTHE LAST TIME HE\nWAS ABLE TO DO"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "WAS ABLE TO DO\n",
+                "wait": 0
+            },
+            {
+                "text": "THAT.\n"
+            },
+            {
+                "text": "M",
+                "wait": 10
+            },
+            {
+                "text": "AYBE... "
+            },
+            {
+                "text": "A",
+                "wait": 10
+            },
+            {
+                "text": "FTER A"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "MAYBE... AFTER A\n",
+                "wait": 0
+            },
+            {
+                "text": "DAY LIKE THIS...\n"
+            },
+            {
+                "text": "H",
+                "wait": 10
+            },
+            {
+                "text": "E WAS HAVING A"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_side",
+        "text": [
+            {
+                "text": "DAY LIKE THIS...\nHE WAS HAVING A\n",
+                "wait": 0
+            },
+            {
+                "text": "NICE DREAM."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "SO I LET HIM\nSLEEP."
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_evil",
+        "text": [
+            {
+                "text": "BUT HE BETTER NOT\nEXPECT ME TO\nCLEAN UP BY"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_evil",
+        "text": [
+            {
+                "text": "CLEAN UP BY\n",
+                "wait": 0
+            },
+            {
+                "text": "MYSELF NEXT TIME!\n"
+            },
+            {
+                "text": "T",
+                "wait": 10
+            },
+            {
+                "text": "HAT GOOD DREAM"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus_evil",
+        "text": [
+            {
+                "text": "THAT GOOD DREAM\n",
+                "wait": 0
+            },
+            {
+                "text": "WAS MY PRESENT TO\nHIM!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    },
+    {
+        "face": "papyrus",
+        "text": [
+            {
+                "text": "NYEHEHEHEH!!!"
+            }
+        ],
+        "font": "Undertale Papyrus",
+        "sounds": "papyrus"
+    }
+]

@@ -1,0 +1,881 @@
+[
+    {
+        "face": "alphys_2",
+        "text": [
+            {
+                "text": "* Umm, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": "'m not really a\n  huge fan of winter."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_new_0",
+        "text": [
+            {
+                "text": "* The days getting\n  shorter is a huge\n  let-down."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_4",
+        "text": [
+            {
+                "text": "* Plus, "
+            },
+            {
+                "text": "w",
+                "wait": 10
+            },
+            {
+                "text": "h-when I get\n  cold, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " tend to, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "mm..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_19",
+        "text": [
+            {
+                "text": "* Start moving and\n  talking... "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "n... "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "low\n  motion..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_7",
+        "text": [
+            {
+                "text": "* Fortunately, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "his\n  winter..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_0",
+        "text": [
+            {
+                "text": "* I had a brand new,\n  "
+            },
+            {
+                "text": "e",
+                "wait": 10
+            },
+            {
+                "text": "xtremely efficient\n  space heater!"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_0",
+        "text": [
+            {
+                "text": "* I made a nice space to\n  put the heater in, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "oo."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_3",
+        "text": [
+            {
+                "text": "* I put it in a hole in\n  the floor, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "hen put a\n  table over it..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_7",
+        "text": [
+            {
+                "text": "* Then covered the table\n  with a blanket to the\n  floor."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_0",
+        "text": [
+            {
+                "text": "* It's really nice\n  putting your legs\n  underneath."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_7",
+        "text": [
+            {
+                "text": "* What's more, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "he heat\n  tends to attract cute\n  kitties!"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_2",
+        "text": [
+            {
+                "text": "* ..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_14",
+        "text": [
+            {
+                "text": "* And by that I mean, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": ",\n  umm, "
+            },
+            {
+                "text": "f",
+                "wait": 10
+            },
+            {
+                "text": "ound Catty,\n  "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "leeping under there..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_19",
+        "text": [
+            {
+                "text": "* ... I, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "m, "
+            },
+            {
+                "text": "d",
+                "wait": 10
+            },
+            {
+                "text": "idn't even\n  invite her over..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_7",
+        "text": [
+            {
+                "text": "* She said something\n  like \"Hey Alphs! Like,\n  "
+            },
+            {
+                "text": "d",
+                "wait": 10
+            },
+            {
+                "text": "on't worry!\""
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_7",
+        "text": [
+            {
+                "text": "* \"I got you an orange!\""
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_3",
+        "text": [
+            {
+                "text": "* ... But, "
+            },
+            {
+                "text": "i",
+                "wait": 10
+            },
+            {
+                "text": "t was, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "m...\n  "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "h, "
+            },
+            {
+                "text": "j",
+                "wait": 10
+            },
+            {
+                "text": "ust the peel."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_19",
+        "text": [
+            {
+                "text": "* She, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "m... "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "te all my\n  oranges."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_14",
+        "text": [
+            {
+                "text": "* ... she had to get her\n  stomach pumped."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_19",
+        "text": [
+            {
+                "text": "* Cats can't, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "m, "
+            },
+            {
+                "text": "e",
+                "wait": 10
+            },
+            {
+                "text": "at\n  oranges."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_3",
+        "text": [
+            {
+                "text": "* The next day, "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " heard\n  dance music coming\n  from under the table..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_3",
+        "text": [
+            {
+                "text": "* With... "
+            },
+            {
+                "text": "c",
+                "wait": 10
+            },
+            {
+                "text": "olorful\n  flashing lights?"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_2",
+        "text": [
+            {
+                "text": "* It sounded like...\n  "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "here was, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "m... "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "\n  crowd under there."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_7",
+        "text": [
+            {
+                "text": "* I tried to sit with my\n  legs under it, "
+            },
+            {
+                "text": "l",
+                "wait": 10
+            },
+            {
+                "text": "ike\n  normal, "
+            },
+            {
+                "text": "b",
+                "wait": 10
+            },
+            {
+                "text": "ut..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_3",
+        "text": [
+            {
+                "text": "* Someone came out and\n  asked me if I was on\n  the VIP list."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_19",
+        "text": [
+            {
+                "text": "* Actually, "
+            },
+            {
+                "text": "m",
+                "wait": 10
+            },
+            {
+                "text": "-maybe I'll\n  just use a fireplace\n  next year..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "mettaton_general_1",
+        "text": [
+            {
+                "text": "* Space heater...?"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_6",
+        "text": [
+            {
+                "text": "* She means moi!"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_1",
+        "text": [
+            {
+                "text": "* While she was\n  performing her regular\n  repairs on me..."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_1",
+        "text": [
+            {
+                "text": "* She installed\n  modifications on my\n  rectangular form to..."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_general_1",
+        "text": [
+            {
+                "text": "* Allow me to, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "hem,\n  "
+            },
+            {
+                "text": "e",
+                "wait": 10
+            },
+            {
+                "text": "xceed my normal\n  hotness."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_4",
+        "text": [
+            {
+                "text": "* Then (oh) begged me\n  (my) to hang around\n  under her..."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_defeated_8",
+        "text": [
+            {
+                "text": "* ... Table."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_7",
+        "text": [
+            {
+                "text": "* Well. "
+            },
+            {
+                "text": "W",
+                "wait": 10
+            },
+            {
+                "text": "elly well."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_8",
+        "text": [
+            {
+                "text": "* Who am I to refuse my\n  biggest fan?"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_2",
+        "text": [
+            {
+                "text": "* But don't think being\n  under a table..."
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "mettaton_1_4",
+        "text": [
+            {
+                "text": "* Means the show won't\n  go on, "
+            },
+            {
+                "text": "d",
+                "wait": 10
+            },
+            {
+                "text": "arling!"
+            }
+        ],
+        "of_mettaton": true,
+        "sounds": "mettaton"
+    },
+    {
+        "face": "alphys_smarmy",
+        "text": [
+            {
+                "text": "* Undyne was so cute at\n  the party, "
+            },
+            {
+                "text": "e",
+                "wait": 10
+            },
+            {
+                "text": "hehe!"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_7",
+        "text": [
+            {
+                "text": "* W-wearing, "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "he special\n  Mew Mew Cat-ear\n  earmuffs I gave her..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_3",
+        "text": [
+            {
+                "text": "* And, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd then!"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_0",
+        "text": [
+            {
+                "text": "* I... "
+            },
+            {
+                "text": "I",
+                "wait": 10
+            },
+            {
+                "text": " don't like\n  singing, "
+            },
+            {
+                "text": "o",
+                "wait": 10
+            },
+            {
+                "text": "utside of\n  karaoke, "
+            },
+            {
+                "text": "b",
+                "wait": 10
+            },
+            {
+                "text": "ut..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_3",
+        "text": [
+            {
+                "text": "* If she even hears a\n  single verse, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "he\n  can't help but join in!"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_5",
+        "text": [
+            {
+                "text": "* Sh...she's, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "m, "
+            },
+            {
+                "text": "n",
+                "wait": 10
+            },
+            {
+                "text": "ot\n  great at staying in\n  tune, "
+            },
+            {
+                "text": "b",
+                "wait": 10
+            },
+            {
+                "text": "ut,"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_7",
+        "text": [
+            {
+                "text": "* She puts her heart\n  into it, "
+            },
+            {
+                "text": "a",
+                "wait": 10
+            },
+            {
+                "text": "nd... "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "hat's\n  music to MY ears!"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_5",
+        "text": [
+            {
+                "text": "* She almost, "
+            },
+            {
+                "text": "e",
+                "wait": 10
+            },
+            {
+                "text": "heh,\n  "
+            },
+            {
+                "text": "m",
+                "wait": 10
+            },
+            {
+                "text": "akes it a contest to\n  sing the loudest."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_13",
+        "text": [
+            {
+                "text": "* Be... "
+            },
+            {
+                "text": "b",
+                "wait": 10
+            },
+            {
+                "text": "etween her and\n  Toriel, "
+            },
+            {
+                "text": "s",
+                "wait": 10
+            },
+            {
+                "text": "inging carols,"
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_16",
+        "text": [
+            {
+                "text": "* It... "
+            },
+            {
+                "text": "g",
+                "wait": 10
+            },
+            {
+                "text": "ot, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "m, "
+            },
+            {
+                "text": "p",
+                "wait": 10
+            },
+            {
+                "text": "retty\n  loud."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_19",
+        "text": [
+            {
+                "text": "* That was, "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "m, "
+            },
+            {
+                "text": "e",
+                "wait": 10
+            },
+            {
+                "text": "heh,\n  "
+            },
+            {
+                "text": "o",
+                "wait": 10
+            },
+            {
+                "text": "ne of the things,\n  "
+            },
+            {
+                "text": "t",
+                "wait": 10
+            },
+            {
+                "text": "hat made her... "
+            },
+            {
+                "text": "u",
+                "wait": 10
+            },
+            {
+                "text": "m..."
+            }
+        ],
+        "sounds": "alphys"
+    },
+    {
+        "face": "alphys_17",
+        "text": [
+            {
+                "text": "* We don't have to\n  discuss this."
+            }
+        ],
+        "sounds": "alphys"
+    }
+]
