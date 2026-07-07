@@ -9,8 +9,6 @@ else:
     MEIPASS = pathlib.Path(__file__, "../../..").resolve()  # type: ignore
 ASSETS = MEIPASS / "assets"
 CONFIG = MEIPASS / "config.json"
-MONO_WIDTH_PX = 16
-FONT_HEIGHT_PX = 32
 WHITESPACE = " \n\r\t"
 WIDTH = 640
 HEIGHT = 480
@@ -23,7 +21,6 @@ TEXTBOX_BORDER_SIZE = 6
 TEXTBOX_PAD = 6
 TEXTBOX_X_TEXTOFF = 28
 FACE_X_OFF = 116
-TEXTBOX_LINE_SIZE = MONO_WIDTH_PX * 33
 TEXTBOX_LINE_HEIGHT = 36
 TIME_PER_CHAR = dt.timedelta(seconds=1) / 30
 TEXTBOX_WAVE_PERIOD = dt.timedelta(seconds=1)

@@ -768,13 +768,13 @@ class TextboxFont:
 pygame.font.init()
 
 
-DT_MONO = pygame.Font(constants.ASSETS / "fonts/dt_mono.ttf", 32)
-DT_MONO_64_TALL = pygame.Font(constants.ASSETS / "fonts/dt_mono.ttf", 64)
-DT_SANS = pygame.Font(constants.ASSETS / "fonts/dt_sans.ttf", 32)
-DT_SANS_64_TALL = pygame.Font(constants.ASSETS / "fonts/dt_sans.ttf", 64)
+DT_MONO_16X32 = pygame.Font(constants.ASSETS / "fonts/dt_mono.ttf", 32)
+DT_MONO_32X64 = pygame.Font(constants.ASSETS / "fonts/dt_mono.ttf", 64)
+DT_SANS_32 = pygame.Font(constants.ASSETS / "fonts/dt_sans.ttf", 32)
+DT_SANS_64 = pygame.Font(constants.ASSETS / "fonts/dt_sans.ttf", 64)
 
 
-DT_MONO_TEXTBOX = TextboxFont(font=DT_MONO, y_textoff=20)
+DT_MONO_TEXTBOX = TextboxFont(font=DT_MONO_16X32, y_textoff=20)
 UT_SANS_TEXTBOX = TextboxFont(
     font=pygame.Font(constants.ASSETS / "fonts/ut_sans.ttf", 32),
     y_textoff=26

@@ -224,7 +224,7 @@ class TitleScreen(StateHandler):
             helpers.blit(
                 state.window,
                 helpers.render_text(
-                    helpers.DT_SANS_64_TALL,
+                    helpers.DT_SANS_64,
                     helpers.rich_text("THE UNOFFICIAL")
                 ),
                 *top_area.pos_and_args(helpers.Align.MID, helpers.Align.MAX)
@@ -246,7 +246,7 @@ class TitleScreen(StateHandler):
             helpers.blit(
                 state.window,
                 helpers.render_text(
-                    helpers.DT_SANS_64_TALL,
+                    helpers.DT_SANS_64,
                     helpers.rich_text("ALARM CLOCK APP")
                 ),
                 *bottom_area.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
@@ -258,7 +258,7 @@ class TitleScreen(StateHandler):
             helpers.blit(
                 state.window,
                 helpers.render_text(
-                    helpers.DT_SANS,
+                    helpers.DT_SANS_32,
                     helpers.rich_text("Press Z to continue", helpers.GRAY127)
                 ),
                 *bottom_area.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
@@ -288,21 +288,21 @@ class SelectScreen(StateHandler):
         helpers.blit(
             state.window,
             helpers.render_text(
-                helpers.DT_SANS,
+                helpers.DT_SANS_32,
                 helpers.button_text(self.title, False),
                 helpers.Align.MID
             ),
             *draw_in.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
         )
         draw_in = draw_in.shift_edges(
-            top=constants.FONT_HEIGHT_PX + constants.UI_PAD
+            top=32 + constants.UI_PAD
         )
         state.window.fill(helpers.WHITE, draw_in.only(top=5))
         draw_in = draw_in.shift_edges(top=5 + constants.UI_PAD)
         helpers.blit(
             state.window,
             helpers.render_text(
-                helpers.DT_SANS,
+                helpers.DT_SANS_32,
                 helpers.join(
                     helpers.rich_text("\n"),
                     (
@@ -343,7 +343,11 @@ class ShowCenteredText(StateHandler):
     def __call__(self, state: State, /) -> None:
         helpers.blit(
             state.window,
-            helpers.render_text(helpers.DT_SANS, self.text, helpers.Align.MID),
+            helpers.render_text(
+                helpers.DT_SANS_32,
+                self.text,
+                helpers.Align.MID
+            ),
             *helpers.SCREEN_RECT.pos_and_args(*helpers.MID_MID)
         )
         if state.input.as_ui_key() == Key.X:
@@ -497,9 +501,6 @@ class Textbox:
             sounds: tuple[pygame.Sound, ...],
             phone_sound: bool,
     ) -> Textbox:
-        max_line_size: int = constants.TEXTBOX_LINE_SIZE
-        if face is not None:
-            max_line_size -= constants.FACE_X_OFF
         lines = helpers.rich_split(text, "\n")
         chars_to_pos = list[tuple[int, tuple[int, int]]]()
         time: int = 0
@@ -786,7 +787,7 @@ class DialogueScreen(StateHandler):
         if state.curr_frame - self._entry_time <= dt.timedelta(seconds=5):
             state.window.blit(
                 helpers.render_text(
-                    helpers.DT_MONO,
+                    helpers.DT_MONO_16X32,
                     helpers.rich_text("Press Esc to exit", helpers.GRAY127)
                 ),
                 (constants.UI_PAD, constants.UI_PAD)
@@ -902,8 +903,6 @@ construct with a function that returns the current time, and get/set
     def remaining(self, to: dt.timedelta, /) -> None:
         if to < dt.timedelta():
             raise ValueError("Cannot set remaining time to a negative number")
-        if self._stopwatch.running:
-            self._stopwatch.running = self._finish_at > self._stopwatch.elapsed
         self._finish_at = self._stopwatch.elapsed + to
 
     @property
@@ -1185,18 +1184,14 @@ persists even after exiting and reentering this screen."""
     RESET = enum.auto()
 
     def __call__(self, state: State, /) -> None:
-        dividing_height: int = (
-            constants.HEIGHT // 2
-            + 32
-            - constants.FONT_HEIGHT_PX // 2
-        )
+        dividing_height: int = constants.HEIGHT // 2 + 16
         top_area: helpers.Rect = helpers.SCREEN_RECT \
             .only(top=dividing_height) \
-            .shift_edges(bottom=constants.UI_PAD)
+            .shift_edges(bottom=-constants.UI_PAD)
         helpers.blit(
             state.window,
             helpers.render_text(
-                helpers.DT_MONO_64_TALL,
+                helpers.DT_MONO_32X64,
                 helpers.rich_text(
                     fixed_width_timedelta_string(state.stopwatch.elapsed)
                 ),
@@ -1228,7 +1223,7 @@ persists even after exiting and reentering this screen."""
         helpers.blit(
             state.window,
             helpers.render_text(
-                helpers.DT_MONO,
+                helpers.DT_MONO_16X32,
                 buttons_text,
                 helpers.Align.MID
             ),
@@ -1251,7 +1246,6 @@ persists even after exiting and reentering this screen."""
                 pass
 
 
-# TODO: Finish this class
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
 class TimerScreen(StateHandler):
@@ -1267,8 +1261,8 @@ even after exiting and reentering this screen."""
             raise IndexError
 
     def __call__(self, state: State, /) -> None:
-        line_size = 8
-        place_values = (
+        line_size: int = 8
+        place_values: tuple[dt.timedelta, ...] = (
             dt.timedelta(hours=10),
             dt.timedelta(hours=1),
             dt.timedelta(minutes=10),
@@ -1276,8 +1270,9 @@ even after exiting and reentering this screen."""
             dt.timedelta(seconds=10),
             dt.timedelta(seconds=1)
         )
-        string_indices = (0, 1, 3, 4, 6, 7)
-        max_digits = (9, 9, 5, 9, 5, 9)
+        string_indices: tuple[int, ...] = (0, 1, 3, 4, 6, 7)
+        max_digits: tuple[int, ...] = (9, 9, 5, 9, 5, 9)
+        dividing_width: int = constants.WIDTH // 2 + 88
         raw_timer: str = \
             fixed_width_timedelta_string(state.timer.remaining)[:line_size]
         rich_plus_minus_timer = \
@@ -1293,14 +1288,38 @@ even after exiting and reentering this screen."""
                     rich_plus_minus_timer[idx],
                     color=helpers.YELLOW
                 )
+        left_area: helpers.Rect = helpers.SCREEN_RECT \
+            .only(left=constants.WIDTH // 2 + 88) \
+            .shift_edges(right=-constants.UI_PAD)
+        right_area: helpers.Rect = helpers.SCREEN_RECT \
+            .shift_edges(left=dividing_width + constants.UI_PAD)
         helpers.blit(
             state.window,
             helpers.render_text(
-                helpers.DT_MONO_64_TALL,
+                helpers.DT_MONO_32X64,
                 rich_plus_minus_timer,
                 helpers.Align.MID
             ),
-            *helpers.SCREEN_RECT.pos_and_args(*helpers.MID_MID)
+            *left_area.pos_and_args(helpers.Align.MAX, helpers.Align.MID)
+        )
+        if state.timer.running:
+            button_text = helpers.button_text(
+                " Stop",
+                self.index == TimerScreen.MAX_INDEX
+            )
+        else:
+            button_text = helpers.button_text(
+                "Start",
+                self.index == TimerScreen.MAX_INDEX
+            )
+        helpers.blit(
+            state.window,
+            helpers.render_text(
+                helpers.DT_MONO_16X32,
+                button_text,
+                helpers.Align.MID
+            ),
+            *right_area.pos_and_args(helpers.Align.MIN, helpers.Align.MID)
         )
         match state.input.as_ui_key():
             case Key.UP if self.index != TimerScreen.MAX_INDEX:
@@ -1324,7 +1343,7 @@ even after exiting and reentering this screen."""
             case Key.RIGHT if self.index != TimerScreen.MAX_INDEX:
                 helpers.SQUEAK.play()
                 state.screen = copy.replace(self, index=self.index + 1)
-            case Key.Z:
+            case Key.Z if self.index == TimerScreen.MAX_INDEX:
                 helpers.SELECT.play()
                 state.timer.running ^= True
             case Key.X:
