@@ -52,6 +52,16 @@
         "face_fixed": true,
         "text": [
             {
+                "text": "* (And there goes my plan\n  to have hundreds of\n  fresh strong flowers.)"
+            }
+        ],
+        "sounds": "generic_textbox"
+    },
+    {
+        "face": "flowey",
+        "face_fixed": true,
+        "text": [
+            {
                 "text": "* (Though his\n  grandparents could...)"
             }
         ],

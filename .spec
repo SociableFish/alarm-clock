@@ -6,10 +6,7 @@ a = Analysis(
     ["src/alarm_clock/__main__.py"],
     pathex=[],
     binaries=[],
-    datas=[
-        ("assets/", "assets"),
-        ("config.json", ".")
-    ],
+    datas=[("assets/", "assets")],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
