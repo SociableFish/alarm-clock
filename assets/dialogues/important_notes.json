@@ -30,13 +30,5 @@
             }
         ],
         "sounds": "generic_textbox"
-    },
-    {
-        "text": [
-            {
-                "text": "Each one is separate and takes\nplace in a different universe."
-            }
-        ],
-        "sounds": "generic_textbox"
     }
 ]

@@ -50,19 +50,11 @@
         ]
     ],
     [
-        "Flowey Has Kids",
+        "July 4th, 3776",
         [
             [
-                "Chapter 1",
-                "flowey_has_kids_1.json"
-            ],
-            [
-                "Chapter 2",
-                "flowey_has_kids_2.json"
-            ],
-            [
-                "Chapter 3",
-                "flowey_has_kids_3.json"
+                "Frisk",
+                "0704_frisk.json"
             ]
         ]
     ]

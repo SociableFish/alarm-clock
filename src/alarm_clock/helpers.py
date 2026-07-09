@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 import abc
 from collections.abc import Callable, Iterable, Iterator
 import ctypes
@@ -118,7 +120,7 @@ def error_message_box(*, title: str, text: str) -> None:
 
 
 def warning_yesno_message_box(*, title: str, text: str) -> bool:
-    """Shows a Win32 warning message box, returns "was Yes selected"."""
+    """Shows a warning message box, returns "was Yes selected"."""
     match _message_box_w(
         0,
         str(text),
@@ -134,7 +136,7 @@ def warning_yesno_message_box(*, title: str, text: str) -> bool:
 
 
 def error_message_box_exit(*, title: str, text: str) -> NoReturn:
-    """Shows a Win32 error message box before calling `sys.exit(1)`."""
+    """Shows an error message box before calling `sys.exit(1)`."""
     pygame.display.quit()
     error_message_box(title=title, text=text)
     sys.exit(1)

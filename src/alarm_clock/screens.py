@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 import abc
 import bisect
 from collections.abc import Callable, Mapping
@@ -162,13 +164,14 @@ class Key(enum.Enum):
 
 
 UI_KEYS = frozenset((
-    Key.Z,
-    Key.X,
+    Key.D,  # Dismiss
+    Key.Z,  # Select
+    Key.X,  # Deny/Go back
     Key.UP,
     Key.DOWN,
     Key.LEFT,
     Key.RIGHT,
-    Key.ESCAPE
+    Key.ESCAPE  # Deny/Go back
 ))
 
 
@@ -804,8 +807,8 @@ class DialogueScreen(StateHandler):
                 chars=chars,
                 wave_time=state.curr_frame - self._last_textbox_entry
             ),
-            (constants.WIDTH // 2, constants.HEIGHT - constants.TEXTBOX_PAD),
-            (helpers.Align.MID, helpers.Align.MAX)
+            *helpers.SCREEN_RECT.shift_in(constants.TEXTBOX_PAD)
+            .pos_and_args(helpers.Align.MID, helpers.Align.MAX)
         )
         if index_changed and (sounds := textbox.sounds):
             if textbox.phone_sound and prev_chars == 0:
@@ -831,55 +834,77 @@ class DialogueScreen(StateHandler):
 @final
 class Stopwatch:
     """Generalized domain object, non-negative time not guaranteed. To use,
-construct with a function that returns the current time, and get/set `elapsed`
-(`datetime.timedelta`) and `running` (`bool`)."""
-    __slots__ = ("_now", "_elapsed_or_started")
+construct with a function that returns the current time. You can then:
+* Get/set `elapsed`
+    * Samples current time once iff `running`
+* Get/set `started_at`
+    * Samples current time once iff not `running`
+* Get/set `running`
+    * Get does not sample current time
+    * Set samples current time if changed to different value"""
+    __slots__ = ("_now", "_elapsed_or_started_at")
 
     _now: Callable[[], TimePoint]
-    _elapsed_or_started: dt.timedelta | TimePoint
+    _elapsed_or_started_at: dt.timedelta | TimePoint
 
     def __init__(self, now: Callable[[], TimePoint], /) -> None:
         self._now = now
-        self._elapsed_or_started = dt.timedelta()
-
-    def __repr__(self, /) -> str:
-        return (
-            f"<Stopwatch, id={id(self)}, elapsed={self.elapsed!r}, running="
-            f"{self.running!r}>"
-        )
+        self._elapsed_or_started_at = dt.timedelta()
 
     @property
     def elapsed(self, /) -> dt.timedelta:
-        match self._elapsed_or_started:
-            case dt.timedelta() as result:
-                return result
-            case TimePoint() as started:
-                return self._now() - started
+        match self._elapsed_or_started_at:
+            case dt.timedelta() as elapsed:
+                return elapsed
+            case TimePoint() as started_at:
+                return self._now() - started_at
 
     @elapsed.setter
     def elapsed(self, to: dt.timedelta, /) -> None:
-        match self._elapsed_or_started:
+        match self._elapsed_or_started_at:
             case dt.timedelta():
-                self._elapsed_or_started = to
+                self._elapsed_or_started_at = to
             case TimePoint():
-                self._elapsed_or_started = self._now() - to
+                self._elapsed_or_started_at = self._now() - to
+
+    @property
+    def started_at(self, /) -> TimePoint:
+        match self._elapsed_or_started_at:
+            case dt.timedelta() as elapsed:
+                return self._now() - elapsed
+            case TimePoint() as started_at:
+                return started_at
+
+    @started_at.setter
+    def started_at(self, to: TimePoint, /) -> None:
+        match self._elapsed_or_started_at:
+            case dt.timedelta():
+                self._elapsed_or_started_at = self._now() - to
+            case TimePoint():
+                self._elapsed_or_started_at = to
 
     @property
     def running(self, /) -> bool:
-        return isinstance(self._elapsed_or_started, TimePoint)
+        return isinstance(self._elapsed_or_started_at, TimePoint)
 
     @running.setter
     def running(self, to: bool, /) -> None:
         if self.running == to:
             return
-        self._elapsed_or_started = self._now() - self._elapsed_or_started
+        self._elapsed_or_started_at = self._now() - self._elapsed_or_started_at
 
 
 @final
 class Timer:
-    """Domain object modeling a timer storing a non-negative time. To use,
-construct with a function that returns the current time, and get/set
-`remaining` (non-negative `datetime.timedelta`) and `running` (`bool`)."""
+    """Generalized domain object, non-negative time not guaranteed. To use,
+construct with a function that returns the current time. You can then:
+* Get/set `remaining`
+    * Samples current time once iff `running`
+* Get/set `deadline`
+    * Samples current time once iff not `running`
+* Get/set `running`
+    * Get does not sample current time
+    * Set samples current time if changed to different value"""
     __slots__ = ("_stopwatch", "_finish_at")
 
     _stopwatch: Stopwatch
@@ -889,21 +914,21 @@ construct with a function that returns the current time, and get/set
         self._stopwatch = Stopwatch(now)
         self._finish_at = dt.timedelta()
 
-    def __repr__(self, /) -> str:
-        return (
-            f"<Timer, id={id(self):x}, remaining={self.remaining!r}, running=>"
-            f"{self.running!r}>"
-        )
-
     @property
     def remaining(self, /) -> dt.timedelta:
-        return max(self._finish_at - self._stopwatch.elapsed, dt.timedelta())
+        return self._finish_at - self._stopwatch.elapsed
 
     @remaining.setter
     def remaining(self, to: dt.timedelta, /) -> None:
-        if to < dt.timedelta():
-            raise ValueError("Cannot set remaining time to a negative number")
         self._finish_at = self._stopwatch.elapsed + to
+
+    @property
+    def deadline(self, /) -> TimePoint:
+        return self._stopwatch.started_at + self._finish_at
+
+    @deadline.setter
+    def deadline(self, to: TimePoint, /) -> None:
+        self._finish_at = to - self._stopwatch.started_at
 
     @property
     def running(self, /) -> bool:
@@ -926,7 +951,186 @@ stored separately, they are counted as 24 hours each."""
 
 
 @final
+class StopwatchScreen(enum.Enum):
+    """Does not store a stopwatch, that's done inside `State` so that it
+persists even after exiting and reentering this screen."""
+    # Buttons arranged like that horizontally
+    START_STOP = enum.auto()
+    RESET = enum.auto()
+
+    def __call__(self, state: State, /) -> None:
+        dividing_height: int = constants.HEIGHT // 2 + 16
+        top_area: helpers.Rect = helpers.SCREEN_RECT \
+            .only(top=dividing_height) \
+            .shift_edges(bottom=-constants.UI_PAD)
+        helpers.blit(
+            state.window,
+            helpers.render_text(
+                helpers.DT_MONO_32X64,
+                helpers.rich_text(
+                    fixed_width_timedelta_string(state.stopwatch.elapsed)
+                ),
+                helpers.Align.MID
+            ),
+            *top_area.pos_and_args(helpers.Align.MID, helpers.Align.MAX)
+        )
+        bottom_area: helpers.Rect = helpers.SCREEN_RECT \
+            .shift_edges(top=dividing_height + constants.UI_PAD)
+        buttons_text: helpers.RichText
+        if state.stopwatch.running:
+            buttons_text = (
+                helpers.button_text(
+                    "Stop",
+                    self == StopwatchScreen.START_STOP
+                )
+                + helpers.rich_text("  ")
+                + helpers.button_text("Reset", self == StopwatchScreen.RESET)
+            )
+        else:
+            buttons_text = (
+                helpers.button_text(
+                    "Start",
+                    self == StopwatchScreen.START_STOP
+                )
+                + helpers.rich_text(" ")
+                + helpers.button_text("Reset", self == StopwatchScreen.RESET)
+            )
+        helpers.blit(
+            state.window,
+            helpers.render_text(
+                helpers.DT_MONO_16X32,
+                buttons_text,
+                helpers.Align.MID
+            ),
+            *bottom_area.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
+        )
+        match self, state.input.as_ui_key():
+            case StopwatchScreen.RESET, Key.LEFT:
+                helpers.SQUEAK.play()
+                state.screen = StopwatchScreen.START_STOP
+            case StopwatchScreen.START_STOP, Key.RIGHT:
+                helpers.SQUEAK.play()
+                state.screen = StopwatchScreen.RESET
+            case _, Key.X:
+                state.move_to_parent_screen()
+            case StopwatchScreen.START_STOP, Key.Z:
+                state.stopwatch.running ^= True
+            case StopwatchScreen.RESET, Key.Z:
+                state.stopwatch.elapsed = dt.timedelta()
+            case _:
+                pass
+
+
+@final
 @dataclasses.dataclass(frozen=True, slots=True)
+class TimerScreen(StateHandler):
+    """Does not store a timer, that's done inside `State` so that it persists
+even after exiting and reentering this screen."""
+    # 0 1 2 3 4 5 6
+    # x x:x x:x x [Start/Stop]
+    MAX_INDEX: ClassVar[int] = 6
+    index: int = MAX_INDEX
+
+    def __post_init__(self, /) -> None:
+        if self.index not in range(TimerScreen.MAX_INDEX + 1):
+            raise IndexError
+
+    def __call__(self, state: State, /) -> None:
+        line_size: int = 8
+        place_values: tuple[dt.timedelta, ...] = (
+            dt.timedelta(hours=10),
+            dt.timedelta(hours=1),
+            dt.timedelta(minutes=10),
+            dt.timedelta(minutes=1),
+            dt.timedelta(seconds=10),
+            dt.timedelta(seconds=1)
+        )
+        string_indices: tuple[int, ...] = (0, 1, 3, 4, 6, 7)
+        max_digits: tuple[int, ...] = (9, 9, 5, 9, 5, 9)
+        dividing_width: int = constants.WIDTH // 2 + 88
+        nonnegative_remaining: dt.timedelta = \
+            max(state.timer.remaining, dt.timedelta())
+        raw_timer: str = \
+            fixed_width_timedelta_string(nonnegative_remaining)[:line_size]
+        rich_plus_minus_timer = \
+            list(
+                helpers.rich_text("++ ++ ++\n", helpers.GRAY127)
+                + helpers.rich_text(raw_timer)
+                + helpers.rich_text("\n-- -- --", helpers.GRAY127)
+            )
+        if self.index != TimerScreen.MAX_INDEX:
+            for line in range(3):
+                idx = (line_size + 1) * line + string_indices[self.index]
+                rich_plus_minus_timer[idx] = copy.replace(
+                    rich_plus_minus_timer[idx],
+                    color=helpers.YELLOW
+                )
+        left_area: helpers.Rect = helpers.SCREEN_RECT \
+            .only(left=constants.WIDTH // 2 + 88) \
+            .shift_edges(right=-constants.UI_PAD)
+        right_area: helpers.Rect = helpers.SCREEN_RECT \
+            .shift_edges(left=dividing_width + constants.UI_PAD)
+        helpers.blit(
+            state.window,
+            helpers.render_text(
+                helpers.DT_MONO_32X64,
+                rich_plus_minus_timer,
+                helpers.Align.MID
+            ),
+            *left_area.pos_and_args(helpers.Align.MAX, helpers.Align.MID)
+        )
+        if state.timer.running:
+            button_text = helpers.button_text(
+                " Stop",
+                self.index == TimerScreen.MAX_INDEX
+            )
+        else:
+            button_text = helpers.button_text(
+                "Start",
+                self.index == TimerScreen.MAX_INDEX
+            )
+        helpers.blit(
+            state.window,
+            helpers.render_text(
+                helpers.DT_MONO_16X32,
+                button_text,
+                helpers.Align.MID
+            ),
+            *right_area.pos_and_args(helpers.Align.MIN, helpers.Align.MID)
+        )
+        match state.input.as_ui_key():
+            case Key.UP if self.index != TimerScreen.MAX_INDEX:
+                helpers.SQUEAK.play()
+                to_add: dt.timedelta = place_values[self.index]
+                if (
+                    raw_timer[string_indices[self.index]]
+                    == str(max_digits[self.index])
+                ):
+                    to_add *= -max_digits[self.index]
+                state.timer.remaining = nonnegative_remaining + to_add
+            case Key.DOWN if self.index != TimerScreen.MAX_INDEX:
+                helpers.SQUEAK.play()
+                to_sub: dt.timedelta = place_values[self.index]
+                if raw_timer[string_indices[self.index]] == "0":
+                    to_sub *= -max_digits[self.index]
+                state.timer.remaining = nonnegative_remaining - to_sub
+            case Key.LEFT if self.index != 0:
+                helpers.SQUEAK.play()
+                state.screen = copy.replace(self, index=self.index - 1)
+            case Key.RIGHT if self.index != TimerScreen.MAX_INDEX:
+                helpers.SQUEAK.play()
+                state.screen = copy.replace(self, index=self.index + 1)
+            case Key.Z if self.index == TimerScreen.MAX_INDEX:
+                helpers.SELECT.play()
+                state.timer.running ^= True
+            case Key.X:
+                state.move_to_parent_screen()
+            case _:
+                pass
+
+
+@final
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class Config:
     @staticmethod
     def from_json(config: Json, /) -> Config:
@@ -1073,6 +1277,13 @@ class State:
         if len(self._screens) > 1:
             self._screens.pop()
 
+    def went_off_handler(self, /) -> None:
+        if (
+            self.timer.running
+            and self.prev_frame <= self.timer.deadline <= self.curr_frame
+        ):
+            raise NotImplementedError
+
     def event_loop(self, /) -> NoReturn:
         pressed = set[Key]()
         self._prev_frame = TimePoint.now()
@@ -1099,6 +1310,7 @@ class State:
             )
             self.window.fill(helpers.BLACK)
             self.screen(self)
+            self.went_off_handler()
             self._prev_frame = self.curr_frame
             pygame.display.update()
 
@@ -1147,209 +1359,14 @@ CREDITS_SCREEN = ShowCenteredText(
     + helpers.rich_text(
         "by Toby Fox\n"
         "\n"
-        "Fonts from\n"
-        "https://gitlab.com/cartr/undertale-fonts\n"
-        "by Harry Wakamatsu and rilencavy\n"
-        "\n"
-        "ALARMCLOCK.exe and associated fanfiction by\n"
-        "SociableFish\n"
-    )
-)
-COPYRIGHT_SCREEN = ShowCenteredText(
-    helpers.rich_text(
-        "Undertale copyright Toby Fox 2015-2017.\n"
-        "All rights reserved.\n"
-        "\n"
-        "Undertale Alarm Clock Winter Dialogue\n"
-        "Copyright Toby Fox 2020.\n"
-        "All rights reserved.\n"
-        "\n"
-        "This program copyright 2026 SociableFish.\n"
-        "All rights reserved.\n"
+        "ALARMCLOCK by SociableFish\n"
         "\n"
     ) + helpers.rich_text(
-        "See COPYRIGHT and LICENSE files\n"
+        "See COPYRIGHT file and LICENSES folder\n"
         "for more information.",
         helpers.YELLOW
     )
 )
-
-
-@final
-class StopwatchScreen(enum.Enum):
-    """Does not store a stopwatch, that's done inside `State` so that it
-persists even after exiting and reentering this screen."""
-    # Buttons arranged like that horizontally
-    START_STOP = enum.auto()
-    RESET = enum.auto()
-
-    def __call__(self, state: State, /) -> None:
-        dividing_height: int = constants.HEIGHT // 2 + 16
-        top_area: helpers.Rect = helpers.SCREEN_RECT \
-            .only(top=dividing_height) \
-            .shift_edges(bottom=-constants.UI_PAD)
-        helpers.blit(
-            state.window,
-            helpers.render_text(
-                helpers.DT_MONO_32X64,
-                helpers.rich_text(
-                    fixed_width_timedelta_string(state.stopwatch.elapsed)
-                ),
-                helpers.Align.MID
-            ),
-            *top_area.pos_and_args(helpers.Align.MID, helpers.Align.MAX)
-        )
-        bottom_area: helpers.Rect = helpers.SCREEN_RECT \
-            .shift_edges(top=dividing_height + constants.UI_PAD)
-        buttons_text: helpers.RichText
-        if state.stopwatch.running:
-            buttons_text = (
-                helpers.button_text(
-                    "Stop",
-                    self == StopwatchScreen.START_STOP
-                )
-                + helpers.rich_text("  ")
-                + helpers.button_text("Reset", self == StopwatchScreen.RESET)
-            )
-        else:
-            buttons_text = (
-                helpers.button_text(
-                    "Start",
-                    self == StopwatchScreen.START_STOP
-                )
-                + helpers.rich_text(" ")
-                + helpers.button_text("Reset", self == StopwatchScreen.RESET)
-            )
-        helpers.blit(
-            state.window,
-            helpers.render_text(
-                helpers.DT_MONO_16X32,
-                buttons_text,
-                helpers.Align.MID
-            ),
-            *bottom_area.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
-        )
-        match self, state.input.as_ui_key():
-            case StopwatchScreen.RESET, Key.LEFT:
-                helpers.SQUEAK.play()
-                state.screen = StopwatchScreen.START_STOP
-            case StopwatchScreen.START_STOP, Key.RIGHT:
-                helpers.SQUEAK.play()
-                state.screen = StopwatchScreen.RESET
-            case _, Key.X:
-                state.move_to_parent_screen()
-            case StopwatchScreen.START_STOP, Key.Z:
-                state.stopwatch.running ^= True
-            case StopwatchScreen.RESET, Key.Z:
-                state.stopwatch.elapsed = dt.timedelta()
-            case _:
-                pass
-
-
-@final
-@dataclasses.dataclass(frozen=True, slots=True)
-class TimerScreen(StateHandler):
-    """Does not store a timer, that's done inside `State` so that it persists
-even after exiting and reentering this screen."""
-    # 0 1 2 3 4 5 6
-    # x x:x x:x x [Start/Stop]
-    MAX_INDEX: ClassVar[int] = 6
-    index: int = MAX_INDEX
-
-    def __post_init__(self, /) -> None:
-        if self.index not in range(TimerScreen.MAX_INDEX + 1):
-            raise IndexError
-
-    def __call__(self, state: State, /) -> None:
-        line_size: int = 8
-        place_values: tuple[dt.timedelta, ...] = (
-            dt.timedelta(hours=10),
-            dt.timedelta(hours=1),
-            dt.timedelta(minutes=10),
-            dt.timedelta(minutes=1),
-            dt.timedelta(seconds=10),
-            dt.timedelta(seconds=1)
-        )
-        string_indices: tuple[int, ...] = (0, 1, 3, 4, 6, 7)
-        max_digits: tuple[int, ...] = (9, 9, 5, 9, 5, 9)
-        dividing_width: int = constants.WIDTH // 2 + 88
-        raw_timer: str = \
-            fixed_width_timedelta_string(state.timer.remaining)[:line_size]
-        rich_plus_minus_timer = \
-            list(
-                helpers.rich_text("++ ++ ++\n", helpers.GRAY127)
-                + helpers.rich_text(raw_timer)
-                + helpers.rich_text("\n-- -- --", helpers.GRAY127)
-            )
-        if self.index != TimerScreen.MAX_INDEX:
-            for line in range(3):
-                idx = (line_size + 1) * line + string_indices[self.index]
-                rich_plus_minus_timer[idx] = copy.replace(
-                    rich_plus_minus_timer[idx],
-                    color=helpers.YELLOW
-                )
-        left_area: helpers.Rect = helpers.SCREEN_RECT \
-            .only(left=constants.WIDTH // 2 + 88) \
-            .shift_edges(right=-constants.UI_PAD)
-        right_area: helpers.Rect = helpers.SCREEN_RECT \
-            .shift_edges(left=dividing_width + constants.UI_PAD)
-        helpers.blit(
-            state.window,
-            helpers.render_text(
-                helpers.DT_MONO_32X64,
-                rich_plus_minus_timer,
-                helpers.Align.MID
-            ),
-            *left_area.pos_and_args(helpers.Align.MAX, helpers.Align.MID)
-        )
-        if state.timer.running:
-            button_text = helpers.button_text(
-                " Stop",
-                self.index == TimerScreen.MAX_INDEX
-            )
-        else:
-            button_text = helpers.button_text(
-                "Start",
-                self.index == TimerScreen.MAX_INDEX
-            )
-        helpers.blit(
-            state.window,
-            helpers.render_text(
-                helpers.DT_MONO_16X32,
-                button_text,
-                helpers.Align.MID
-            ),
-            *right_area.pos_and_args(helpers.Align.MIN, helpers.Align.MID)
-        )
-        match state.input.as_ui_key():
-            case Key.UP if self.index != TimerScreen.MAX_INDEX:
-                helpers.SQUEAK.play()
-                to_add: dt.timedelta = place_values[self.index]
-                if (
-                    raw_timer[string_indices[self.index]]
-                    == str(max_digits[self.index])
-                ):
-                    to_add *= -max_digits[self.index]
-                state.timer.remaining += to_add
-            case Key.DOWN if self.index != TimerScreen.MAX_INDEX:
-                helpers.SQUEAK.play()
-                to_sub: dt.timedelta = place_values[self.index]
-                if raw_timer[string_indices[self.index]] == "0":
-                    to_sub *= -max_digits[self.index]
-                state.timer.remaining -= to_sub
-            case Key.LEFT if self.index != 0:
-                helpers.SQUEAK.play()
-                state.screen = copy.replace(self, index=self.index - 1)
-            case Key.RIGHT if self.index != TimerScreen.MAX_INDEX:
-                helpers.SQUEAK.play()
-                state.screen = copy.replace(self, index=self.index + 1)
-            case Key.Z if self.index == TimerScreen.MAX_INDEX:
-                helpers.SELECT.play()
-                state.timer.running ^= True
-            case Key.X:
-                state.move_to_parent_screen()
-            case _:
-                pass
 
 
 MAIN_MENU = SelectScreen("Main Menu", (
@@ -1357,6 +1374,5 @@ MAIN_MENU = SelectScreen("Main Menu", (
     ("Alarms", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
     ("Timer", helpers.ReturnArg(TimerScreen(TimerScreen.MAX_INDEX))),
     ("Stopwatch", helpers.ReturnArg(StopwatchScreen.START_STOP)),
-    ("Credits", helpers.ReturnArg(CREDITS_SCREEN)),
-    ("Copyright", helpers.ReturnArg(COPYRIGHT_SCREEN))
+    ("Credits", helpers.ReturnArg(CREDITS_SCREEN))
 ))

@@ -9,3 +9,111 @@ PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License along with
 this program. If not, see <https://www.gnu.org/licenses/>.
+
+Assets (all located in ./assets in source and ./ALARMCLOCK/_internal/assets in a
+binary) not listed below are owned by SociableFish and licensed under CC BY-SA
+4.0.
+
+GNU GPL Version 3.0 located in ./LICENSES/GPL-3.0-or-later.txt.
+CC BY-SA Version 4.0 located in ./LICENSES/CC-BY-SA-4.0.txt.
+
+This program depends on other separately copyrighted intellectual properties:
+
+--------------------------------------------------------------------------------
+
+Python (Only distributed in binaries)
+
+Copyright © 2001 Python Software Foundation; All Rights Reserved
+
+Licensed under Python Software Foundation License Version 2
+
+Required modification summary:
+Unmodified.
+
+Python Software Foundation License Version 2 located in ./LICENSES/PSF-2.0.txt.
+
+--------------------------------------------------------------------------------
+
+PyInstaller Bootloader and Run-time Hooks (Only distributed in binaries)
+
+Copyright (c) 2010-2023, PyInstaller Development Team
+Copyright (c) 2005-2009, Giovanni Bajo
+Based on previous work under copyright (c) 2002 McMillan Enterprises, Inc.
+
+PyInstaller is licensed under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2 of the License,
+or (at your option) any later version.
+
+Run-time Hooks are a different kind of files embedded within the final
+executable. To ease moving them into a separate repository, or into the
+respective project, these files are now licensed under the Apache License,
+Version 2.0.
+
+GNU GPL Version 2.0 located in ./LICENSES/GPL-2.0-or-later.txt.
+Apache License Version 2.0 located in ./LICENSES/Apache-2.0.txt.
+
+--------------------------------------------------------------------------------
+
+Pygame Community Edition (Only distributed in binaries)
+
+Licensed under GNU LGPL Version 2.1 or later.
+
+GNU LGPL Version 2.1 located in ./LICENSES/LGPL-2.1-or-later.txt.
+
+--------------------------------------------------------------------------------
+
+Setuptools
+
+Licensed under MIT License.
+
+MIT License located in ./LICENSES/MIT.txt.
+
+--------------------------------------------------------------------------------
+
+Determination Mono and Determination Sans Fonts
+
+Copyright Harry Wakamatsu 2015. All rights reserved.
+
+--------------------------------------------------------------------------------
+
+Undertale Sans and Undertale Papyrus Fonts
+
+Copyright rilencavy 2015. All rights reserved.
+
+Licensed under CC BY-SA Version 3.0.
+
+CC BY-SA Version 3.0 located in ./LICENSES/CC-BY-SA-3.0.txt.
+
+--------------------------------------------------------------------------------
+
+Undertale 1.08
+
+© Toby Fox 2015-2017. All rights reserved.
+
+Some assets and sound effects used according to Toby Fox's fanwork policy:
+* ./assets/icon.ico
+* ./assets/undertale_logo.png
+* All files in ./assets/sounds
+* All image files in ./assets/faces
+    * Except those in ./assets/faces/chara and ./assets/faces/frisk
+
+(In a binary, change . to ./ALARMCLOCK/_internal)
+
+--------------------------------------------------------------------------------
+
+Undertale Alarm Clock Dialogue
+
+Copyright Toby Fox 2020. All rights reserved.
+
+Assets used according to Toby Fox's fanwork policy:
+* ./assets/dialogues/alphys.json
+* ./assets/dialogues/asgore.json
+* ./assets/dialogues/flowey.json
+* ./assets/dialogues/mettaton.json
+* ./assets/dialogues/napstablook.json
+* ./assets/dialogues/papyrus.json
+* ./assets/dialogues/sans.json
+* ./assets/dialogues/toriel.json
+* ./assets/dialogues/undyne.json
+
+(In a binary, change . to ./ALARMCLOCK/_internal)
