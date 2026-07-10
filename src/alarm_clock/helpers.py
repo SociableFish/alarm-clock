@@ -2,23 +2,22 @@
 
 import abc
 from collections.abc import Callable, Iterable, Iterator
-import ctypes
-import ctypes.wintypes
 import dataclasses
 import datetime as dt
 import enum
 import functools
 import itertools
-import io
 import math
 import os
 import pathlib
 import random
 import re
+import shutil
 import sys
+from tkinter import messagebox
 from types import MappingProxyType
 from typing import Generic, NamedTuple, final, Literal, NewType, NoReturn, \
-    overload, Protocol, runtime_checkable, Self, TypeVar
+    Protocol, runtime_checkable, Self, TypeVar
 
 import pygame
 
@@ -44,7 +43,7 @@ class CustomErrorMessageBox(Protocol):
 
     @property
     @abc.abstractmethod
-    def text(self, /) -> str:
+    def message(self, /) -> str:
         raise NotImplementedError
 
 
@@ -92,168 +91,30 @@ an iterator. Generalization of `itertools.chain.from_iterable`."""
         yield from it
 
 
-_message_box_w: Callable[[Literal[0], str, str, int], int] = \
-    ctypes.WINFUNCTYPE(
-        ctypes.c_int,
-        ctypes.wintypes.HWND,
-        ctypes.wintypes.LPCWSTR,
-        ctypes.wintypes.LPCWSTR,
-        ctypes.wintypes.UINT
-    )(
-        ("MessageBoxW", ctypes.windll.user32),
-        ((1, "hwnd", 0), (1, "text"), (1, "title"), (1, "type"))
-    )
-
-
-_MB_ICONERROR = 0x00000010
-_MB_ICONWARNING = 0x00000030
-_MB_OK = 0x00000000
-_MB_YESNO = 0x00000004
-_IDYES = 6
-_IDNO = 7
-
-
-def error_message_box(*, title: str, text: str) -> None:
-    """Shows a Win32 error message box."""
-    if not _message_box_w(0, str(text), str(title), _MB_ICONERROR | _MB_OK):
-        sys.exit(1)
-
-
-def warning_yesno_message_box(*, title: str, text: str) -> bool:
-    """Shows a warning message box, returns "was Yes selected"."""
-    match _message_box_w(
-        0,
-        str(text),
-        str(title),
-        _MB_ICONWARNING | _MB_YESNO
-    ):
-        case r if r == _IDYES:
-            return True
-        case r if r == _IDNO:
-            return False
-        case _:
-            sys.exit(1)
-
-
-def error_message_box_exit(*, title: str, text: str) -> NoReturn:
-    """Shows an error message box before calling `sys.exit(1)`."""
+def showerror_exit(*, title: str, message: str) -> NoReturn:
+    """Closes the display and shows an error message box before calling
+`sys.exit(1)`."""
     pygame.display.quit()
-    error_message_box(title=title, text=text)
+    messagebox.showerror(title=title, message=message)
     sys.exit(1)
 
 
 def invalid_internal_path(path: StrPath, /) -> NoReturn:
-    error_message_box_exit(
+    showerror_exit(
         title="Invalid internal file or folder!",
-        text=absolute(path)
+        message=absolute(path)
     )
 
 
-@final
-class _OPENFILENAMEW(ctypes.Structure):
-    """Type corresponding to the Windows type `OPENFILENAMEW`."""
-
-    _fields_ = (
-        ("lStructSize", ctypes.wintypes.DWORD),
-        ("hwndOwner", ctypes.wintypes.HWND),
-        ("hInstance", ctypes.wintypes.HINSTANCE),
-        ("lpstrFilter", ctypes.wintypes.LPCWSTR),
-        ("lpstrCustomFilter", ctypes.wintypes.LPWSTR),
-        ("nMaxCustFilter", ctypes.wintypes.DWORD),
-        ("nFilterIndex", ctypes.wintypes.DWORD),
-        ("lpstrFile", ctypes.wintypes.LPWSTR),
-        ("nMaxFile", ctypes.wintypes.DWORD),
-        ("lpstrFileTitle", ctypes.wintypes.LPWSTR),
-        ("nMaxFileTitle", ctypes.wintypes.DWORD),
-        ("lpstrInitialDir", ctypes.wintypes.LPCWSTR),
-        ("lpstrTitle", ctypes.wintypes.LPCWSTR),
-        ("Flags", ctypes.wintypes.DWORD),
-        ("nFileOffset", ctypes.wintypes.WORD),
-        ("nFileExtension", ctypes.wintypes.WORD),
-        ("lpstrDefExt", ctypes.wintypes.LPCWSTR),
-        ("lCustData", ctypes.wintypes.LPARAM),
-        ("lpfnHook", ctypes.wintypes.LPVOID),
-        ("lpTemplateName", ctypes.wintypes.LPCWSTR),
-        ("pvReserved", ctypes.wintypes.LPVOID),
-        ("dwReserved", ctypes.wintypes.DWORD),
-        ("FlagsEx", ctypes.wintypes.DWORD),
-    )
-
-
-@overload
-def _string_decay(arr: ctypes.Array[ctypes.c_char], /) -> ctypes.c_char_p:
-    """Performs array decay, requiring the array to be nonempty and
-null-terminated. (Types in C: `char[N]` -> `char*`)."""
-    ...
-
-
-@overload
-def _string_decay(arr: ctypes.Array[ctypes.c_wchar], /) -> ctypes.c_wchar_p:
-    """Performs array decay, requiring the array to be nonempty and
-null-terminated. (Types in C: `wchar_t[N]` -> `wchar_t*`)."""
-    ...
-
-
-def _string_decay(
-        arr: ctypes.Array[ctypes.c_char] | ctypes.Array[ctypes.c_wchar],
-        /
-) -> ctypes.c_char_p | ctypes.c_wchar_p:
-    """Performs array decay, requiring the array to be nonempty and
-null-terminated."""
-    NULLS = frozenset[Literal["\0", b"\0"]](["\0", b"\0"])
-    for val in arr:
-        if val in NULLS:
-            break
-    else:  # nobreak
-        raise ValueError("Array is not null-terminated")
-    if arr._type_ is ctypes.c_char:
-        return ctypes.cast(arr, ctypes.c_char_p)
-    elif arr._type_ is ctypes.c_wchar:
-        return ctypes.cast(arr, ctypes.c_wchar_p)
-    else:
-        assert False
-
-
-def open_file_dialog(
-        *,
-        title: str = "Select a file",
-        filter: Iterable[tuple[str, str]] = (("All Files", "*.*"),)
-) -> pathlib.Path | None:
-    OFN_FILEMUSTEXIST = 0x00001000
-    OFN_PATHMUSTEXIST = 0x00000800
-    TRUE_MAX_PATH = 32768
-    with io.StringIO() as filter_io:
-        for name, pattern in filter:
-            if "\0" in name or "\0" in pattern:
-                raise ValueError("No string in filter may contain NUL")
-            filter_io.write(name)
-            filter_io.write("\0")
-            filter_io.write(pattern)
-            filter_io.write("\0")
-        filter_str: str = filter_io.getvalue()
-    buffer: ctypes.Array[ctypes.c_wchar] = \
-        ctypes.create_unicode_buffer(TRUE_MAX_PATH + 100)
-    ofn = _OPENFILENAMEW()
-    ofn.lStructSize = ctypes.sizeof(ofn)
-    ofn.lpstrFile = _string_decay(buffer)
-    ofn.nMaxFile = len(buffer)
-    ofn.lpstrTitle = title
-    ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST
-    ofn.lpstrFilter = filter_str
-    if ctypes.windll.comdlg32.GetOpenFileNameW(ctypes.byref(ofn)):
-        return pathlib.Path(buffer.value)
-    return None
-
-
-def raise_with_title_and_text(
+def raise_with_title_and_message(
         exc: BaseException,
         /,
         *,
         title: str,
-        text: str
+        message: str
 ) -> NoReturn:
     exc.title = title  # type: ignore
-    exc.text = text  # type: ignore
+    exc.message = message  # type: ignore
     raise exc
 
 
@@ -269,6 +130,19 @@ def cache[**P, R](f: Callable[P, R], /) -> Callable[P, R]:
     return functools.cache(f)  # type: ignore
 
 
+def remove_if_present(path: StrPath, /) -> None:
+    """Works for both files and directories."""
+    try:
+        try:
+            os.remove(path)
+        except FileNotFoundError:
+            pass
+        except OSError:
+            shutil.rmtree(path)
+    except FileNotFoundError:
+        pass
+
+
 @cache
 def _cached_image_load(filename: AbsPath, /) -> pygame.Surface:
     try:
@@ -276,10 +150,10 @@ def _cached_image_load(filename: AbsPath, /) -> pygame.Surface:
         with open(filename, "rb") as file:
             return pygame.image.load(file, namehint=filename)
     except pygame.error as exc:
-        raise_with_title_and_text(
+        raise_with_title_and_message(
             exc,
             title="Invalid image",
-            text=f"{filename!r} is not an image of a recognized format"
+            message=f"{filename!r} is not an image of a recognized format"
         )
 
 

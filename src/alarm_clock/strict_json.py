@@ -192,16 +192,16 @@ def _cached_load_from_filename(filename: helpers.AbsPath, /) -> Json:
     try:
         return loads(pathlib.Path(filename).read_text(encoding="utf-8"))
     except UnicodeDecodeError as exc:
-        helpers.raise_with_title_and_text(
+        helpers.raise_with_title_and_message(
             exc,
             title="Invalid JSON",
-            text="JSON only requires applications to support UTF-8"
+            message="JSON only requires applications to support UTF-8"
         )
     except JSONDecodeError as exc:
-        helpers.raise_with_title_and_text(
+        helpers.raise_with_title_and_message(
             exc,
             title="Invalid JSON",
-            text=f"{filename!r} is not valid JSON:\n{exc.args[0]}"
+            message=f"{filename!r} is not valid JSON:\n{exc.args[0]}"
         )
 
 

@@ -22,27 +22,26 @@ def main() -> NoReturn:
             constants.ASSETS / "icon.ico"
         ))
         pygame.display.set_caption("UNOFFICIAL Undertale Alarm Clock")
-        with screens.State(window) as state:
-            state.event_loop()
+        screens.State(window).event_loop()
     except FileNotFoundError as exc:
         filename: Any = exc.filename
         if not isinstance(filename, str | bytes):
-            helpers.error_message_box_exit(
+            helpers.showerror_exit(
                 title="FileNotFoundError from library has invalid filename",
-                text=traceback.format_exc()
+                message=traceback.format_exc()
             )
         if isinstance(filename, bytes):
             filename = os.fsdecode(filename)
-        helpers.error_message_box_exit(
+        helpers.showerror_exit(
             title="File or directory not found",
-            text=f"Expected file or directory at {filename!r}"
+            message=f"Expected file or directory at {filename!r}"
         )
     except Exception as exc:
         if isinstance(exc, helpers.CustomErrorMessageBox):
-            helpers.error_message_box_exit(title=exc.title, text=exc.text)
-        helpers.error_message_box_exit(
+            helpers.showerror_exit(title=exc.title, message=exc.message)
+        helpers.showerror_exit(
             title="Unhandled exception!",
-            text=traceback.format_exc()
+            message=traceback.format_exc()
         )
     finally:
         pygame.quit()

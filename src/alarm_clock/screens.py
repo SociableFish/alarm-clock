@@ -13,7 +13,8 @@ import os
 import pathlib
 import random
 import sys
-from typing import ClassVar, final, override, NoReturn, Protocol, Self
+from tkinter import messagebox
+from typing import ClassVar, final, override, NoReturn, Protocol
 
 import pygame
 
@@ -204,14 +205,16 @@ UNDERTALE_LOGO = pygame.transform.scale_by(
 
 
 @final
-@dataclasses.dataclass(slots=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class TitleScreen(StateHandler):
     entry_time: TimePoint | None = None
 
     @override
     def __call__(self, state: State, /) -> None:
         if self.entry_time is None:
-            self.entry_time = state.curr_frame
+            state.screen = TitleScreen(entry_time=state.curr_frame)
+            state.screen(state)
+            return
         render_first_line_at = dt.timedelta(seconds=1)
         render_second_line_at = dt.timedelta(seconds=3)
         render_third_line_at = dt.timedelta(seconds=5)
@@ -1130,25 +1133,40 @@ even after exiting and reentering this screen."""
 
 
 @final
-@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(slots=True, kw_only=True)
 class Config:
+    """Current schema (everything must be backwards compatible, but loading
+configurations with past versions is not guaranteed):
+
+`config.json` must be a JSON object with only these keys:
+* `"use_12_hour_time"` (optional, default `false`)
+    * Must be a JSON boolean"""
+    use_12_hour_time: bool = False
+
     @staticmethod
     def from_json(config: Json, /) -> Config:
         if not isinstance(config, Mapping):
             raise ValueError
-        if not config.keys() <= set():
+        if not config.keys() <= {"use_12_hour_time"}:
             raise ValueError
-        return Config()
+        if not isinstance(
+            use_12_hour_time := config.get("use_12_hour_time", False),
+            bool
+        ):
+            raise ValueError
+        return Config(use_12_hour_time=use_12_hour_time)
 
     def to_json(self, /) -> EncodeInput:
-        return {}
+        return {
+            "use_12_hour_time": self.use_12_hour_time
+        }
 
 
 @final
 class State:
     __slots__ = (
         "_config",
-        "_from_invalid",
+        "_from_invalid_config",
         "_window",
         "_screens",
         "_input",
@@ -1160,7 +1178,7 @@ class State:
     )
 
     _config: Config
-    _from_invalid: bool
+    _from_invalid_config: bool
     _window: pygame.Surface
     _screens: list[StateHandler]
     _input: Input
@@ -1178,20 +1196,20 @@ class State:
             self._config = Config.from_json(
                 strict_json.load_from_filename(constants.CONFIG)
             )
-            self._from_invalid = False
+            self._from_invalid_config = False
         except FileNotFoundError:
             self._config = Config()
-            self._from_invalid = False
+            self._from_invalid_config = False
         except ValueError, OSError:
-            helpers.error_message_box(
+            messagebox.showerror(
                 title="Invalid configuration file",
-                text=(
-                    f"{constants.CONFIG!s} is not valid, assuming default app "
-                    "configuration"
+                message=(
+                    f"{constants.CONFIG!s} is not valid or is a folder, "
+                    "assuming default app configuration"
                 )
             )
             self._config = Config()
-            self._from_invalid = True
+            self._from_invalid_config = True
         self._window = window
         self._screens = [TitleScreen()]
         self._input = Input(
@@ -1204,27 +1222,6 @@ class State:
         self._prev_frame = now
         self._stopwatch = Stopwatch(lambda: self.curr_frame)
         self._timer = Timer(lambda: self.curr_frame)
-
-    def __enter__(self, /) -> Self:
-        return self
-
-    def __exit__(self, /, *_: object) -> None:
-        if self._from_invalid and not helpers.warning_yesno_message_box(
-            title="Overwriting invalid configuration file",
-            text=(
-                "Do you want to overwrite the invalid configuration file at "
-                f"{constants.CONFIG!s}?"
-            )
-        ):
-            return
-        try:
-            with open(constants.CONFIG, "w", encoding="utf-8") as config_file:
-                strict_json.dump(self.config.to_json(), config_file)
-        except OSError:
-            helpers.error_message_box_exit(
-                title="Failed to write configuration file",
-                text="Failed to write configuration file"
-            )
 
     @property
     def config(self, /) -> Config:
@@ -1284,35 +1281,58 @@ class State:
         ):
             raise NotImplementedError
 
+    def _save_config(self, /) -> None:
+        if self._from_invalid_config and not messagebox.askyesno(
+            title="Overwriting invalid configuration file",
+            message=(
+                "Do you want to overwrite the invalid configuration file at "
+                f"{constants.CONFIG!s}?"
+            ),
+            icon=messagebox.WARNING
+        ):
+            return
+        try:
+            helpers.remove_if_present(constants.CONFIG)
+            with open(constants.CONFIG, "w", encoding="utf-8") as config_file:
+                strict_json.dump(self.config.to_json(), config_file)
+        except OSError:
+            helpers.showerror_exit(
+                title="Failed to write configuration file",
+                message="Failed to write configuration file"
+            )
+
     def event_loop(self, /) -> NoReturn:
         pressed = set[Key]()
         self._prev_frame = TimePoint.now()
-        while True:
-            just_pressed = set[Key]()
-            just_released = set[Key]()
-            self._events = tuple(pygame.event.get())
-            for event in self.events:
-                if event.type == pygame.QUIT:
-                    sys.exit()
-                elif event.type == pygame.KEYDOWN:
-                    if event.key in Key:
-                        pressed.add(Key(event.key))
-                        just_pressed.add(Key(event.key))
-                elif event.type == pygame.KEYUP:
-                    if event.key in Key:
-                        pressed.discard(Key(event.key))
-                        just_released.add(Key(event.key))
-            self._curr_frame = TimePoint.now()
-            self._input = Input(
-                pressed=frozenset(pressed),
-                just_pressed=frozenset(just_pressed),
-                just_released=frozenset(just_released)
-            )
-            self.window.fill(helpers.BLACK)
-            self.screen(self)
-            self.went_off_handler()
-            self._prev_frame = self.curr_frame
-            pygame.display.update()
+        try:
+            while True:
+                just_pressed = set[Key]()
+                just_released = set[Key]()
+                self._events = tuple(pygame.event.get())
+                for event in self.events:
+                    if event.type == pygame.QUIT:
+                        sys.exit()
+                    elif event.type == pygame.KEYDOWN:
+                        if event.key in Key:
+                            pressed.add(Key(event.key))
+                            just_pressed.add(Key(event.key))
+                    elif event.type == pygame.KEYUP:
+                        if event.key in Key:
+                            pressed.discard(Key(event.key))
+                            just_released.add(Key(event.key))
+                self._curr_frame = TimePoint.now()
+                self._input = Input(
+                    pressed=frozenset(pressed),
+                    just_pressed=frozenset(just_pressed),
+                    just_released=frozenset(just_released)
+                )
+                self.window.fill(helpers.BLACK)
+                self.screen(self)
+                self.went_off_handler()
+                self._prev_frame = self.curr_frame
+                pygame.display.update()
+        finally:
+            self._save_config()
 
 
 def dialogue_selector_screen() -> StateHandler:
@@ -1375,5 +1395,6 @@ MAIN_MENU = SelectScreen("Main Menu", (
     ("Alarms", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
     ("Timer", helpers.ReturnArg(TimerScreen(TimerScreen.MAX_INDEX))),
     ("Stopwatch", helpers.ReturnArg(StopwatchScreen.START_STOP)),
+    ("Settings", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
     ("Credits", helpers.ReturnArg(CREDITS_SCREEN))
 ))
