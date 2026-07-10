@@ -1371,6 +1371,7 @@ CREDITS_SCREEN = ShowCenteredText(
 
 MAIN_MENU = SelectScreen("Main Menu", (
     ("Dialogues", helpers.ReturnArg(dialogue_selector_screen())),
+    ("Clock", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
     ("Alarms", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
     ("Timer", helpers.ReturnArg(TimerScreen(TimerScreen.MAX_INDEX))),
     ("Stopwatch", helpers.ReturnArg(StopwatchScreen.START_STOP)),
