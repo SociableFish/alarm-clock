@@ -274,6 +274,29 @@ class TitleScreen(StateHandler):
             state.screen = MAIN_MENU
 
 
+def draw_top_text_bar_get_below_rect(
+        surface: pygame.Surface,
+        top_text: str,
+        /
+) -> helpers.Rect:
+    result: helpers.Rect = helpers.Rect(0, 0, *surface.size).shift_edges(
+        top=constants.UI_PAD,
+        bottom=-constants.UI_PAD
+    )
+    helpers.blit(
+        surface,
+        helpers.render_text(
+            helpers.DT_SANS_32,
+            helpers.rich_text(top_text),
+            helpers.Align.MID
+        ),
+        *result.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
+    )
+    result = result.shift_edges(top=32 + constants.UI_PAD)
+    surface.fill(helpers.WHITE, result.only(top=5))
+    return result.shift_edges(top=5 + constants.UI_PAD)
+
+
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
 class SelectScreen(StateHandler):
@@ -287,24 +310,8 @@ class SelectScreen(StateHandler):
 
     @override
     def __call__(self, state: State, /) -> None:
-        draw_in: helpers.Rect = helpers.SCREEN_RECT.shift_edges(
-            top=constants.UI_PAD,
-            bottom=-constants.UI_PAD
-        )
-        helpers.blit(
-            state.window,
-            helpers.render_text(
-                helpers.DT_SANS_32,
-                helpers.button_text(self.title, False),
-                helpers.Align.MID
-            ),
-            *draw_in.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
-        )
-        draw_in = draw_in.shift_edges(
-            top=32 + constants.UI_PAD
-        )
-        state.window.fill(helpers.WHITE, draw_in.only(top=5))
-        draw_in = draw_in.shift_edges(top=5 + constants.UI_PAD)
+        draw_in: helpers.Rect = \
+            draw_top_text_bar_get_below_rect(state.window, self.title)
         helpers.blit(
             state.window,
             helpers.render_text(
@@ -342,19 +349,22 @@ class SelectScreen(StateHandler):
 
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
-class ShowCenteredText(StateHandler):
-    text: helpers.RichText
+class ShowTopTextBarCenterText(StateHandler):
+    top_text: str
+    center_text: helpers.RichText
 
     @override
     def __call__(self, state: State, /) -> None:
+        draw_in: helpers.Rect = \
+            draw_top_text_bar_get_below_rect(state.window, self.top_text)
         helpers.blit(
             state.window,
             helpers.render_text(
                 helpers.DT_SANS_32,
-                self.text,
+                self.center_text,
                 helpers.Align.MID
             ),
-            *helpers.SCREEN_RECT.pos_and_args(*helpers.MID_MID)
+            *draw_in.pos_and_args(helpers.Align.MID, helpers.Align.MID)
         )
         if state.input.as_ui_key() == Key.X:
             state.move_to_parent_screen()
@@ -753,6 +763,7 @@ def textboxes_from(info: helpers.StrPath, /) -> tuple[Textbox, ...]:
 @final
 class DialogueScreen(StateHandler):
     __slots__ = (
+        "_title",
         "_textboxes",
         "_curr_textbox_idx",
         "_entry_time",
@@ -760,15 +771,23 @@ class DialogueScreen(StateHandler):
         "_skipped_to_end"
     )
 
+    _title: str
     _textboxes: tuple[Textbox, ...]
     _curr_textbox_idx: int
     _entry_time: TimePoint
     _last_textbox_entry: TimePoint
     _skipped_to_end: bool
 
-    def __init__(self, info: helpers.StrPath, state: State, /) -> None:
+    def __init__(
+            self,
+            title: str,
+            info: helpers.StrPath,
+            state: State,
+            /
+    ) -> None:
         if not (textboxes := textboxes_from(info)):
             raise ValueError("At least one textbox required")
+        self._title = title
         self._textboxes = textboxes
         self._curr_textbox_idx = 0
         self._entry_time = state.curr_frame
@@ -790,13 +809,17 @@ class DialogueScreen(StateHandler):
 
     @override
     def __call__(self, state: State, /) -> None:
+        draw_in: helpers.Rect = \
+            draw_top_text_bar_get_below_rect(state.window, self._title)
         if state.curr_frame - self._entry_time <= dt.timedelta(seconds=5):
-            state.window.blit(
+            helpers.blit(
+                state.window,
                 helpers.render_text(
                     helpers.DT_MONO_16X32,
                     helpers.rich_text("Press Esc to exit", helpers.GRAY127)
                 ),
-                (constants.UI_PAD, constants.UI_PAD)
+                *draw_in.shift_in(constants.UI_PAD)
+                .pos_and_args(helpers.Align.MIN, helpers.Align.MIN)
             )
         textbox: Textbox = self.curr_textbox
         chars: int = self.chars_since_last_action(state.curr_frame)
@@ -810,7 +833,7 @@ class DialogueScreen(StateHandler):
                 chars=chars,
                 wave_time=state.curr_frame - self._last_textbox_entry
             ),
-            *helpers.SCREEN_RECT.shift_in(constants.TEXTBOX_PAD)
+            *draw_in.shift_in(constants.TEXTBOX_PAD)
             .pos_and_args(helpers.Align.MID, helpers.Align.MAX)
         )
         if index_changed and (sounds := textbox.sounds):
@@ -954,74 +977,250 @@ stored separately, they are counted as 24 hours each."""
 
 
 @final
-class StopwatchScreen(enum.Enum):
-    """Does not store a stopwatch, that's done inside `State` so that it
-persists even after exiting and reentering this screen."""
-    # Buttons arranged like that horizontally
-    START_STOP = enum.auto()
-    RESET = enum.auto()
+@dataclasses.dataclass(slots=True, kw_only=True)
+class Settings:
+    """Current schema (everything must be backwards compatible, but loading
+configurations with past versions is not guaranteed):
 
-    def __call__(self, state: State, /) -> None:
-        dividing_height: int = constants.HEIGHT // 2 + 16
-        top_area: helpers.Rect = helpers.SCREEN_RECT \
-            .only(top=dividing_height) \
-            .shift_edges(bottom=-constants.UI_PAD)
-        helpers.blit(
-            state.window,
-            helpers.render_text(
-                helpers.DT_MONO_32X64,
-                helpers.rich_text(
-                    fixed_width_timedelta_string(state.stopwatch.elapsed)
+`alarmclock_settings.json` must be a JSON object with only these keys:
+* `"use_12_hour_time"` (optional, default `false`)
+    * Must be a JSON boolean"""
+    use_12_hour_time: bool = False
+
+    @staticmethod
+    def from_json(settings: Json, /) -> Settings:
+        if not isinstance(settings, Mapping):
+            raise ValueError
+        if not settings.keys() <= {"use_12_hour_time"}:
+            raise ValueError
+        if not isinstance(
+            use_12_hour_time := settings.get("use_12_hour_time", False),
+            bool
+        ):
+            raise ValueError
+        return Settings(use_12_hour_time=use_12_hour_time)
+
+    def to_json(self, /) -> EncodeInput:
+        return {
+            "use_12_hour_time": self.use_12_hour_time
+        }
+
+
+@final
+class State:
+    __slots__ = (
+        "_settings",
+        "_from_invalid_settings",
+        "_window",
+        "_screens",
+        "_input",
+        "_events",
+        "_curr_frame",
+        "_prev_frame",
+        "_stopwatch",
+        "_timer",
+    )
+
+    _settings: Settings
+    _from_invalid_settings: bool
+    _window: pygame.Surface
+    _screens: list[StateHandler]
+    _input: Input
+    _events: tuple[pygame.Event, ...]
+    _curr_frame: TimePoint
+    _prev_frame: TimePoint
+    _stopwatch: Stopwatch
+    _timer: Timer
+
+    def __init__(self, window: pygame.Surface, /) -> None:
+        if window.size != constants.DIMENSIONS:
+            raise ValueError("Invalid window")
+        now: TimePoint = TimePoint.now()
+        try:
+            self._settings = Settings.from_json(
+                strict_json.load_from_filename(constants.SETTINGS)
+            )
+            self._from_invalid_settings = False
+        except FileNotFoundError:
+            self._settings = Settings()
+            self._from_invalid_settings = False
+        except ValueError, OSError:
+            messagebox.showerror(
+                title="Invalid settings file",
+                message=(
+                    f"{constants.SETTINGS!s} is not valid or is a folder, "
+                    "assuming default app configuration"
+                )
+            )
+            self._settings = Settings()
+            self._from_invalid_settings = True
+        self._window = window
+        self._screens = [TitleScreen()]
+        self._input = Input(
+            pressed=frozenset(),
+            just_pressed=frozenset(),
+            just_released=frozenset()
+        )
+        self._events = ()
+        self._curr_frame = now
+        self._prev_frame = now
+        self._stopwatch = Stopwatch(lambda: self.curr_frame)
+        self._timer = Timer(lambda: self.curr_frame)
+
+    @property
+    def settings(self, /) -> Settings:
+        return self._settings
+
+    @settings.setter
+    def settings(self, set_to: Settings, /) -> None:
+        self._settings = set_to
+
+    @property
+    def from_invalid_settings(self, /) -> bool:
+        return self._from_invalid_settings
+
+    @property
+    def window(self, /) -> pygame.Surface:
+        return self._window
+
+    @property
+    def screen(self, /) -> StateHandler:
+        return self._screens[-1]
+
+    @screen.setter
+    def screen(self, set_to: StateHandler, /) -> None:
+        self._screens[-1] = set_to
+
+    @property
+    def input(self, /) -> Input:
+        return self._input
+
+    @property
+    def events(self, /) -> tuple[pygame.Event, ...]:
+        return self._events
+
+    @property
+    def curr_frame(self, /) -> TimePoint:
+        return self._curr_frame
+
+    @property
+    def prev_frame(self, /) -> TimePoint:
+        return self._prev_frame
+
+    @property
+    def stopwatch(self, /) -> Stopwatch:
+        return self._stopwatch
+
+    @property
+    def timer(self, /) -> Timer:
+        return self._timer
+
+    def move_to_child_screen(self, to_add: StateHandler, /) -> None:
+        self._screens.append(to_add)
+
+    def move_to_parent_screen(self, /) -> None:
+        if len(self._screens) > 1:
+            self._screens.pop()
+
+    def went_off_handler(self, /) -> None:
+        if (
+            self.timer.running
+            and self.prev_frame <= self.timer.deadline <= self.curr_frame
+        ):
+            raise NotImplementedError
+
+    def save_settings(self, /) -> None:
+        helpers.remove_if_present(constants.SETTINGS)
+        with open(constants.SETTINGS, "w", encoding="utf-8") as settings_file:
+            strict_json.dump(self.settings.to_json(), settings_file)
+
+    def event_loop(self, /) -> NoReturn:
+        pressed = set[Key]()
+        self._prev_frame = TimePoint.now()
+        try:
+            while True:
+                just_pressed = set[Key]()
+                just_released = set[Key]()
+                self._events = tuple(pygame.event.get())
+                for event in self.events:
+                    if event.type == pygame.QUIT:
+                        sys.exit()
+                    elif event.type == pygame.KEYDOWN:
+                        if event.key in Key:
+                            pressed.add(Key(event.key))
+                            just_pressed.add(Key(event.key))
+                    elif event.type == pygame.KEYUP:
+                        if event.key in Key:
+                            pressed.discard(Key(event.key))
+                            just_released.add(Key(event.key))
+                self._curr_frame = TimePoint.now()
+                self._input = Input(
+                    pressed=frozenset(pressed),
+                    just_pressed=frozenset(just_pressed),
+                    just_released=frozenset(just_released)
+                )
+                self.window.fill(helpers.BLACK)
+                self.screen(self)
+                self.went_off_handler()
+                pygame.display.update()
+                self._prev_frame = self.curr_frame
+        finally:
+            if not self.from_invalid_settings or messagebox.askyesno(
+                title="Overwriting invalid settings file",
+                message=(
+                    "Do you want to overwrite the invalid configuration file "
+                    f"at {constants.SETTINGS!s}?"
                 ),
-                helpers.Align.MID
-            ),
-            *top_area.pos_and_args(helpers.Align.MID, helpers.Align.MAX)
-        )
-        bottom_area: helpers.Rect = helpers.SCREEN_RECT \
-            .shift_edges(top=dividing_height + constants.UI_PAD)
-        buttons_text: helpers.RichText
-        if state.stopwatch.running:
-            buttons_text = (
-                helpers.button_text(
-                    "Stop",
-                    self == StopwatchScreen.START_STOP
-                )
-                + helpers.rich_text("  ")
-                + helpers.button_text("Reset", self == StopwatchScreen.RESET)
-            )
-        else:
-            buttons_text = (
-                helpers.button_text(
-                    "Start",
-                    self == StopwatchScreen.START_STOP
-                )
-                + helpers.rich_text(" ")
-                + helpers.button_text("Reset", self == StopwatchScreen.RESET)
-            )
-        helpers.blit(
-            state.window,
-            helpers.render_text(
-                helpers.DT_MONO_16X32,
-                buttons_text,
-                helpers.Align.MID
-            ),
-            *bottom_area.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
-        )
-        match self, state.input.as_ui_key():
-            case StopwatchScreen.RESET, Key.LEFT:
-                helpers.SQUEAK.play()
-                state.screen = StopwatchScreen.START_STOP
-            case StopwatchScreen.START_STOP, Key.RIGHT:
-                helpers.SQUEAK.play()
-                state.screen = StopwatchScreen.RESET
-            case _, Key.X:
-                state.move_to_parent_screen()
-            case StopwatchScreen.START_STOP, Key.Z:
-                state.stopwatch.running ^= True
-            case StopwatchScreen.RESET, Key.Z:
-                state.stopwatch.elapsed = dt.timedelta()
-            case _:
+                icon=messagebox.WARNING
+            ):
+                try:
+                    self.save_settings()
+                except OSError:
+                    helpers.showerror_exit(
+                        title="Failed to write settings file",
+                        message="Failed to write settings file"
+                    )
+
+
+def dialogue_selector_screen() -> StateHandler:
+    dialogue_folder: pathlib.Path = constants.ASSETS / "dialogues"
+    info_path: pathlib.Path = dialogue_folder / "info.json"
+    try:
+        info_file: Json = strict_json.load_from_filename(info_path)
+    except strict_json.JSONDecodeError:
+        helpers.invalid_internal_path(info_path)
+    if not isinstance(info_file, tuple):
+        helpers.invalid_internal_path(info_path)
+    options = list[tuple[str, Callable[[State], StateHandler]]]()
+    for category in info_file:
+        match category:
+            case tuple((str(cat_name), tuple(cat_info))):
                 pass
+            case _:
+                helpers.invalid_internal_path(info_path)
+        cat_options = list[tuple[str, Callable[[State], StateHandler]]]()
+        for dialogue in cat_info:
+            match dialogue:
+                case tuple((str(name), str(rel_path))):
+                    pass
+                case _:
+                    helpers.invalid_internal_path(info_path)
+            abs_path: pathlib.Path = dialogue_folder / rel_path
+            cat_options.append((
+                name,
+                functools.partial(DialogueScreen, name, abs_path)
+            ))
+        options.append((
+            cat_name,
+            helpers.ReturnArg(SelectScreen(cat_name, tuple(cat_options)))
+        ))
+    return SelectScreen("Dialogues", tuple(options))
+
+
+NOT_IMPLEMENTED_SCREEN = ShowTopTextBarCenterText(
+    "Not implemented",
+    helpers.rich_text("Not implemented right now\nCome back later")
+)
 
 
 @final
@@ -1039,6 +1238,8 @@ even after exiting and reentering this screen."""
             raise IndexError
 
     def __call__(self, state: State, /) -> None:
+        draw_in: helpers.Rect = \
+            draw_top_text_bar_get_below_rect(state.window, "Timer")
         line_size: int = 8
         place_values: tuple[dt.timedelta, ...] = (
             dt.timedelta(hours=10),
@@ -1068,11 +1269,11 @@ even after exiting and reentering this screen."""
                     rich_plus_minus_timer[idx],
                     color=helpers.YELLOW
                 )
-        left_area: helpers.Rect = helpers.SCREEN_RECT \
+        left_area: helpers.Rect = draw_in \
             .only(left=constants.WIDTH // 2 + 88) \
             .shift_edges(right=-constants.UI_PAD)
-        right_area: helpers.Rect = helpers.SCREEN_RECT \
-            .shift_edges(left=dividing_width + constants.UI_PAD)
+        right_area: helpers.Rect = \
+            draw_in.shift_edges(left=dividing_width + constants.UI_PAD)
         helpers.blit(
             state.window,
             helpers.render_text(
@@ -1133,247 +1334,117 @@ even after exiting and reentering this screen."""
 
 
 @final
-@dataclasses.dataclass(slots=True, kw_only=True)
-class Config:
-    """Current schema (everything must be backwards compatible, but loading
-configurations with past versions is not guaranteed):
+class StopwatchScreen(enum.Enum):
+    """Does not store a stopwatch, that's done inside `State` so that it
+persists even after exiting and reentering this screen."""
+    # Buttons arranged like that horizontally
+    START_STOP = enum.auto()
+    RESET = enum.auto()
 
-`config.json` must be a JSON object with only these keys:
-* `"use_12_hour_time"` (optional, default `false`)
-    * Must be a JSON boolean"""
-    use_12_hour_time: bool = False
-
-    @staticmethod
-    def from_json(config: Json, /) -> Config:
-        if not isinstance(config, Mapping):
-            raise ValueError
-        if not config.keys() <= {"use_12_hour_time"}:
-            raise ValueError
-        if not isinstance(
-            use_12_hour_time := config.get("use_12_hour_time", False),
-            bool
-        ):
-            raise ValueError
-        return Config(use_12_hour_time=use_12_hour_time)
-
-    def to_json(self, /) -> EncodeInput:
-        return {
-            "use_12_hour_time": self.use_12_hour_time
-        }
+    def __call__(self, state: State, /) -> None:
+        draw_in: helpers.Rect = \
+            draw_top_text_bar_get_below_rect(state.window, "Timer")
+        dividing_height: int = draw_in.h // 2 + 16
+        top_area: helpers.Rect = draw_in \
+            .only(top=dividing_height) \
+            .shift_edges(bottom=-constants.UI_PAD)
+        helpers.blit(
+            state.window,
+            helpers.render_text(
+                helpers.DT_MONO_32X64,
+                helpers.rich_text(
+                    fixed_width_timedelta_string(state.stopwatch.elapsed)
+                ),
+                helpers.Align.MID
+            ),
+            *top_area.pos_and_args(helpers.Align.MID, helpers.Align.MAX)
+        )
+        bottom_area: helpers.Rect = \
+            draw_in.shift_edges(top=dividing_height + constants.UI_PAD)
+        buttons_text: helpers.RichText
+        if state.stopwatch.running:
+            buttons_text = (
+                helpers.button_text(
+                    "Stop",
+                    self == StopwatchScreen.START_STOP
+                )
+                + helpers.rich_text("  ")
+                + helpers.button_text("Reset", self == StopwatchScreen.RESET)
+            )
+        else:
+            buttons_text = (
+                helpers.button_text(
+                    "Start",
+                    self == StopwatchScreen.START_STOP
+                )
+                + helpers.rich_text(" ")
+                + helpers.button_text("Reset", self == StopwatchScreen.RESET)
+            )
+        helpers.blit(
+            state.window,
+            helpers.render_text(
+                helpers.DT_MONO_16X32,
+                buttons_text,
+                helpers.Align.MID
+            ),
+            *bottom_area.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
+        )
+        match self, state.input.as_ui_key():
+            case StopwatchScreen.RESET, Key.LEFT:
+                helpers.SQUEAK.play()
+                state.screen = StopwatchScreen.START_STOP
+            case StopwatchScreen.START_STOP, Key.RIGHT:
+                helpers.SQUEAK.play()
+                state.screen = StopwatchScreen.RESET
+            case _, Key.X:
+                state.move_to_parent_screen()
+            case StopwatchScreen.START_STOP, Key.Z:
+                state.stopwatch.running ^= True
+            case StopwatchScreen.RESET, Key.Z:
+                state.stopwatch.elapsed = dt.timedelta()
+            case _:
+                pass
 
 
 @final
-class State:
-    __slots__ = (
-        "_config",
-        "_from_invalid_config",
-        "_window",
-        "_screens",
-        "_input",
-        "_events",
-        "_curr_frame",
-        "_prev_frame",
-        "_stopwatch",
-        "_timer",
-    )
+class SettingsScreen(enum.Enum):
+    # Buttons arranged like that vertically
+    USE_12_HOUR_TIME = enum.auto()
 
-    _config: Config
-    _from_invalid_config: bool
-    _window: pygame.Surface
-    _screens: list[StateHandler]
-    _input: Input
-    _events: tuple[pygame.Event, ...]
-    _curr_frame: TimePoint
-    _prev_frame: TimePoint
-    _stopwatch: Stopwatch
-    _timer: Timer
-
-    def __init__(self, window: pygame.Surface, /) -> None:
-        if window.size != constants.DIMENSIONS:
-            raise ValueError("Invalid window")
-        now: TimePoint = TimePoint.now()
-        try:
-            self._config = Config.from_json(
-                strict_json.load_from_filename(constants.CONFIG)
-            )
-            self._from_invalid_config = False
-        except FileNotFoundError:
-            self._config = Config()
-            self._from_invalid_config = False
-        except ValueError, OSError:
-            messagebox.showerror(
-                title="Invalid configuration file",
-                message=(
-                    f"{constants.CONFIG!s} is not valid or is a folder, "
-                    "assuming default app configuration"
-                )
-            )
-            self._config = Config()
-            self._from_invalid_config = True
-        self._window = window
-        self._screens = [TitleScreen()]
-        self._input = Input(
-            pressed=frozenset(),
-            just_pressed=frozenset(),
-            just_released=frozenset()
-        )
-        self._events = ()
-        self._curr_frame = now
-        self._prev_frame = now
-        self._stopwatch = Stopwatch(lambda: self.curr_frame)
-        self._timer = Timer(lambda: self.curr_frame)
-
-    @property
-    def config(self, /) -> Config:
-        return self._config
-
-    @config.setter
-    def config(self, set_to: Config, /) -> None:
-        self._config = set_to
-
-    @property
-    def window(self, /) -> pygame.Surface:
-        return self._window
-
-    @property
-    def screen(self, /) -> StateHandler:
-        return self._screens[-1]
-
-    @screen.setter
-    def screen(self, set_to: StateHandler, /) -> None:
-        self._screens[-1] = set_to
-
-    @property
-    def input(self, /) -> Input:
-        return self._input
-
-    @property
-    def events(self, /) -> tuple[pygame.Event, ...]:
-        return self._events
-
-    @property
-    def curr_frame(self, /) -> TimePoint:
-        return self._curr_frame
-
-    @property
-    def prev_frame(self, /) -> TimePoint:
-        return self._prev_frame
-
-    @property
-    def stopwatch(self, /) -> Stopwatch:
-        return self._stopwatch
-
-    @property
-    def timer(self, /) -> Timer:
-        return self._timer
-
-    def move_to_child_screen(self, to_add: StateHandler, /) -> None:
-        self._screens.append(to_add)
-
-    def move_to_parent_screen(self, /) -> None:
-        if len(self._screens) > 1:
-            self._screens.pop()
-
-    def went_off_handler(self, /) -> None:
-        if (
-            self.timer.running
-            and self.prev_frame <= self.timer.deadline <= self.curr_frame
-        ):
-            raise NotImplementedError
-
-    def _save_config(self, /) -> None:
-        if self._from_invalid_config and not messagebox.askyesno(
-            title="Overwriting invalid configuration file",
-            message=(
-                "Do you want to overwrite the invalid configuration file at "
-                f"{constants.CONFIG!s}?"
+    def __call__(self, state: State, /) -> None:
+        draw_in: helpers.Rect = \
+            draw_top_text_bar_get_below_rect(state.window, "Settings")
+        helpers.blit(
+            state.window,
+            helpers.render_text(
+                helpers.DT_SANS_32,
+                helpers.button_text(
+                    "Use 24 hour time"
+                    if state.settings.use_12_hour_time
+                    else "Use 12 hour time",
+                    self == SettingsScreen.USE_12_HOUR_TIME
+                ),
+                helpers.Align.MID
             ),
-            icon=messagebox.WARNING
-        ):
-            return
-        try:
-            helpers.remove_if_present(constants.CONFIG)
-            with open(constants.CONFIG, "w", encoding="utf-8") as config_file:
-                strict_json.dump(self.config.to_json(), config_file)
-        except OSError:
-            helpers.showerror_exit(
-                title="Failed to write configuration file",
-                message="Failed to write configuration file"
-            )
-
-    def event_loop(self, /) -> NoReturn:
-        pressed = set[Key]()
-        self._prev_frame = TimePoint.now()
-        try:
-            while True:
-                just_pressed = set[Key]()
-                just_released = set[Key]()
-                self._events = tuple(pygame.event.get())
-                for event in self.events:
-                    if event.type == pygame.QUIT:
-                        sys.exit()
-                    elif event.type == pygame.KEYDOWN:
-                        if event.key in Key:
-                            pressed.add(Key(event.key))
-                            just_pressed.add(Key(event.key))
-                    elif event.type == pygame.KEYUP:
-                        if event.key in Key:
-                            pressed.discard(Key(event.key))
-                            just_released.add(Key(event.key))
-                self._curr_frame = TimePoint.now()
-                self._input = Input(
-                    pressed=frozenset(pressed),
-                    just_pressed=frozenset(just_pressed),
-                    just_released=frozenset(just_released)
-                )
-                self.window.fill(helpers.BLACK)
-                self.screen(self)
-                self.went_off_handler()
-                self._prev_frame = self.curr_frame
-                pygame.display.update()
-        finally:
-            self._save_config()
-
-
-def dialogue_selector_screen() -> StateHandler:
-    dialogue_folder: pathlib.Path = constants.ASSETS / "dialogues"
-    info_path: pathlib.Path = dialogue_folder / "info.json"
-    try:
-        info_file: Json = strict_json.load_from_filename(info_path)
-    except strict_json.JSONDecodeError:
-        helpers.invalid_internal_path(info_path)
-    if not isinstance(info_file, tuple):
-        helpers.invalid_internal_path(info_path)
-    options = list[tuple[str, Callable[[State], StateHandler]]]()
-    for category in info_file:
-        match category:
-            case tuple((str(cat_name), tuple(cat_info))):
-                pass
+            *draw_in.pos_and_args(helpers.Align.MID, helpers.Align.MID)
+        )
+        match self, state.input.as_ui_key():
+            case _, Key.X:
+                state.move_to_parent_screen()
+            case SettingsScreen.USE_12_HOUR_TIME, Key.Z:
+                helpers.SELECT.play()
+                state.settings.use_12_hour_time ^= True
             case _:
-                helpers.invalid_internal_path(info_path)
-        cat_options = list[tuple[str, Callable[[State], StateHandler]]]()
-        for dialogue in cat_info:
-            match dialogue:
-                case tuple((str(name), str(rel_path))):
-                    pass
-                case _:
-                    helpers.invalid_internal_path(info_path)
-            abs_path: pathlib.Path = dialogue_folder / rel_path
-            cat_options.append((
-                name,
-                functools.partial(DialogueScreen, abs_path)
-            ))
-        options.append((
-            cat_name,
-            helpers.ReturnArg(SelectScreen(cat_name, tuple(cat_options)))
-        ))
-    return SelectScreen("Dialogues", tuple(options))
+                pass
+        if not state.from_invalid_settings:
+            try:
+                state.save_settings()
+            except OSError:
+                pass
 
 
-NOT_IMPLEMENTED_SCREEN = ShowCenteredText(
-    helpers.rich_text("Not implemented right now\nCome back later")
-)
-CREDITS_SCREEN = ShowCenteredText(
+CREDITS_SCREEN = ShowTopTextBarCenterText(
+    "Credits",
     helpers.rich_text("Undertale and its Alarm Clock Winter Dialogue\n")
     + helpers.rich_text("(find at undertale.com/alarmclock)\n", helpers.YELLOW)
     + helpers.rich_text(
@@ -1389,12 +1460,15 @@ CREDITS_SCREEN = ShowCenteredText(
 )
 
 
-MAIN_MENU = SelectScreen("Main Menu", (
-    ("Dialogues", helpers.ReturnArg(dialogue_selector_screen())),
-    ("Clock", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
-    ("Alarms", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
-    ("Timer", helpers.ReturnArg(TimerScreen(TimerScreen.MAX_INDEX))),
-    ("Stopwatch", helpers.ReturnArg(StopwatchScreen.START_STOP)),
-    ("Settings", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
-    ("Credits", helpers.ReturnArg(CREDITS_SCREEN))
-))
+MAIN_MENU = SelectScreen(
+    "Main Menu",
+    (
+        ("Dialogues", helpers.ReturnArg(dialogue_selector_screen())),
+        ("Clock", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
+        ("Alarms", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
+        ("Timer", helpers.ReturnArg(TimerScreen(TimerScreen.MAX_INDEX))),
+        ("Stopwatch", helpers.ReturnArg(StopwatchScreen.START_STOP)),
+        ("Settings", helpers.ReturnArg(SettingsScreen.USE_12_HOUR_TIME)),
+        ("Credits", helpers.ReturnArg(CREDITS_SCREEN))
+    )
+)

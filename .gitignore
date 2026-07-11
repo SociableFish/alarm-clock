@@ -64,7 +64,7 @@ htmlcov/
 # =========================
 .env
 .env.*
-/config.json
+/alarmclock_settings.json
 
 # =========================
 # Logs
