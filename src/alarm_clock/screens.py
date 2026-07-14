@@ -1142,7 +1142,6 @@ class State:
             encoding="utf-8"
         ) as settings_file:
             strict_json.dump(self.settings.to_json(), settings_file)
-            helpers.remove_if_present(constants.SETTINGS)
             raw_file.replace = True
 
     def event_loop(self, /) -> NoReturn:
