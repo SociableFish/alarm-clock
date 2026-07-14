@@ -10,7 +10,8 @@ if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
 else:
     MEIPASS = pathlib.Path(__file__, "../../..").resolve()  # type: ignore
 ASSETS = MEIPASS / "assets"
-SETTINGS = MEIPASS / "alarmclock_settings.json"
+SETTINGS_NAME = "alarmclock_settings.json"
+SETTINGS = MEIPASS / SETTINGS_NAME
 WHITESPACE = " \n\r\t"
 WIDTH = 640
 HEIGHT = 480

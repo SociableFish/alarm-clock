@@ -8,6 +8,7 @@ import dataclasses
 import datetime as dt
 import enum
 import functools
+import io
 import math
 import os
 import pathlib
@@ -18,6 +19,7 @@ from typing import ClassVar, final, override, NoReturn, Protocol
 
 import pygame
 
+from alarm_clock.atomic_replace import AtomicReplace
 from alarm_clock import constants
 from alarm_clock import helpers
 from alarm_clock.monotonic import TimePoint
@@ -1130,9 +1132,18 @@ class State:
             raise NotImplementedError
 
     def save_settings(self, /) -> None:
-        helpers.remove_if_present(constants.SETTINGS)
-        with open(constants.SETTINGS, "w", encoding="utf-8") as settings_file:
+        raw_file = AtomicReplace(
+            constants.SETTINGS,
+            prefix=constants.SETTINGS_NAME + "-",
+            suffix=".tmp"
+        )
+        with io.TextIOWrapper(
+            io.BufferedWriter(raw_file),
+            encoding="utf-8"
+        ) as settings_file:
             strict_json.dump(self.settings.to_json(), settings_file)
+            helpers.remove_if_present(constants.SETTINGS)
+            raw_file.replace = True
 
     def event_loop(self, /) -> NoReturn:
         pressed = set[Key]()
@@ -1428,15 +1439,18 @@ class SettingsScreen(enum.Enum):
             ),
             *draw_in.pos_and_args(helpers.Align.MID, helpers.Align.MID)
         )
+        try_saving: bool = False
         match self, state.input.as_ui_key():
             case _, Key.X:
                 state.move_to_parent_screen()
+                try_saving = True
             case SettingsScreen.USE_12_HOUR_TIME, Key.Z:
                 helpers.SELECT.play()
                 state.settings.use_12_hour_time ^= True
+                try_saving = True
             case _:
                 pass
-        if not state.from_invalid_settings:
+        if try_saving and not state.from_invalid_settings:
             try:
                 state.save_settings()
             except OSError:
