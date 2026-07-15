@@ -7,6 +7,7 @@ from typing import NoReturn
 
 BUILD = pathlib.Path("build").resolve()
 OUTPUT = pathlib.Path("dist").resolve()
+NOT_IN_INTERNAL = ("COPYRIGHT", "CREDITS", "LICENSES")
 
 
 def main() -> NoReturn:
@@ -31,8 +32,8 @@ def main() -> NoReturn:
         sys.exit(1)
     # We handle these explicitly because pyinstaller would put them in
     # _internal, harming UX upon a user checking for these
-    pathlib.Path("COPYRIGHT").copy(OUTPUT / "COPYRIGHT")
-    pathlib.Path("LICENSES").copy(OUTPUT / "LICENSES")
+    for file_or_folder in NOT_IN_INTERNAL:
+        pathlib.Path(file_or_folder).copy(OUTPUT / file_or_folder)
     sys.exit(0)
 
 

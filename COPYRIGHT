@@ -23,9 +23,9 @@ This program depends on other separately copyrighted intellectual properties:
 
 Python (Only distributed in binaries)
 
-Copyright © 2001 Python Software Foundation; All Rights Reserved
+Copyright 2001 Python Software Foundation. All rights reserved.
 
-Licensed under Python Software Foundation License Version 2
+Licensed under Python Software Foundation License Version 2.
 
 Required modification summary:
 Unmodified.
@@ -86,14 +86,28 @@ CC BY-SA Version 3.0 located in ./LICENSES/CC-BY-SA-3.0.txt.
 
 --------------------------------------------------------------------------------
 
+Default Alarm Sound
+
+Copyright Ultra-Edward 2025. All rights reserved.
+
+Licened under CC0 Version 1.0.
+
+CC0 Version 1.0 found in ./LICENSES/CC0-1.0.txt.
+
+--------------------------------------------------------------------------------
+
 Undertale 1.08
 
-© Toby Fox 2015-2017. All rights reserved.
+Copyright Toby Fox 2015-2017. All rights reserved.
 
 Some assets and sound effects used according to Toby Fox's fanwork policy:
 * ./assets/icon.ico
 * ./assets/undertale_logo.png
-* All files in ./assets/sounds
+* All files in subfolders of ./assets/sounds
+* ./assets/sounds/intro.ogg
+* ./assets/sounds/phone.wav
+* ./assets/sounds/select.wav
+* ./assets/sounds/squeak.wav
 * All image files in ./assets/faces
     * Except those in ./assets/faces/chara and ./assets/faces/frisk
 

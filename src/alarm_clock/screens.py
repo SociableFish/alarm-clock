@@ -1458,16 +1458,22 @@ class SettingsScreen(enum.Enum):
 
 CREDITS_SCREEN = ShowTopTextBarCenterText(
     "Credits",
-    helpers.rich_text("Undertale and its Alarm Clock Winter Dialogue\n")
-    + helpers.rich_text("(find at undertale.com/alarmclock)\n", helpers.YELLOW)
+    helpers.rich_text(
+        "Undertale and its Alarm Clock Winter Dialogue by\n"
+        "Toby Fox.\n"
+    )
     + helpers.rich_text(
-        "by Toby Fox\n"
+        "(find at https://undertale.com/alarmclock)\n"
+        "\n",
+        helpers.YELLOW
+    )
+    + helpers.rich_text(
+        "ALARMCLOCK by SociableFish.\n"
         "\n"
-        "ALARMCLOCK by SociableFish\n"
-        "\n"
-    ) + helpers.rich_text(
-        "See COPYRIGHT file and LICENSES folder\n"
-        "for more information.",
+    )
+    + helpers.rich_text(
+        "See COPYRIGHT and CREDITS files and the LICENSES\n"
+        "folder for more information.",
         helpers.YELLOW
     )
 )

@@ -7,7 +7,8 @@
 **For now, Windows is the only supported operating system.**
 
 In the folder you download, it is `ALARMCLOCK.exe` in the `ALARMCLOCK` folder.
-`COPYRIGHT` and `LICENSES` contain copyright and license information.
+Other contents of the folder contain useful information about the app, but not
+ultimately needed to run it.
 
 This is an alarm clock app with the official Undertale Alarm Clock dialogues
 (and some extras), alarms, a clock, a timer, and a stopwatch. Use Undertale's
