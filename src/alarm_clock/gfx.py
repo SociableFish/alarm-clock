@@ -7,6 +7,7 @@ import itertools
 import re
 from typing import final, Generic, Literal, NamedTuple, TypeVar
 
+import numpy as np
 import pygame
 
 from alarm_clock import errors
@@ -16,6 +17,9 @@ from alarm_clock import typed_cache
 
 
 type SurfAndPos = tuple[pygame.Surface, int, int]
+
+
+type Surfarray = np.ndarray[tuple[int, int, Literal[4]], np.dtype[np.uint8]]
 
 
 @final
@@ -288,4 +292,27 @@ def single_surface_from(
         max_y = max(max_y, sys + y)
     result: pygame.Surface = unicolor_surface(max_x, max_y, TRANSPARENT)
     blit_all(result, it2)
+    return result
+
+
+def to_surfarray(surf: pygame.Surface, /) -> Surfarray:
+    """Mutable array of dtype `uint8` and shape `surf.size + (4,)`, copied. No
+unnecessary copies."""
+    result = np.zeros(surf.size + (4,), dtype=np.uint8)
+    # Arranged like this so that pixels3d claims a lock for both assignments
+    pixels3d: np.ndarray = pygame.surfarray.pixels3d(surf)
+    pixels_alpha: np.ndarray = pygame.surfarray.pixels_alpha(surf)
+    result[:, :, :3] = pixels3d
+    result[:, :, 3] = pixels_alpha
+    del pixels3d
+    del pixels_alpha
+    return result
+
+
+def from_surfarray(arr: Surfarray, /) -> pygame.Surface:
+    """Array of dtype `uint8` and shape `surf.size + (4,)` expected. No
+unnecessary copies."""
+    result = unicolor_surface(*arr.shape[:2], TRANSPARENT)
+    pygame.surfarray.pixels3d(result)[:] = arr[:, :, :3]
+    pygame.surfarray.pixels_alpha(result)[:] = arr[:, :, 3]
     return result

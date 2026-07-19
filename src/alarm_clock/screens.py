@@ -28,6 +28,7 @@ from alarm_clock import files
 from alarm_clock.files import StrPath
 from alarm_clock.frozendict import FrozenDict
 from alarm_clock import gfx
+from alarm_clock.gfx import Surfarray
 from alarm_clock import rich_text
 from alarm_clock import sounds
 from alarm_clock import strict_json
@@ -654,21 +655,30 @@ class DialogueScreen(StateHandler):
     def __call__(self, state: State, /) -> None:
         draw_in: gfx.Rect = \
             draw_top_text_bar_get_below_rect(state.window, self._title)
-        x_held_for: dt.timedelta = state.input.key_held_for(Key.X)
+        exit_progress: float = min(
+            state.input.key_held_for(Key.X) / dt.timedelta(seconds=3),
+            1
+        )
         if (
             self._from_entry.elapsed <= dt.timedelta(seconds=5)
             or Key.X in state.input.held_for
         ):
-            hold_x_text: pygame.Surface = rich_text.render(
+            hold_x_arr: Surfarray = gfx.to_surfarray(rich_text.render(
                 DT_MONO_16X32,
                 rich_text.rich_text(
                     "Hold X for 3 seconds to exit",
                     gfx.GRAY127
+                    if Key.X not in state.input.held_for
+                    else gfx.WHITE
                 )
-            )
+            ))
+            max_x_invert: int = round(exit_progress * hold_x_arr.shape[0])
+            hold_x_arr[:max_x_invert, :, :3] = \
+                255 - hold_x_arr[:max_x_invert, :, :3]
+            hold_x_arr[:max_x_invert, :, 3] = 255
             gfx.blit(
                 state.window,
-                hold_x_text,
+                gfx.from_surfarray(hold_x_arr),
                 *draw_in.shift_in(gfx.UI_PAD)
                 .pos_and_args(gfx.Align.MIN, gfx.Align.MIN)
             )
@@ -689,7 +699,7 @@ class DialogueScreen(StateHandler):
         )
         if index_changed and (voice := textbox.voice):
             random.choice(voice).play()
-        if x_held_for >= dt.timedelta(seconds=3):
+        if exit_progress >= 1:
             state.move_to_parent_screen()
         match state.input.as_ui_key():
             case Key.X:
@@ -877,6 +887,39 @@ class State:
         ):
             pass  # TODO: Implement this
 
+    def exit_on_esc_handler(self, /) -> None:
+        if Key.ESCAPE not in self.input.held_for:
+            return
+        exit_progress: float = min(
+            self.input.key_held_for(Key.ESCAPE) / dt.timedelta(seconds=3),
+            1
+        )
+        if exit_progress >= 1:
+            sys.exit()
+        (width_no_pad, height_no_pad), surfaces = rich_text.render_as_chars(
+            DT_MONO_16X32,
+            rich_text.rich_text("Quitting...")
+        )
+        hold_esc_padded: pygame.Surface = gfx.unicolor_surface(
+            width_no_pad + 10,
+            height_no_pad + 10,
+            gfx.WHITE
+        )
+        hold_esc_padded.fill(
+            gfx.BLACK,
+            gfx.Rect(0, 0, *hold_esc_padded.size).shift_in(5)
+        )
+        gfx.blit_all(hold_esc_padded, gfx.offset(surfaces, 5, 5))
+        hold_esc_padded_arr: Surfarray = gfx.to_surfarray(hold_esc_padded)
+        max_x_invert: int = round(exit_progress * (width_no_pad + 10))
+        hold_esc_padded_arr[:max_x_invert, :, :3] = \
+            255 - hold_esc_padded_arr[:max_x_invert, :, :3]
+        gfx.blit(
+            self.window,
+            gfx.from_surfarray(hold_esc_padded_arr),
+            *gfx.SCREEN_RECT.pos_and_args(gfx.Align.MIN, gfx.Align.MIN)
+        )
+
     def save_settings(self, /) -> None:
         raw_file = files.AtomicReplace(
             SETTINGS,
@@ -911,15 +954,8 @@ class State:
                 self._input = Input(FrozenDict(held_for))
                 self.window.fill(gfx.BLACK)
                 self.screen(self)
-                if (
-                    (
-                        self.input.key_held_for(Key.ESCAPE)
-                        / dt.timedelta(seconds=3)
-                    )
-                    >= 1
-                ):
-                    sys.exit()
                 self.went_off_handler()
+                self.exit_on_esc_handler()
                 pygame.display.update()
                 self._prev_frame = self.curr_frame
                 self._curr_frame = TimePoint.now()
