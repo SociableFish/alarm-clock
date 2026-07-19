@@ -15,155 +15,29 @@ import pathlib
 import random
 import sys
 from tkinter import messagebox
-from typing import ClassVar, final, override, NoReturn, Protocol
+from typing import ClassVar, final, Generic, override, NoReturn, Protocol, \
+    TypeVar
 
 import pygame
 
-from alarm_clock.atomic_replace import AtomicReplace
-from alarm_clock import constants
-from alarm_clock import helpers
-from alarm_clock.monotonic import TimePoint
+from alarm_clock.constants import Key, ASSETS, SETTINGS_NAME, SETTINGS, \
+    UNDERTALE_LOGO, TORIEL_BODY, RIBBON, DT_MONO_16X32, DT_MONO_32X64, \
+    DT_SANS_32, NAMES_TO_FONTS, DT_SANS_64, INTRO, SELECT, SQUEAK
+from alarm_clock import errors
+from alarm_clock import files
+from alarm_clock.files import StrPath
+from alarm_clock.frozendict import FrozenDict
+from alarm_clock import gfx
+from alarm_clock import rich_text
+from alarm_clock import sounds
 from alarm_clock import strict_json
+from alarm_clock.time_utils import TimePoint, Stopwatch, ImmutableStopwatch, \
+    Timer
 from alarm_clock.strict_json import EncodeInput, Json, JsonNumber
+from alarm_clock import typed_cache
 
 
-@final
-class Key(enum.Enum):
-    """From https://pyga.me/docs/ref/key.html."""
-    BACKSPACE = pygame.K_BACKSPACE
-    TAB = pygame.K_TAB
-    CLEAR = pygame.K_CLEAR
-    RETURN = pygame.K_RETURN
-    PAUSE = pygame.K_PAUSE
-    ESCAPE = pygame.K_ESCAPE
-    SPACE = pygame.K_SPACE
-    EXCLAIM = pygame.K_EXCLAIM
-    QUOTEDBL = pygame.K_QUOTEDBL
-    HASH = pygame.K_HASH
-    DOLLAR = pygame.K_DOLLAR
-    AMPERSAND = pygame.K_AMPERSAND
-    QUOTE = pygame.K_QUOTE
-    LEFTPAREN = pygame.K_LEFTPAREN
-    RIGHTPAREN = pygame.K_RIGHTPAREN
-    ASTERISK = pygame.K_ASTERISK
-    PLUS = pygame.K_PLUS
-    COMMA = pygame.K_COMMA
-    MINUS = pygame.K_MINUS
-    PERIOD = pygame.K_PERIOD
-    SLASH = pygame.K_SLASH
-    K_0 = pygame.K_0
-    K_1 = pygame.K_1
-    K_2 = pygame.K_2
-    K_3 = pygame.K_3
-    K_4 = pygame.K_4
-    K_5 = pygame.K_5
-    K_6 = pygame.K_6
-    K_7 = pygame.K_7
-    K_8 = pygame.K_8
-    K_9 = pygame.K_9
-    COLON = pygame.K_COLON
-    SEMICOLON = pygame.K_SEMICOLON
-    LESS = pygame.K_LESS
-    EQUALS = pygame.K_EQUALS
-    GREATER = pygame.K_GREATER
-    QUESTION = pygame.K_QUESTION
-    AT = pygame.K_AT
-    LEFTBRACKET = pygame.K_LEFTBRACKET
-    BACKSLASH = pygame.K_BACKSLASH
-    RIGHTBRACKET = pygame.K_RIGHTBRACKET
-    CARET = pygame.K_CARET
-    UNDERSCORE = pygame.K_UNDERSCORE
-    BACKQUOTE = pygame.K_BACKQUOTE
-    A = pygame.K_a
-    B = pygame.K_b
-    C = pygame.K_c
-    D = pygame.K_d
-    E = pygame.K_e
-    F = pygame.K_f
-    G = pygame.K_g
-    H = pygame.K_h
-    I = pygame.K_i  # noqa: E741
-    J = pygame.K_j
-    K = pygame.K_k
-    L = pygame.K_l
-    M = pygame.K_m
-    N = pygame.K_n
-    O = pygame.K_o  # noqa: E741
-    P = pygame.K_p
-    Q = pygame.K_q
-    R = pygame.K_r
-    S = pygame.K_s
-    T = pygame.K_t
-    U = pygame.K_u
-    V = pygame.K_v
-    W = pygame.K_w
-    X = pygame.K_x
-    Y = pygame.K_y
-    Z = pygame.K_z
-    DELETE = pygame.K_DELETE
-    KP0 = pygame.K_KP0
-    KP1 = pygame.K_KP1
-    KP2 = pygame.K_KP2
-    KP3 = pygame.K_KP3
-    KP4 = pygame.K_KP4
-    KP5 = pygame.K_KP5
-    KP6 = pygame.K_KP6
-    KP7 = pygame.K_KP7
-    KP8 = pygame.K_KP8
-    KP9 = pygame.K_KP9
-    KP_PERIOD = pygame.K_KP_PERIOD
-    KP_DIVIDE = pygame.K_KP_DIVIDE
-    KP_MULTIPLY = pygame.K_KP_MULTIPLY
-    KP_MINUS = pygame.K_KP_MINUS
-    KP_PLUS = pygame.K_KP_PLUS
-    KP_ENTER = pygame.K_KP_ENTER
-    KP_EQUALS = pygame.K_KP_EQUALS
-    UP = pygame.K_UP
-    DOWN = pygame.K_DOWN
-    RIGHT = pygame.K_RIGHT
-    LEFT = pygame.K_LEFT
-    INSERT = pygame.K_INSERT
-    HOME = pygame.K_HOME
-    END = pygame.K_END
-    PAGEUP = pygame.K_PAGEUP
-    PAGEDOWN = pygame.K_PAGEDOWN
-    F1 = pygame.K_F1
-    F2 = pygame.K_F2
-    F3 = pygame.K_F3
-    F4 = pygame.K_F4
-    F5 = pygame.K_F5
-    F6 = pygame.K_F6
-    F7 = pygame.K_F7
-    F8 = pygame.K_F8
-    F9 = pygame.K_F9
-    F10 = pygame.K_F10
-    F11 = pygame.K_F11
-    F12 = pygame.K_F12
-    F13 = pygame.K_F13
-    F14 = pygame.K_F14
-    F15 = pygame.K_F15
-    NUMLOCK = pygame.K_NUMLOCK
-    CAPSLOCK = pygame.K_CAPSLOCK
-    SCROLLOCK = pygame.K_SCROLLOCK
-    RSHIFT = pygame.K_RSHIFT
-    LSHIFT = pygame.K_LSHIFT
-    RCTRL = pygame.K_RCTRL
-    LCTRL = pygame.K_LCTRL
-    RALT = pygame.K_RALT
-    LALT = pygame.K_LALT
-    RMETA = pygame.K_RMETA
-    LMETA = pygame.K_LMETA
-    LSUPER = pygame.K_LSUPER
-    RSUPER = pygame.K_RSUPER
-    MODE = pygame.K_MODE
-    HELP = pygame.K_HELP
-    PRINT = pygame.K_PRINT
-    SYSREQ = pygame.K_SYSREQ
-    BREAK = pygame.K_BREAK
-    MENU = pygame.K_MENU
-    POWER = pygame.K_POWER
-    EURO = pygame.K_EURO
-    AC_BACK = pygame.K_AC_BACK
+_T_co = TypeVar("_T_co", covariant=True)
 
 
 UI_KEYS = frozenset((
@@ -173,20 +47,24 @@ UI_KEYS = frozenset((
     Key.UP,
     Key.DOWN,
     Key.LEFT,
-    Key.RIGHT,
-    Key.ESCAPE  # Deny/Go back
+    Key.RIGHT
 ))
 
 
 @final
-@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True)
 class Input:
-    pressed: frozenset[Key]
-    just_pressed: frozenset[Key]
-    just_released: frozenset[Key]
+    held_for: FrozenDict[Key, ImmutableStopwatch]
+
+    def key_held_for(self, key: Key) -> dt.timedelta:
+        """Outputs `datetime.timedelta()` if it is not held."""
+        if (pressed_for := self.held_for.get(key)) is not None:
+            return pressed_for.elapsed
+        return dt.timedelta()
 
     def as_ui_key(self, /) -> Key | None:
-        if len(ui_key_pressed := self.just_pressed.intersection(UI_KEYS)) != 1:
+        just_pressed = (k for k, v in self.held_for.items() if not v.elapsed)
+        if len(ui_key_pressed := UI_KEYS.intersection(just_pressed)) != 1:
             return None
         return next(iter(ui_key_pressed))
 
@@ -200,103 +78,93 @@ class StateHandler(Protocol):
         raise NotImplementedError
 
 
-UNDERTALE_LOGO = pygame.transform.scale_by(
-    helpers.get_image(constants.ASSETS / "undertale_logo.png"),
-    2
-)
-
-
 @final
-@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
+@dataclasses.dataclass(frozen=True, slots=True)
 class TitleScreen(StateHandler):
-    entry_time: TimePoint | None = None
+    from_entry: Stopwatch
 
     @override
     def __call__(self, state: State, /) -> None:
-        if self.entry_time is None:
-            state.screen = TitleScreen(entry_time=state.curr_frame)
-            state.screen(state)
-            return
+        self.from_entry.running = True
+        prev_frame_elapsed: dt.timedelta = \
+            state.prev_frame - self.from_entry.started_at
         render_first_line_at = dt.timedelta(seconds=1)
         render_second_line_at = dt.timedelta(seconds=3)
         render_third_line_at = dt.timedelta(seconds=5)
         render_fourth_line_at = dt.timedelta(seconds=7)
         logo_height: int = UNDERTALE_LOGO.size[1]
-        divided_height: int = (constants.HEIGHT - logo_height) // 2
-        if state.curr_frame - self.entry_time >= render_first_line_at:
-            if state.prev_frame - self.entry_time < render_first_line_at:
-                helpers.INTRO.play()
-            top_area: helpers.Rect = helpers.SCREEN_RECT \
+        divided_height: int = (gfx.HEIGHT - logo_height) // 2
+        if self.from_entry.elapsed >= render_first_line_at:
+            if prev_frame_elapsed < render_first_line_at:
+                INTRO.play()
+            top_area: gfx.Rect = gfx.SCREEN_RECT \
                 .only(top=divided_height) \
-                .shift_edges(bottom=-constants.UI_PAD)
-            helpers.blit(
+                .shift_edges(bottom=-gfx.UI_PAD)
+            gfx.blit(
                 state.window,
-                helpers.render_text(
-                    helpers.DT_SANS_64,
-                    helpers.rich_text("THE UNOFFICIAL")
+                rich_text.render(
+                    DT_SANS_64,
+                    rich_text.rich_text("THE UNOFFICIAL")
                 ),
-                *top_area.pos_and_args(helpers.Align.MID, helpers.Align.MAX)
+                *top_area.pos_and_args(gfx.Align.MID, gfx.Align.MAX)
             )
-        if state.curr_frame - self.entry_time >= render_second_line_at:
-            if state.prev_frame - self.entry_time < render_second_line_at:
-                helpers.INTRO.play()
-            helpers.blit(
+        if self.from_entry.elapsed >= render_second_line_at:
+            if prev_frame_elapsed < render_second_line_at:
+                INTRO.play()
+            gfx.blit(
                 state.window,
                 UNDERTALE_LOGO,
-                *helpers.SCREEN_RECT.pos_and_args(*helpers.MID_MID)
+                *gfx.SCREEN_RECT.pos_and_args(gfx.Align.MID, gfx.Align.MID)
             )
-        bottom_area: helpers.Rect = helpers.SCREEN_RECT \
+        bottom_area: gfx.Rect = gfx.SCREEN_RECT \
             .only(bottom=divided_height) \
-            .shift_edges(top=constants.UI_PAD)
-        if state.curr_frame - self.entry_time >= render_third_line_at:
-            if state.prev_frame - self.entry_time < render_third_line_at:
-                helpers.INTRO.play()
-            helpers.blit(
+            .shift_edges(top=gfx.UI_PAD)
+        if self.from_entry.elapsed >= render_third_line_at:
+            if prev_frame_elapsed < render_third_line_at:
+                INTRO.play()
+            gfx.blit(
                 state.window,
-                helpers.render_text(
-                    helpers.DT_SANS_64,
-                    helpers.rich_text("ALARM CLOCK APP")
+                rich_text.render(
+                    DT_SANS_64,
+                    rich_text.rich_text("ALARM CLOCK APP")
                 ),
-                *bottom_area.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
+                *bottom_area.pos_and_args(gfx.Align.MID, gfx.Align.MIN)
             )
         bottom_area = bottom_area.shift_edges(top=64)
-        if state.curr_frame - self.entry_time >= render_fourth_line_at:
-            if state.prev_frame - self.entry_time < render_fourth_line_at:
-                helpers.INTRO.play()
-            helpers.blit(
+        if self.from_entry.elapsed >= render_fourth_line_at:
+            if prev_frame_elapsed < render_fourth_line_at:
+                INTRO.play()
+            gfx.blit(
                 state.window,
-                helpers.render_text(
-                    helpers.DT_SANS_32,
-                    helpers.rich_text("Press Z to continue", helpers.GRAY127)
+                rich_text.render(
+                    DT_SANS_32,
+                    rich_text.rich_text("Press Z to continue", gfx.GRAY127)
                 ),
-                *bottom_area.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
+                *bottom_area.pos_and_args(gfx.Align.MID, gfx.Align.MIN)
             )
         if state.input.as_ui_key() == Key.Z:
-            helpers.SELECT.play()
+            SELECT.play()
             state.screen = MAIN_MENU
 
 
 def draw_top_text_bar_get_below_rect(
-        surface: pygame.Surface,
-        top_text: str,
-        /
-) -> helpers.Rect:
-    result: helpers.Rect = helpers.Rect(0, 0, *surface.size).shift_edges(
-        top=constants.UI_PAD,
-        bottom=-constants.UI_PAD
-    )
-    helpers.blit(
+    surface: pygame.Surface,
+    top_text: str,
+    /
+) -> gfx.Rect:
+    result: gfx.Rect = gfx.Rect(0, 0, *surface.size) \
+        .shift_edges(top=gfx.UI_PAD, bottom=-gfx.UI_PAD)
+    gfx.blit(
         surface,
-        helpers.render_text(
-            helpers.DT_SANS_32,
-            helpers.rich_text(top_text),
-            helpers.Align.MID
+        rich_text.render(
+            DT_SANS_32,
+            rich_text.rich_text(top_text), gfx.Align.MID
         ),
-        *result.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
+        *result.pos_and_args(gfx.Align.MID, gfx.Align.MIN)
     )
-    result = result.shift_edges(top=32 + constants.UI_PAD)
-    surface.fill(helpers.WHITE, result.only(top=5))
-    return result.shift_edges(top=5 + constants.UI_PAD)
+    result = result.shift_edges(top=32 + gfx.UI_PAD)
+    surface.fill(gfx.WHITE, result.only(top=5))
+    return result.shift_edges(top=5 + gfx.UI_PAD)
 
 
 @final
@@ -312,35 +180,35 @@ class SelectScreen(StateHandler):
 
     @override
     def __call__(self, state: State, /) -> None:
-        draw_in: helpers.Rect = \
+        draw_in: gfx.Rect = \
             draw_top_text_bar_get_below_rect(state.window, self.title)
-        helpers.blit(
+        gfx.blit(
             state.window,
-            helpers.render_text(
-                helpers.DT_SANS_32,
-                helpers.join(
-                    helpers.rich_text("\n"),
+            rich_text.render(
+                DT_SANS_32,
+                rich_text.join(
+                    rich_text.rich_text("\n"),
                     (
-                        helpers.button_text(name, idx == self.index)
+                        rich_text.button_text(name, idx == self.index)
                         for idx, (name, _) in enumerate(self.options)
                     )
                 ),
-                helpers.Align.MID
+                gfx.Align.MID
             ),
-            *draw_in.pos_and_args(helpers.Align.MID, helpers.Align.MID)
+            *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
         )
         match state.input.as_ui_key():
             case Key.UP:
-                helpers.SQUEAK.play()
+                SQUEAK.play()
                 state.screen = self.at(max(self.index - 1, 0))
             case Key.DOWN:
-                helpers.SQUEAK.play()
+                SQUEAK.play()
                 state.screen = \
                     self.at(min(self.index + 1, len(self.options) - 1))
             case Key.X:
                 state.move_to_parent_screen()
             case Key.Z:
-                helpers.SELECT.play()
+                SELECT.play()
                 state.move_to_child_screen(self.options[self.index][1](state))
             case _:
                 pass
@@ -353,35 +221,19 @@ class SelectScreen(StateHandler):
 @dataclasses.dataclass(frozen=True, slots=True)
 class ShowTopTextBarCenterText(StateHandler):
     top_text: str
-    center_text: helpers.RichText
+    center_text: rich_text.RichText
 
     @override
     def __call__(self, state: State, /) -> None:
-        draw_in: helpers.Rect = \
+        draw_in: gfx.Rect = \
             draw_top_text_bar_get_below_rect(state.window, self.top_text)
-        helpers.blit(
+        gfx.blit(
             state.window,
-            helpers.render_text(
-                helpers.DT_SANS_32,
-                self.center_text,
-                helpers.Align.MID
-            ),
-            *draw_in.pos_and_args(helpers.Align.MID, helpers.Align.MID)
+            rich_text.render(DT_SANS_32, self.center_text, gfx.Align.MID),
+            *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
         )
         if state.input.as_ui_key() == Key.X:
             state.move_to_parent_screen()
-
-
-TORIEL_BODY = pygame.transform.scale_by(
-    helpers.get_image(constants.ASSETS / "faces/toriel_body.png"),
-    2
-)
-
-
-RIBBON = pygame.transform.scale_by(
-    helpers.get_image(constants.ASSETS / "faces/ribbon.png"),
-    2
-)
 
 
 @final
@@ -410,34 +262,34 @@ class Face:
             )
 
     @staticmethod
-    @helpers.cache
+    @typed_cache.cache
     def from_name(name: str, /) -> Face:
-        path: pathlib.Path = constants.ASSETS / "faces" / name
+        path: pathlib.Path = ASSETS / "faces" / name
         images = list[pygame.Surface]()
         for imageno in range(len(os.listdir(path)) - 1):
             images.append(pygame.transform.scale_by(
-                helpers.get_image(path / f"{imageno}.png"),
+                gfx.get_image(path / f"{imageno}.png"),
                 2
             ))
         info_path: pathlib.Path = path / "info.json"
         try:
             info: Json = strict_json.load_from_filename(info_path)
         except strict_json.JSONDecodeError:
-            helpers.invalid_internal_path(info_path)
+            errors.invalid_internal_path(info_path)
         if not isinstance(info, Mapping):
-            helpers.invalid_internal_path(info_path)
+            errors.invalid_internal_path(info_path)
         if not info.keys() <= {"x_pos", "y_pos", "of_toriel", "ribbon_pos"}:
-            helpers.invalid_internal_path(info_path)
+            errors.invalid_internal_path(info_path)
         if not isinstance(x_pos := info["x_pos"], JsonNumber):
-            helpers.invalid_internal_path(info_path)
+            errors.invalid_internal_path(info_path)
         if (x_pos_int := x_pos.as_int()) is None:
-            helpers.invalid_internal_path(info_path)
+            errors.invalid_internal_path(info_path)
         if not isinstance(y_pos := info["y_pos"], JsonNumber):
-            helpers.invalid_internal_path(info_path)
+            errors.invalid_internal_path(info_path)
         if (y_pos_int := y_pos.as_int()) is None:
-            helpers.invalid_internal_path(info_path)
+            errors.invalid_internal_path(info_path)
         if not isinstance(of_toriel := info.get("of_toriel", False), bool):
-            helpers.invalid_internal_path(info_path)
+            errors.invalid_internal_path(info_path)
         ribbon_pos: tuple[tuple[int, int], ...] | None
         if "ribbon_pos" not in info:
             ribbon_pos = None
@@ -449,18 +301,18 @@ class Face:
                 case tuple(ribbon_pos_json_val):
                     pass
                 case _:
-                    helpers.invalid_internal_path(info_path)
+                    errors.invalid_internal_path(info_path)
             ribbon_pos_list = list[tuple[int, int]]()
             for pos in ribbon_pos_json_val:
                 match pos:
                     case (JsonNumber() as ribbon_x, JsonNumber() as ribbon_y):
                         pass
                     case _:
-                        helpers.invalid_internal_path(info_path)
+                        errors.invalid_internal_path(info_path)
                 if (ribbon_x_int := ribbon_x.as_int()) is None:
-                    helpers.invalid_internal_path(info_path)
+                    errors.invalid_internal_path(info_path)
                 if (ribbon_y_int := ribbon_y.as_int()) is None:
-                    helpers.invalid_internal_path(info_path)
+                    errors.invalid_internal_path(info_path)
                 ribbon_pos_list.append((ribbon_x_int, ribbon_y_int))
             ribbon_pos = tuple(ribbon_pos_list)
         return Face(
@@ -487,16 +339,15 @@ class Face:
 class Textbox:
     face: Face | None
     ribbon: bool
-    font: helpers.TextboxFont
+    font: rich_text.TextboxFont
     # (standard chars, (line, exclusive end pos))...
     chars_to_pos: tuple[tuple[int, tuple[int, int]], ...]
-    lines: tuple[helpers.RichTextTup, ...]
+    lines: tuple[rich_text.RichTextTup, ...]
     align_asterisk_lines: bool
     # He progresses in blocks rather than one time unit at a time
     of_mettaton: bool
     # Can't use only one sound because Mettaton randomly chooses 1/9
-    sounds: tuple[pygame.Sound, ...]
-    phone_sound: bool
+    voice: tuple[pygame.Sound, ...]
 
     def __post_init__(self, /) -> None:
         if (self.face is None or self.face.ribbon_pos is None) and self.ribbon:
@@ -512,14 +363,13 @@ class Textbox:
             *,
             face: Face | None,
             ribbon: bool,
-            text: helpers.RichText,
-            font: helpers.TextboxFont,
+            text: rich_text.RichText,
+            font: rich_text.TextboxFont,
             align_asterisk_lines: bool,
             of_mettaton: bool,
-            sounds: tuple[pygame.Sound, ...],
-            phone_sound: bool,
+            voice: tuple[pygame.Sound, ...],
     ) -> Textbox:
-        lines = helpers.rich_split(text, "\n")
+        lines = rich_text.rich_split(text, "\n")
         chars_to_pos = list[tuple[int, tuple[int, int]]]()
         time: int = 0
         for lineno, chars in enumerate(lines):
@@ -535,8 +385,7 @@ class Textbox:
             lines=lines,
             align_asterisk_lines=align_asterisk_lines,
             of_mettaton=of_mettaton,
-            sounds=sounds,
-            phone_sound=phone_sound,
+            voice=voice,
         )
 
     @property
@@ -556,9 +405,9 @@ class Textbox:
             chars: int,
             wave_time: dt.timedelta
     ) -> pygame.Surface:
-        textbox_surface: pygame.Surface = helpers.empty_textbox_texture()
+        textbox_surface: pygame.Surface = rich_text.empty_textbox_texture()
         max_lineno, end_pos = self.chars_to_pos[self.char_index_for(chars)][1]
-        x_textoff: int = constants.TEXTBOX_X_TEXTOFF
+        x_textoff: int = rich_text.TEXTBOX_X_TEXTOFF
         asterisk_space_textoff: int = self.font.font.size("* ")[0]
         match self.face:
             case Face(
@@ -573,7 +422,7 @@ class Textbox:
                     image_idx = 0
                 else:
                     image_idx = chars // 6 % len(images)
-                x_textoff += constants.FACE_X_OFF
+                x_textoff += rich_text.FACE_X_OFF
                 if of_toriel:
                     textbox_surface.blit(TORIEL_BODY, (20, 84))
                 textbox_surface.blit(images[image_idx], (x_pos, y_pos))
@@ -593,35 +442,35 @@ class Textbox:
             ):
                 line = line[2:]
                 this_line_x_textoff += asterisk_space_textoff
-            helpers.blit_all(
+            gfx.blit_all(
                 textbox_surface,
-                helpers.offset(
-                    helpers.render_text_as_chars(
+                gfx.offset(
+                    rich_text.render_as_chars(
                         self.font.font,
                         line,
                         wave_time=(
                             wave_time
                             + (
                                 lineno
-                                * constants.TEXTBOX_LINE_HEIGHT
-                                * constants.TEXTBOX_WAVE_ANGLE_RAD_PER_PX
+                                * rich_text.TEXTBOX_LINE_HEIGHT
+                                * rich_text.TEXTBOX_WAVE_ANGLE_RAD_PER_PX
                                 / math.tau
-                                * constants.TEXTBOX_WAVE_PERIOD
+                                * rich_text.TEXTBOX_WAVE_PERIOD
                             )
                         )
                     )[1],
                     this_line_x_textoff,
                     self.font.y_textoff
-                    + lineno * constants.TEXTBOX_LINE_HEIGHT
+                    + lineno * rich_text.TEXTBOX_LINE_HEIGHT
                 )
             )
         return textbox_surface
 
 
-def rich_text_from_json(data: Json, /) -> helpers.RichTextTup:
+def rich_text_from_json(data: Json, /) -> rich_text.RichTextTup:
     if not isinstance(data, tuple):
         raise ValueError
-    result = list[helpers.RichTextChar]()
+    result = list[rich_text.RichTextChar]()
     for segment in data:
         if not isinstance(segment, Mapping):
             raise ValueError
@@ -635,15 +484,15 @@ def rich_text_from_json(data: Json, /) -> helpers.RichTextTup:
             raise ValueError
         if not isinstance(color_str := segment.get("color", "#FFFFFF"), str):
             raise ValueError
-        color: helpers.OpaqueColor = helpers.Color.from_hex(color_str)
-        pos: helpers.RichTextPos
+        color: gfx.OpaqueColor = gfx.Color.from_hex(color_str)
+        pos: rich_text.RichTextPos
         match segment.get("pos", "still"):
             case "still":
-                pos = helpers.RichTextPos.STILL
+                pos = rich_text.RichTextPos.STILL
             case "wave":
-                pos = helpers.RichTextPos.WAVE
+                pos = rich_text.RichTextPos.WAVE
             case "shake":
-                pos = helpers.RichTextPos.SHAKE
+                pos = rich_text.RichTextPos.SHAKE
             case _:
                 raise ValueError
         wait_int: int | None
@@ -654,7 +503,7 @@ def rich_text_from_json(data: Json, /) -> helpers.RichTextTup:
         elif (wait_int := wait.as_int()) is None:
             raise ValueError
         for char in text:
-            result.append(helpers.RichTextChar.make(
+            result.append(rich_text.RichTextChar.make(
                 char=char,
                 color=color,
                 pos=pos,
@@ -663,18 +512,18 @@ def rich_text_from_json(data: Json, /) -> helpers.RichTextTup:
     return tuple(result)
 
 
-@helpers.cache
-def textboxes_from(info: helpers.StrPath, /) -> tuple[Textbox, ...]:
+@typed_cache.cache
+def textboxes_from(info: StrPath, /) -> tuple[Textbox, ...]:
     try:
         info_contents: Json = strict_json.load_from_filename(info)
     except strict_json.JSONDecodeError:
-        helpers.invalid_internal_path(info)
+        errors.invalid_internal_path(info)
     if not (isinstance(info_contents, tuple) and info_contents):
-        helpers.invalid_internal_path(info)
+        errors.invalid_internal_path(info)
     textboxes = list[Textbox]()
     for textbox_info in info_contents:
         if not isinstance(textbox_info, Mapping):
-            helpers.invalid_internal_path(info)
+            errors.invalid_internal_path(info)
         if not (
             {"text"}
             <= textbox_info.keys()
@@ -686,69 +535,62 @@ def textboxes_from(info: helpers.StrPath, /) -> tuple[Textbox, ...]:
                 "align_asterisk_lines",
                 "of_mettaton",
                 "font",
-                "sounds",
-                "phone_sound"
+                "voices"
             }
         ):
-            helpers.invalid_internal_path(info)
+            errors.invalid_internal_path(info)
         face: Face | None
         if "face" not in textbox_info:
             face = None
         elif not isinstance(face_name := textbox_info["face"], str):
-            helpers.invalid_internal_path(info)
+            errors.invalid_internal_path(info)
         else:
             face = Face.from_name(face_name)
         if not isinstance(
             face_fixed := textbox_info.get("face_fixed", False),
             bool
         ):
-            helpers.invalid_internal_path(info)
+            errors.invalid_internal_path(info)
         elif face_fixed:
             if face is None:
-                helpers.invalid_internal_path(info)
+                errors.invalid_internal_path(info)
             face = face.fixed()
         if not isinstance(ribbon := textbox_info.get("ribbon", False), bool):
-            helpers.invalid_internal_path(info)
+            errors.invalid_internal_path(info)
         try:
-            text: helpers.RichTextTup = \
+            text: rich_text.RichTextTup = \
                 rich_text_from_json(textbox_info["text"])
         except ValueError:
-            helpers.invalid_internal_path(info)
+            errors.invalid_internal_path(info)
         if not isinstance(
             align_asterisk_lines
             := textbox_info.get("align_asterisk_lines", False),
             bool
         ):
-            helpers.invalid_internal_path(info)
+            errors.invalid_internal_path(info)
         if not isinstance(
             of_mettaton := textbox_info.get("of_mettaton", False),
             bool
         ):
-            helpers.invalid_internal_path(info)
+            errors.invalid_internal_path(info)
         if not isinstance(
             font_name := textbox_info.get("font", "Determination Mono"),
             str
         ):
-            helpers.invalid_internal_path(info)
-        if (font := helpers.NAMES_TO_FONTS.get(font_name)) is None:
-            helpers.invalid_internal_path(info)
-        sounds: tuple[pygame.Sound, ...]
-        if "sounds" not in textbox_info:
-            sounds = ()
-        elif not isinstance(sounds_name := textbox_info["sounds"], str):
-            helpers.invalid_internal_path(info)
+            errors.invalid_internal_path(info)
+        if (font := NAMES_TO_FONTS.get(font_name)) is None:
+            errors.invalid_internal_path(info)
+        voice: tuple[pygame.Sound, ...]
+        if "voices" not in textbox_info:
+            voice = ()
+        elif not isinstance(sounds_name := textbox_info["voices"], str):
+            errors.invalid_internal_path(info)
         else:
-            sounds_path: pathlib.Path = \
-                constants.ASSETS / "sounds" / sounds_name
-            sounds = tuple(
-                helpers.get_sound(sounds_path / filename)
-                for filename in os.listdir(sounds_path)
+            voice_path: pathlib.Path = ASSETS / "voices" / sounds_name
+            voice = tuple(
+                sounds.get_sound(voice_path / filename)
+                for filename in os.listdir(voice_path)
             )
-        if not isinstance(
-            phone_sound := textbox_info.get("phone_sound", False),
-            bool
-        ):
-            helpers.invalid_internal_path(info)
         textboxes.append(Textbox.from_text(
             face=face,
             ribbon=ribbon,
@@ -756,8 +598,7 @@ def textboxes_from(info: helpers.StrPath, /) -> tuple[Textbox, ...]:
             align_asterisk_lines=align_asterisk_lines,
             of_mettaton=of_mettaton,
             font=font,
-            sounds=sounds,
-            phone_sound=phone_sound,
+            voice=voice,
         ))
     return tuple(textboxes)
 
@@ -768,22 +609,22 @@ class DialogueScreen(StateHandler):
         "_title",
         "_textboxes",
         "_curr_textbox_idx",
-        "_entry_time",
-        "_last_textbox_entry",
+        "_from_entry",
+        "_from_textbox",
         "_skipped_to_end"
     )
 
     _title: str
     _textboxes: tuple[Textbox, ...]
     _curr_textbox_idx: int
-    _entry_time: TimePoint
-    _last_textbox_entry: TimePoint
+    _from_entry: ImmutableStopwatch
+    _from_textbox: Stopwatch
     _skipped_to_end: bool
 
     def __init__(
             self,
             title: str,
-            info: helpers.StrPath,
+            info: StrPath,
             state: State,
             /
     ) -> None:
@@ -792,8 +633,8 @@ class DialogueScreen(StateHandler):
         self._title = title
         self._textboxes = textboxes
         self._curr_textbox_idx = 0
-        self._entry_time = state.curr_frame
-        self._last_textbox_entry = state.curr_frame
+        self._from_entry = ImmutableStopwatch.started_now(GetCurrFrame(state))
+        self._from_textbox = Stopwatch.started_now(GetCurrFrame(state))
         self._skipped_to_end = False
 
     @property
@@ -804,24 +645,32 @@ class DialogueScreen(StateHandler):
         if self._skipped_to_end:
             return self.curr_textbox.max_chars
         result: int = \
-            (at - self._last_textbox_entry) // constants.TIME_PER_CHAR
+            (at - self._from_textbox.started_at) // rich_text.TIME_PER_CHAR
         if self.curr_textbox.of_mettaton:
             result = result // 4 * 6
         return result
 
     @override
     def __call__(self, state: State, /) -> None:
-        draw_in: helpers.Rect = \
+        draw_in: gfx.Rect = \
             draw_top_text_bar_get_below_rect(state.window, self._title)
-        if state.curr_frame - self._entry_time <= dt.timedelta(seconds=5):
-            helpers.blit(
+        x_held_for: dt.timedelta = state.input.key_held_for(Key.X)
+        if (
+            self._from_entry.elapsed <= dt.timedelta(seconds=5)
+            or Key.X in state.input.held_for
+        ):
+            hold_x_text: pygame.Surface = rich_text.render(
+                DT_MONO_16X32,
+                rich_text.rich_text(
+                    "Hold X for 3 seconds to exit",
+                    gfx.GRAY127
+                )
+            )
+            gfx.blit(
                 state.window,
-                helpers.render_text(
-                    helpers.DT_MONO_16X32,
-                    helpers.rich_text("Press Esc to exit", helpers.GRAY127)
-                ),
-                *draw_in.shift_in(constants.UI_PAD)
-                .pos_and_args(helpers.Align.MIN, helpers.Align.MIN)
+                hold_x_text,
+                *draw_in.shift_in(gfx.UI_PAD)
+                .pos_and_args(gfx.Align.MIN, gfx.Align.MIN)
             )
         textbox: Textbox = self.curr_textbox
         chars: int = self.chars_since_last_action(state.curr_frame)
@@ -829,142 +678,32 @@ class DialogueScreen(StateHandler):
         index_changed: bool = (
             textbox.char_index_for(chars) != textbox.char_index_for(prev_chars)
         )
-        helpers.blit(
+        gfx.blit(
             state.window,
             textbox.surface(
                 chars=chars,
-                wave_time=state.curr_frame - self._last_textbox_entry
+                wave_time=self._from_textbox.elapsed
             ),
-            *draw_in.shift_in(constants.TEXTBOX_PAD)
-            .pos_and_args(helpers.Align.MID, helpers.Align.MAX)
+            *draw_in.shift_in(rich_text.TEXTBOX_PAD)
+            .pos_and_args(gfx.Align.MID, gfx.Align.MAX)
         )
-        if index_changed and (sounds := textbox.sounds):
-            if textbox.phone_sound and prev_chars == 0:
-                helpers.PHONE.play()
-            random.choice(sounds).play()
+        if index_changed and (voice := textbox.voice):
+            random.choice(voice).play()
+        if x_held_for >= dt.timedelta(seconds=3):
+            state.move_to_parent_screen()
         match state.input.as_ui_key():
-            case Key.ESCAPE:
-                state.move_to_parent_screen()
             case Key.X:
                 self._skipped_to_end = True
             case Key.Z:
                 if chars >= textbox.max_chars:
                     if self._curr_textbox_idx != len(self._textboxes) - 1:
                         self._curr_textbox_idx += 1
-                        self._last_textbox_entry = state.curr_frame
+                        self._from_textbox.elapsed = dt.timedelta()
                         self._skipped_to_end = False
                     else:
                         state.move_to_parent_screen()
             case _:
                 pass
-
-
-@final
-class Stopwatch:
-    """Generalized domain object, non-negative time not guaranteed. To use,
-construct with a function that returns the current time. You can then:
-* Get/set `elapsed`
-    * Samples current time once iff `running`
-* Get/set `started_at`
-    * Samples current time once iff not `running`
-* Get/set `running`
-    * Get does not sample current time
-    * Set samples current time if changed to different value"""
-    __slots__ = ("_now", "_elapsed_or_started_at")
-
-    _now: Callable[[], TimePoint]
-    _elapsed_or_started_at: dt.timedelta | TimePoint
-
-    def __init__(self, now: Callable[[], TimePoint], /) -> None:
-        self._now = now
-        self._elapsed_or_started_at = dt.timedelta()
-
-    @property
-    def elapsed(self, /) -> dt.timedelta:
-        match self._elapsed_or_started_at:
-            case dt.timedelta() as elapsed:
-                return elapsed
-            case TimePoint() as started_at:
-                return self._now() - started_at
-
-    @elapsed.setter
-    def elapsed(self, to: dt.timedelta, /) -> None:
-        match self._elapsed_or_started_at:
-            case dt.timedelta():
-                self._elapsed_or_started_at = to
-            case TimePoint():
-                self._elapsed_or_started_at = self._now() - to
-
-    @property
-    def started_at(self, /) -> TimePoint:
-        match self._elapsed_or_started_at:
-            case dt.timedelta() as elapsed:
-                return self._now() - elapsed
-            case TimePoint() as started_at:
-                return started_at
-
-    @started_at.setter
-    def started_at(self, to: TimePoint, /) -> None:
-        match self._elapsed_or_started_at:
-            case dt.timedelta():
-                self._elapsed_or_started_at = self._now() - to
-            case TimePoint():
-                self._elapsed_or_started_at = to
-
-    @property
-    def running(self, /) -> bool:
-        return isinstance(self._elapsed_or_started_at, TimePoint)
-
-    @running.setter
-    def running(self, to: bool, /) -> None:
-        if self.running == to:
-            return
-        self._elapsed_or_started_at = self._now() - self._elapsed_or_started_at
-
-
-@final
-class Timer:
-    """Generalized domain object, non-negative time not guaranteed. To use,
-construct with a function that returns the current time. You can then:
-* Get/set `remaining`
-    * Samples current time once iff `running`
-* Get/set `deadline`
-    * Samples current time once iff not `running`
-* Get/set `running`
-    * Get does not sample current time
-    * Set samples current time if changed to different value"""
-    __slots__ = ("_stopwatch", "_finish_at")
-
-    _stopwatch: Stopwatch
-    _finish_at: dt.timedelta
-
-    def __init__(self, now: Callable[[], TimePoint], /) -> None:
-        self._stopwatch = Stopwatch(now)
-        self._finish_at = dt.timedelta()
-
-    @property
-    def remaining(self, /) -> dt.timedelta:
-        return self._finish_at - self._stopwatch.elapsed
-
-    @remaining.setter
-    def remaining(self, to: dt.timedelta, /) -> None:
-        self._finish_at = self._stopwatch.elapsed + to
-
-    @property
-    def deadline(self, /) -> TimePoint:
-        return self._stopwatch.started_at + self._finish_at
-
-    @deadline.setter
-    def deadline(self, to: TimePoint, /) -> None:
-        self._finish_at = to - self._stopwatch.started_at
-
-    @property
-    def running(self, /) -> bool:
-        return self._stopwatch.running
-
-    @running.setter
-    def running(self, to: bool, /) -> None:
-        self._stopwatch.running = to
 
 
 def fixed_width_timedelta_string(td: dt.timedelta, /) -> str:
@@ -1009,6 +748,17 @@ configurations with past versions is not guaranteed):
 
 
 @final
+@dataclasses.dataclass(frozen=True, slots=True)
+class GetCurrFrame:
+    """Compares equal if states are identical, making it a good instance or
+nested member for various purposes."""
+    state: State
+
+    def __call__(self, /) -> TimePoint:
+        return self.state.curr_frame
+
+
+@final
 class State:
     __slots__ = (
         "_settings",
@@ -1035,12 +785,12 @@ class State:
     _timer: Timer
 
     def __init__(self, window: pygame.Surface, /) -> None:
-        if window.size != constants.DIMENSIONS:
+        if window.size != gfx.DIMENSIONS:
             raise ValueError("Invalid window")
         now: TimePoint = TimePoint.now()
         try:
             self._settings = Settings.from_json(
-                strict_json.load_from_filename(constants.SETTINGS)
+                strict_json.load_from_filename(SETTINGS)
             )
             self._from_invalid_settings = False
         except FileNotFoundError:
@@ -1050,24 +800,20 @@ class State:
             messagebox.showerror(
                 title="Invalid settings file",
                 message=(
-                    f"{constants.SETTINGS!s} is not valid or is a folder, "
-                    "assuming default app configuration"
+                    f"{SETTINGS!s} is not valid or is a folder, assuming "
+                    "default app configuration"
                 )
             )
             self._settings = Settings()
             self._from_invalid_settings = True
         self._window = window
-        self._screens = [TitleScreen()]
-        self._input = Input(
-            pressed=frozenset(),
-            just_pressed=frozenset(),
-            just_released=frozenset()
-        )
+        self._screens = [TitleScreen(Stopwatch(GetCurrFrame(self)))]
+        self._input = Input(FrozenDict())
         self._events = ()
         self._curr_frame = now
         self._prev_frame = now
-        self._stopwatch = Stopwatch(lambda: self.curr_frame)
-        self._timer = Timer(lambda: self.curr_frame)
+        self._stopwatch = Stopwatch(GetCurrFrame(self))
+        self._timer = Timer(GetCurrFrame(self))
 
     @property
     def settings(self, /) -> Settings:
@@ -1129,12 +875,12 @@ class State:
             self.timer.running
             and self.prev_frame <= self.timer.deadline <= self.curr_frame
         ):
-            raise NotImplementedError
+            pass  # TODO: Implement this
 
     def save_settings(self, /) -> None:
-        raw_file = AtomicReplace(
-            constants.SETTINGS,
-            prefix=constants.SETTINGS_NAME + "-",
+        raw_file = files.AtomicReplace(
+            SETTINGS,
+            prefix=SETTINGS_NAME + "-",
             suffix=".tmp"
         )
         with io.TextIOWrapper(
@@ -1145,91 +891,102 @@ class State:
             raw_file.replace = True
 
     def event_loop(self, /) -> NoReturn:
-        pressed = set[Key]()
         self._prev_frame = TimePoint.now()
         try:
             while True:
-                just_pressed = set[Key]()
-                just_released = set[Key]()
+                held_for = dict(self.input.held_for)
                 self._events = tuple(pygame.event.get())
                 for event in self.events:
                     if event.type == pygame.QUIT:
                         sys.exit()
                     elif event.type == pygame.KEYDOWN:
-                        if event.key in Key:
-                            pressed.add(Key(event.key))
-                            just_pressed.add(Key(event.key))
+                        if event.key not in Key:
+                            continue
+                        held_for[Key(event.key)] = \
+                            ImmutableStopwatch.started_now(GetCurrFrame(self))
                     elif event.type == pygame.KEYUP:
-                        if event.key in Key:
-                            pressed.discard(Key(event.key))
-                            just_released.add(Key(event.key))
-                self._curr_frame = TimePoint.now()
-                self._input = Input(
-                    pressed=frozenset(pressed),
-                    just_pressed=frozenset(just_pressed),
-                    just_released=frozenset(just_released)
-                )
-                self.window.fill(helpers.BLACK)
+                        if event.key not in Key:
+                            continue
+                        del held_for[Key(event.key)]
+                self._input = Input(FrozenDict(held_for))
+                self.window.fill(gfx.BLACK)
                 self.screen(self)
+                if (
+                    (
+                        self.input.key_held_for(Key.ESCAPE)
+                        / dt.timedelta(seconds=3)
+                    )
+                    >= 1
+                ):
+                    sys.exit()
                 self.went_off_handler()
                 pygame.display.update()
                 self._prev_frame = self.curr_frame
+                self._curr_frame = TimePoint.now()
         finally:
             if not self.from_invalid_settings or messagebox.askyesno(
                 title="Overwriting invalid settings file",
                 message=(
                     "Do you want to overwrite the invalid configuration file "
-                    f"at {constants.SETTINGS!s}?"
+                    f"at {SETTINGS!s}?"
                 ),
                 icon=messagebox.WARNING
             ):
                 try:
                     self.save_settings()
                 except OSError:
-                    helpers.showerror_exit(
+                    errors.showerror_exit(
                         title="Failed to write settings file",
                         message="Failed to write settings file"
                     )
 
 
+@final
+@dataclasses.dataclass(frozen=True, slots=True)
+class ReturnArg(Generic[_T_co]):
+    arg: _T_co  # type: ignore
+
+    def __call__(self, /, *_: object, **__: object) -> _T_co:
+        return self.arg
+
+
 def dialogue_selector_screen() -> StateHandler:
-    dialogue_folder: pathlib.Path = constants.ASSETS / "dialogues"
-    info_path: pathlib.Path = dialogue_folder / "info.json"
+    dialogue_folder: pathlib.Path = ASSETS / "dialogues"
+    info_path: pathlib.Path = ASSETS / "dialogue_info.json"
     try:
         info_file: Json = strict_json.load_from_filename(info_path)
     except strict_json.JSONDecodeError:
-        helpers.invalid_internal_path(info_path)
+        errors.invalid_internal_path(info_path)
     if not isinstance(info_file, tuple):
-        helpers.invalid_internal_path(info_path)
+        errors.invalid_internal_path(info_path)
     options = list[tuple[str, Callable[[State], StateHandler]]]()
     for category in info_file:
         match category:
             case tuple((str(cat_name), tuple(cat_info))):
                 pass
             case _:
-                helpers.invalid_internal_path(info_path)
+                errors.invalid_internal_path(info_path)
         cat_options = list[tuple[str, Callable[[State], StateHandler]]]()
         for dialogue in cat_info:
             match dialogue:
                 case tuple((str(name), str(rel_path))):
                     pass
                 case _:
-                    helpers.invalid_internal_path(info_path)
+                    errors.invalid_internal_path(info_path)
             abs_path: pathlib.Path = dialogue_folder / rel_path
             cat_options.append((
                 name,
                 functools.partial(DialogueScreen, name, abs_path)
             ))
-        options.append((
-            cat_name,
-            helpers.ReturnArg(SelectScreen(cat_name, tuple(cat_options)))
-        ))
+        options.append(
+            (cat_name, ReturnArg(SelectScreen(cat_name, tuple(cat_options))))
+        )
     return SelectScreen("Dialogues", tuple(options))
 
 
 NOT_IMPLEMENTED_SCREEN = ShowTopTextBarCenterText(
     "Not implemented",
-    helpers.rich_text("Not implemented right now\nCome back later")
+    rich_text.rich_text("Not implemented right now\nCome back later")
 )
 
 
@@ -1248,7 +1005,7 @@ even after exiting and reentering this screen."""
             raise IndexError
 
     def __call__(self, state: State, /) -> None:
-        draw_in: helpers.Rect = \
+        draw_in: gfx.Rect = \
             draw_top_text_bar_get_below_rect(state.window, "Timer")
         line_size: int = 8
         place_values: tuple[dt.timedelta, ...] = (
@@ -1261,60 +1018,56 @@ even after exiting and reentering this screen."""
         )
         string_indices: tuple[int, ...] = (0, 1, 3, 4, 6, 7)
         max_digits: tuple[int, ...] = (9, 9, 5, 9, 5, 9)
-        dividing_width: int = constants.WIDTH // 2 + 88
+        dividing_width: int = gfx.WIDTH // 2 + 88
         nonnegative_remaining: dt.timedelta = \
             max(state.timer.remaining, dt.timedelta())
         raw_timer: str = \
             fixed_width_timedelta_string(nonnegative_remaining)[:line_size]
         rich_plus_minus_timer = \
             list(
-                helpers.rich_text("++ ++ ++\n", helpers.GRAY127)
-                + helpers.rich_text(raw_timer)
-                + helpers.rich_text("\n-- -- --", helpers.GRAY127)
+                rich_text.rich_text("++ ++ ++\n", gfx.GRAY127)
+                + rich_text.rich_text(raw_timer)
+                + rich_text.rich_text("\n-- -- --", gfx.GRAY127)
             )
         if self.index != TimerScreen.MAX_INDEX:
             for line in range(3):
                 idx = (line_size + 1) * line + string_indices[self.index]
                 rich_plus_minus_timer[idx] = copy.replace(
                     rich_plus_minus_timer[idx],
-                    color=helpers.YELLOW
+                    color=gfx.YELLOW
                 )
-        left_area: helpers.Rect = draw_in \
-            .only(left=constants.WIDTH // 2 + 88) \
-            .shift_edges(right=-constants.UI_PAD)
-        right_area: helpers.Rect = \
-            draw_in.shift_edges(left=dividing_width + constants.UI_PAD)
-        helpers.blit(
+        left_area: gfx.Rect = draw_in \
+            .only(left=gfx.WIDTH // 2 + 88) \
+            .shift_edges(right=-gfx.UI_PAD)
+        right_area: gfx.Rect = \
+            draw_in.shift_edges(left=dividing_width + gfx.UI_PAD)
+        gfx.blit(
             state.window,
-            helpers.render_text(
-                helpers.DT_MONO_32X64,
+            rich_text.render(
+                DT_MONO_32X64,
                 rich_plus_minus_timer,
-                helpers.Align.MID
+                gfx.Align.MID
             ),
-            *left_area.pos_and_args(helpers.Align.MAX, helpers.Align.MID)
+            *left_area.pos_and_args(gfx.Align.MAX, gfx.Align.MID)
         )
         if state.timer.running:
-            button_text = helpers.button_text(
+            button_text = rich_text.button_text(
                 " Stop",
                 self.index == TimerScreen.MAX_INDEX
             )
         else:
-            button_text = helpers.button_text(
+            button_text = rich_text.button_text(
                 "Start",
                 self.index == TimerScreen.MAX_INDEX
             )
-        helpers.blit(
+        gfx.blit(
             state.window,
-            helpers.render_text(
-                helpers.DT_MONO_16X32,
-                button_text,
-                helpers.Align.MID
-            ),
-            *right_area.pos_and_args(helpers.Align.MIN, helpers.Align.MID)
+            rich_text.render(DT_MONO_16X32, button_text, gfx.Align.MID),
+            *right_area.pos_and_args(gfx.Align.MIN, gfx.Align.MID)
         )
         match state.input.as_ui_key():
             case Key.UP if self.index != TimerScreen.MAX_INDEX:
-                helpers.SQUEAK.play()
+                SQUEAK.play()
                 to_add: dt.timedelta = place_values[self.index]
                 if (
                     raw_timer[string_indices[self.index]]
@@ -1323,19 +1076,19 @@ even after exiting and reentering this screen."""
                     to_add *= -max_digits[self.index]
                 state.timer.remaining = nonnegative_remaining + to_add
             case Key.DOWN if self.index != TimerScreen.MAX_INDEX:
-                helpers.SQUEAK.play()
+                SQUEAK.play()
                 to_sub: dt.timedelta = place_values[self.index]
                 if raw_timer[string_indices[self.index]] == "0":
                     to_sub *= -max_digits[self.index]
                 state.timer.remaining = nonnegative_remaining - to_sub
             case Key.LEFT if self.index != 0:
-                helpers.SQUEAK.play()
+                SQUEAK.play()
                 state.screen = copy.replace(self, index=self.index - 1)
             case Key.RIGHT if self.index != TimerScreen.MAX_INDEX:
-                helpers.SQUEAK.play()
+                SQUEAK.play()
                 state.screen = copy.replace(self, index=self.index + 1)
             case Key.Z if self.index == TimerScreen.MAX_INDEX:
-                helpers.SELECT.play()
+                SELECT.play()
                 state.timer.running ^= True
             case Key.X:
                 state.move_to_parent_screen()
@@ -1352,59 +1105,54 @@ persists even after exiting and reentering this screen."""
     RESET = enum.auto()
 
     def __call__(self, state: State, /) -> None:
-        draw_in: helpers.Rect = \
+        draw_in: gfx.Rect = \
             draw_top_text_bar_get_below_rect(state.window, "Timer")
         dividing_height: int = draw_in.h // 2 + 16
-        top_area: helpers.Rect = draw_in \
-            .only(top=dividing_height) \
-            .shift_edges(bottom=-constants.UI_PAD)
-        helpers.blit(
+        top_area: gfx.Rect = \
+            draw_in.only(top=dividing_height).shift_edges(bottom=-gfx.UI_PAD)
+        gfx.blit(
             state.window,
-            helpers.render_text(
-                helpers.DT_MONO_32X64,
-                helpers.rich_text(
+            rich_text.render(
+                DT_MONO_32X64,
+                rich_text.rich_text(
                     fixed_width_timedelta_string(state.stopwatch.elapsed)
                 ),
-                helpers.Align.MID
+                gfx.Align.MID
             ),
-            *top_area.pos_and_args(helpers.Align.MID, helpers.Align.MAX)
+            *top_area.pos_and_args(gfx.Align.MID, gfx.Align.MAX)
         )
-        bottom_area: helpers.Rect = \
-            draw_in.shift_edges(top=dividing_height + constants.UI_PAD)
-        buttons_text: helpers.RichText
+        bottom_area: gfx.Rect = \
+            draw_in.shift_edges(top=dividing_height + gfx.UI_PAD)
+        buttons_text: rich_text.RichText
         if state.stopwatch.running:
             buttons_text = (
-                helpers.button_text(
+                rich_text.button_text(
                     "Stop",
                     self == StopwatchScreen.START_STOP
                 )
-                + helpers.rich_text("  ")
-                + helpers.button_text("Reset", self == StopwatchScreen.RESET)
+                + rich_text.rich_text("  ")
+                + rich_text.button_text("Reset", self == StopwatchScreen.RESET)
             )
         else:
             buttons_text = (
-                helpers.button_text(
+                rich_text.button_text(
                     "Start",
                     self == StopwatchScreen.START_STOP
                 )
-                + helpers.rich_text(" ")
-                + helpers.button_text("Reset", self == StopwatchScreen.RESET)
+                + rich_text.rich_text(" ")
+                + rich_text.button_text("Reset", self == StopwatchScreen.RESET)
             )
-        helpers.blit(
+        gfx.blit(
             state.window,
-            helpers.render_text(
-                helpers.DT_MONO_16X32,
-                buttons_text,
-                helpers.Align.MID
-            ),
-            *bottom_area.pos_and_args(helpers.Align.MID, helpers.Align.MIN)
+            rich_text.render(DT_MONO_16X32, buttons_text, gfx.Align.MID),
+            *bottom_area.pos_and_args(gfx.Align.MID, gfx.Align.MIN)
         )
         match self, state.input.as_ui_key():
             case StopwatchScreen.RESET, Key.LEFT:
-                helpers.SQUEAK.play()
+                SQUEAK.play()
                 state.screen = StopwatchScreen.START_STOP
             case StopwatchScreen.START_STOP, Key.RIGHT:
-                helpers.SQUEAK.play()
+                SQUEAK.play()
                 state.screen = StopwatchScreen.RESET
             case _, Key.X:
                 state.move_to_parent_screen()
@@ -1422,21 +1170,21 @@ class SettingsScreen(enum.Enum):
     USE_12_HOUR_TIME = enum.auto()
 
     def __call__(self, state: State, /) -> None:
-        draw_in: helpers.Rect = \
+        draw_in: gfx.Rect = \
             draw_top_text_bar_get_below_rect(state.window, "Settings")
-        helpers.blit(
+        gfx.blit(
             state.window,
-            helpers.render_text(
-                helpers.DT_SANS_32,
-                helpers.button_text(
+            rich_text.render(
+                DT_SANS_32,
+                rich_text.button_text(
                     "Use 24 hour time"
                     if state.settings.use_12_hour_time
                     else "Use 12 hour time",
                     self == SettingsScreen.USE_12_HOUR_TIME
                 ),
-                helpers.Align.MID
+                gfx.Align.MID
             ),
-            *draw_in.pos_and_args(helpers.Align.MID, helpers.Align.MID)
+            *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
         )
         try_saving: bool = False
         match self, state.input.as_ui_key():
@@ -1444,7 +1192,7 @@ class SettingsScreen(enum.Enum):
                 state.move_to_parent_screen()
                 try_saving = True
             case SettingsScreen.USE_12_HOUR_TIME, Key.Z:
-                helpers.SELECT.play()
+                SELECT.play()
                 state.settings.use_12_hour_time ^= True
                 try_saving = True
             case _:
@@ -1458,23 +1206,23 @@ class SettingsScreen(enum.Enum):
 
 CREDITS_SCREEN = ShowTopTextBarCenterText(
     "Credits",
-    helpers.rich_text(
+    rich_text.rich_text(
         "Undertale and its Alarm Clock Winter Dialogue by\n"
         "Toby Fox.\n"
     )
-    + helpers.rich_text(
+    + rich_text.rich_text(
         "(find at https://undertale.com/alarmclock)\n"
         "\n",
-        helpers.YELLOW
+        gfx.YELLOW
     )
-    + helpers.rich_text(
+    + rich_text.rich_text(
         "ALARMCLOCK by SociableFish.\n"
         "\n"
     )
-    + helpers.rich_text(
+    + rich_text.rich_text(
         "See COPYRIGHT and CREDITS files and the LICENSES\n"
         "folder for more information.",
-        helpers.YELLOW
+        gfx.YELLOW
     )
 )
 
@@ -1482,12 +1230,12 @@ CREDITS_SCREEN = ShowTopTextBarCenterText(
 MAIN_MENU = SelectScreen(
     "Main Menu",
     (
-        ("Dialogues", helpers.ReturnArg(dialogue_selector_screen())),
-        ("Clock", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
-        ("Alarms", helpers.ReturnArg(NOT_IMPLEMENTED_SCREEN)),
-        ("Timer", helpers.ReturnArg(TimerScreen(TimerScreen.MAX_INDEX))),
-        ("Stopwatch", helpers.ReturnArg(StopwatchScreen.START_STOP)),
-        ("Settings", helpers.ReturnArg(SettingsScreen.USE_12_HOUR_TIME)),
-        ("Credits", helpers.ReturnArg(CREDITS_SCREEN))
+        ("Dialogues", ReturnArg(dialogue_selector_screen())),
+        ("Clock", ReturnArg(NOT_IMPLEMENTED_SCREEN)),
+        ("Alarms", ReturnArg(NOT_IMPLEMENTED_SCREEN)),
+        ("Timer", ReturnArg(TimerScreen(TimerScreen.MAX_INDEX))),
+        ("Stopwatch", ReturnArg(StopwatchScreen.START_STOP)),
+        ("Settings", ReturnArg(SettingsScreen.USE_12_HOUR_TIME)),
+        ("Credits", ReturnArg(CREDITS_SCREEN))
     )
 )

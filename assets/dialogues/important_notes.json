@@ -12,7 +12,7 @@
                 "text": " are written by Toby\nFox. Everything else is"
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "text": [
@@ -29,6 +29,6 @@
                 "text": "fanfiction written by me."
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     }
 ]

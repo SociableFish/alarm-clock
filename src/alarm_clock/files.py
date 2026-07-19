@@ -3,12 +3,21 @@
 from collections.abc import Buffer, Iterable
 import io
 import os
+import pathlib
 import tempfile
 import threading
 import types
-from typing import Any, final, Literal, override, Self
+from typing import Any, final, Literal, NewType, override, Self
 
-from alarm_clock import helpers
+
+type StrPath = str | os.PathLike[str]
+
+
+AbsPath = NewType("AbsPath", pathlib.Path)
+
+
+def absolute(path: StrPath, /) -> AbsPath:
+    return AbsPath(pathlib.Path(path).resolve())
 
 
 @final
@@ -58,7 +67,7 @@ with io.BufferedWriter(ar) as fobj:
     def __init__(
             self,
             /,
-            file: helpers.StrPath,
+            file: StrPath,
             *,
             prefix: str | None = None,
             suffix: str | None = None

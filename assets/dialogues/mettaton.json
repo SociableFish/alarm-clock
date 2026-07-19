@@ -14,7 +14,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_9",
@@ -24,7 +24,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_5",
@@ -34,7 +34,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_0",
@@ -44,7 +44,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_6",
@@ -54,7 +54,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_7",
@@ -64,7 +64,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_0",
@@ -81,7 +81,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_0",
@@ -95,7 +95,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_0",
@@ -112,7 +112,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_0",
@@ -136,7 +136,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_0",
@@ -150,7 +150,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_8",
@@ -167,7 +167,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_9",
@@ -177,7 +177,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_6",
@@ -194,7 +194,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_2",
@@ -204,7 +204,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_8",
@@ -221,7 +221,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_5",
@@ -231,7 +231,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_8",
@@ -241,7 +241,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_4",
@@ -251,7 +251,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_8",
@@ -268,7 +268,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_2",
@@ -285,7 +285,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_3",
@@ -295,7 +295,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_5",
@@ -305,7 +305,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_5",
@@ -315,7 +315,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_8",
@@ -325,7 +325,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_6",
@@ -342,7 +342,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_5",
@@ -352,7 +352,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_8",
@@ -369,7 +369,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_8",
@@ -386,7 +386,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_0",
@@ -396,7 +396,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_0",
@@ -406,7 +406,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_6",
@@ -423,7 +423,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_7",
@@ -433,7 +433,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_4",
@@ -443,7 +443,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_1",
@@ -460,7 +460,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_7",
@@ -477,7 +477,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_0",
@@ -487,7 +487,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_hurt_1",
@@ -511,7 +511,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_8",
@@ -521,7 +521,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_8",
@@ -531,7 +531,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_2",
@@ -548,7 +548,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_8",
@@ -558,7 +558,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_1",
@@ -575,7 +575,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "alphys_1",
@@ -591,7 +591,7 @@
                 "text": "hey\n  left.\""
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "mettaton_defeated_0",
@@ -622,7 +622,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "alphys_2",
@@ -631,7 +631,7 @@
                 "text": "* \"They don't like\n  fighting...\""
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "mettaton_defeated_7",
@@ -641,7 +641,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_7",
@@ -651,7 +651,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_0",
@@ -668,7 +668,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_7",
@@ -678,7 +678,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_7",
@@ -702,7 +702,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_0",
@@ -726,7 +726,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_7",
@@ -736,7 +736,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_1",
@@ -746,7 +746,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_1",
@@ -756,7 +756,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_2",
@@ -766,7 +766,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_1",
@@ -776,7 +776,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_6",
@@ -807,7 +807,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_5",
@@ -824,7 +824,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_0",
@@ -848,7 +848,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_7",
@@ -865,7 +865,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_1",
@@ -875,7 +875,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_2",
@@ -885,7 +885,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_1",
@@ -895,7 +895,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_8",
@@ -905,6 +905,6 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     }
 ]

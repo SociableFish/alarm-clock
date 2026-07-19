@@ -8,12 +8,14 @@ from fractions import Fraction
 import json
 from json import JSONDecodeError
 import operator
-import pathlib
 import re
-from types import MappingProxyType
 from typing import cast, final, Protocol, SupportsIndex
 
-from alarm_clock import helpers
+from alarm_clock import errors
+from alarm_clock import files
+from alarm_clock.files import StrPath, AbsPath
+from alarm_clock.frozendict import FrozenDict
+from alarm_clock import typed_cache
 
 
 class _SupportsWrite[T](Protocol):
@@ -105,7 +107,7 @@ type Json = JsonNumber | str | bool | None | JsonArray | JsonObject
 type JsonArray = tuple[Json, ...]
 
 
-type JsonObject = MappingProxyType[str, Json]
+type JsonObject = FrozenDict[str, Json]
 
 
 type _DecodeResult = (
@@ -116,7 +118,7 @@ type _DecodeResult = (
     | list[_DecodeResult]
     | tuple[_DecodeResult, ...]
     | dict[str, _DecodeResult]
-    | MappingProxyType[str, _DecodeResult]
+    | FrozenDict[str, _DecodeResult]
 )
 
 
@@ -136,11 +138,11 @@ type EncodeInput = (
 def _to_shallow_immutable(
         value: _DecodeResult,
         /
-) -> Json | tuple[_DecodeResult, ...] | MappingProxyType[str, _DecodeResult]:
+) -> Json | tuple[_DecodeResult, ...] | FrozenDict[str, _DecodeResult]:
     if isinstance(value, list):
         return tuple(value)
     elif isinstance(value, dict):
-        return MappingProxyType(value)
+        return FrozenDict(value)
     return value
 
 
@@ -187,28 +189,28 @@ def loads(document: str, /) -> Json:
     return cast(Json, result)
 
 
-@helpers.cache
-def _cached_load_from_filename(filename: helpers.AbsPath, /) -> Json:
+@typed_cache.cache
+def _cached_load_from_filename(filename: AbsPath, /) -> Json:
     try:
-        return loads(pathlib.Path(filename).read_text(encoding="utf-8"))
+        return loads(filename.read_text(encoding="utf-8"))
     except UnicodeDecodeError as exc:
-        helpers.raise_with_title_and_message(
+        errors.raise_with_title_and_message(
             exc,
             title="Invalid JSON",
             message="JSON only requires applications to support UTF-8"
         )
     except JSONDecodeError as exc:
-        helpers.raise_with_title_and_message(
+        errors.raise_with_title_and_message(
             exc,
             title="Invalid JSON",
             message=f"{filename!r} is not valid JSON:\n{exc.args[0]}"
         )
 
 
-def load_from_filename(filename: helpers.StrPath, /) -> Json:
+def load_from_filename(filename: StrPath, /) -> Json:
     """Returns an immutable value and preserves numeric representations using
 `JsonNumber`. Cached based on absolute path."""
-    return _cached_load_from_filename(helpers.absolute(filename))
+    return _cached_load_from_filename(files.absolute(filename))
 
 
 def iterencode(

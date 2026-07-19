@@ -13,7 +13,7 @@
                 "text": " like winter"
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -29,7 +29,7 @@
                 "text": "here\n  it's all quiet"
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -38,7 +38,7 @@
                 "text": "* and let the snow fall\n  right through you..."
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -47,7 +47,7 @@
                 "text": "* until you're buried\n  deep into a snowbank"
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -56,7 +56,7 @@
                 "text": "* ..."
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -79,7 +79,7 @@
                 "text": "f you aren't\n  a ghost..."
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -88,7 +88,7 @@
                 "text": "* when it gets freezing\n  outside"
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -97,7 +97,7 @@
                 "text": "* and im feeling a\n  little melancholy"
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -106,7 +106,7 @@
                 "text": "* sometimes i like to\n  have a cry"
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -115,7 +115,7 @@
                 "text": "* and watch my tears\n  turn into beautiful\n  ice crystals..."
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -124,7 +124,7 @@
                 "text": "* oh..."
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -140,7 +140,7 @@
                 "text": "t just\n  makes me cry even"
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -153,7 +153,7 @@
                 "text": "  more..."
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -162,7 +162,7 @@
                 "text": "* mettaton wants to hire\n  me for a ski resort"
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -171,7 +171,7 @@
                 "text": "* crying to ice up the\n  slopes with my tears..."
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     },
     {
         "face": "napstablook",
@@ -187,6 +187,6 @@
                 "text": " always wanted\n  to do that..."
             }
         ],
-        "sounds": "generic_textbox"
+        "voices": "generic_textbox"
     }
 ]

@@ -13,7 +13,7 @@
                 "text": "'m not really a\n  huge fan of winter."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_new_0",
@@ -22,7 +22,7 @@
                 "text": "* The days getting\n  shorter is a huge\n  let-down."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_4",
@@ -52,7 +52,7 @@
                 "text": "mm..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_19",
@@ -75,7 +75,7 @@
                 "text": "low\n  motion..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_7",
@@ -91,7 +91,7 @@
                 "text": "his\n  winter..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_0",
@@ -107,7 +107,7 @@
                 "text": "xtremely efficient\n  space heater!"
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_0",
@@ -123,7 +123,7 @@
                 "text": "oo."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_3",
@@ -139,7 +139,7 @@
                 "text": "hen put a\n  table over it..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_7",
@@ -148,7 +148,7 @@
                 "text": "* Then covered the table\n  with a blanket to the\n  floor."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_0",
@@ -157,7 +157,7 @@
                 "text": "* It's really nice\n  putting your legs\n  underneath."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_7",
@@ -173,7 +173,7 @@
                 "text": "he heat\n  tends to attract cute\n  kitties!"
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_2",
@@ -182,7 +182,7 @@
                 "text": "* ..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_14",
@@ -212,7 +212,7 @@
                 "text": "leeping under there..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_19",
@@ -235,7 +235,7 @@
                 "text": "idn't even\n  invite her over..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_7",
@@ -251,7 +251,7 @@
                 "text": "on't worry!\""
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_7",
@@ -260,7 +260,7 @@
                 "text": "* \"I got you an orange!\""
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_3",
@@ -297,7 +297,7 @@
                 "text": "ust the peel."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_19",
@@ -320,7 +320,7 @@
                 "text": "te all my\n  oranges."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_14",
@@ -329,7 +329,7 @@
                 "text": "* ... she had to get her\n  stomach pumped."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_19",
@@ -352,7 +352,7 @@
                 "text": "at\n  oranges."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_3",
@@ -368,7 +368,7 @@
                 "text": " heard\n  dance music coming\n  from under the table..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_3",
@@ -384,7 +384,7 @@
                 "text": "olorful\n  flashing lights?"
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_2",
@@ -414,7 +414,7 @@
                 "text": "\n  crowd under there."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_7",
@@ -437,7 +437,7 @@
                 "text": "ut..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_3",
@@ -446,7 +446,7 @@
                 "text": "* Someone came out and\n  asked me if I was on\n  the VIP list."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_19",
@@ -462,7 +462,7 @@
                 "text": "-maybe I'll\n  just use a fireplace\n  next year..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "mettaton_general_1",
@@ -472,7 +472,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_6",
@@ -482,7 +482,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_1",
@@ -492,7 +492,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_1",
@@ -502,7 +502,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_general_1",
@@ -526,7 +526,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_4",
@@ -536,7 +536,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_defeated_8",
@@ -546,7 +546,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_7",
@@ -563,7 +563,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_8",
@@ -573,7 +573,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_2",
@@ -583,7 +583,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "mettaton_1_4",
@@ -600,7 +600,7 @@
             }
         ],
         "of_mettaton": true,
-        "sounds": "mettaton"
+        "voices": "mettaton"
     },
     {
         "face": "alphys_smarmy",
@@ -616,7 +616,7 @@
                 "text": "hehe!"
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_7",
@@ -632,7 +632,7 @@
                 "text": "he special\n  Mew Mew Cat-ear\n  earmuffs I gave her..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_3",
@@ -648,7 +648,7 @@
                 "text": "nd then!"
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_0",
@@ -678,7 +678,7 @@
                 "text": "ut..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_3",
@@ -694,7 +694,7 @@
                 "text": "he\n  can't help but join in!"
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_5",
@@ -724,7 +724,7 @@
                 "text": "ut,"
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_7",
@@ -747,7 +747,7 @@
                 "text": "hat's\n  music to MY ears!"
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_5",
@@ -770,7 +770,7 @@
                 "text": "akes it a contest to\n  sing the loudest."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_13",
@@ -793,7 +793,7 @@
                 "text": "inging carols,"
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_16",
@@ -823,7 +823,7 @@
                 "text": "retty\n  loud."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_19",
@@ -867,7 +867,7 @@
                 "text": "m..."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     },
     {
         "face": "alphys_17",
@@ -876,6 +876,6 @@
                 "text": "* We don't have to\n  discuss this."
             }
         ],
-        "sounds": "alphys"
+        "voices": "alphys"
     }
 ]

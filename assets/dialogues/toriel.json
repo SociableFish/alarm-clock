@@ -6,7 +6,7 @@
                 "text": "* The most wonderful\n  thing about Winter?"
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_happy_left",
@@ -22,7 +22,7 @@
                 "text": "t has to be\n  coming home at night\n  with the snow still"
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_happy_left",
@@ -35,7 +35,7 @@
                 "text": "  sparkling..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_laugh",
@@ -58,7 +58,7 @@
                 "text": "ouse..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_what",
@@ -74,7 +74,7 @@
                 "text": "ecause a dog\n  is sleeping on the"
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_what",
@@ -87,7 +87,7 @@
                 "text": "  vent..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_happy_right",
@@ -96,7 +96,7 @@
                 "text": "* Ah well..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_sigh",
@@ -105,7 +105,7 @@
                 "text": "* That is what fire\n  magic is for!"
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "sans_chuckle_2",
@@ -123,7 +123,7 @@
         ],
         "align_asterisk_lines": true,
         "font": "Undertale Sans",
-        "sounds": "sans_1"
+        "voices": "sans_1"
     },
     {
         "face": "toriel_happy_right",
@@ -136,7 +136,7 @@
                 "wait": 0
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel",
@@ -145,7 +145,7 @@
                 "text": "* I want to knit\n  something for all of\n  my friends."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_happy_left",
@@ -154,7 +154,7 @@
                 "text": "* Fin-muffs for Undyne..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_side",
@@ -163,7 +163,7 @@
                 "text": "* A tail-warmer for\n  Alphys..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel",
@@ -172,7 +172,7 @@
                 "text": "* A horribly ugly\n  sweater for Sans..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_happy_down",
@@ -181,7 +181,7 @@
                 "text": "* Mittens for Papyrus..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_what",
@@ -197,7 +197,7 @@
                 "text": "ear over\n  his gloves..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_revenge",
@@ -213,7 +213,7 @@
                 "text": "ans is just\n  terrible during the\n  wintertime."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_dialogue_only_face_1",
@@ -222,7 +222,7 @@
                 "text": "* There was this evil\n  thing he did\n  recently..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_what",
@@ -231,7 +231,7 @@
                 "text": "* He intentionally stood\n  outside in the cold..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_dreamworks",
@@ -240,7 +240,7 @@
                 "text": "* Until his bones were\n  absolutely chilled..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_sigh",
@@ -263,7 +263,7 @@
                 "text": "an we talk about\n  something...?\""
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_up",
@@ -272,7 +272,7 @@
                 "text": "* So I leaned down to\n  listen to him..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_surprised",
@@ -281,7 +281,7 @@
                 "text": "* And he just put his\n  horrible freezing\n  hands right on my face!"
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_up",
@@ -290,7 +290,7 @@
                 "text": "* I am going to start\n  pouring hot water on\n  him before I let him"
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_up",
@@ -303,7 +303,7 @@
                 "text": "  in..."
             }
         ],
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_embarrassed",
@@ -313,7 +313,7 @@
             }
         ],
         "align_asterisk_lines": true,
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_laugh",
@@ -330,7 +330,7 @@
             }
         ],
         "align_asterisk_lines": true,
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_happy_left",
@@ -347,7 +347,7 @@
             }
         ],
         "align_asterisk_lines": true,
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     },
     {
         "face": "toriel_mad",
@@ -357,6 +357,6 @@
             }
         ],
         "align_asterisk_lines": true,
-        "sounds": "toriel_1"
+        "voices": "toriel_1"
     }
 ]
