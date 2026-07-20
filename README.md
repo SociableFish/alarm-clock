@@ -22,7 +22,7 @@ folder, which need not be called that.
 To prepare the repository for building:
 
 1. Navigate to the repository root.
-1. Create a `venv` virtual environment under EXACTLY Python 3.14.6.
+1. Create a `venv` virtual environment under EXACTLY CPython 3.14.6.
 1. With the virtual environment activated, run `python3.14 -m pip install .`.
 
 To build, run `python3.14 build.py` in the repository root with the virtual
