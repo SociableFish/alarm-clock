@@ -138,8 +138,7 @@ surfaces and positions and how to shake them."""
         second.append((
             (
                 font.render(char.char, False, char.color),
-                curr_x,
-                line_y
+                (curr_x, line_y)
             ),
             char.pos
         ))
@@ -182,7 +181,7 @@ and positions."""
                 x_off = (max_x_size - x_size) // 2
             case gfx.Align.MAX:
                 x_off = max_x_size - x_size
-        for (surf, x_pos, y_pos), text_pos in surf_and_pos_line:
+        for (surf, (x_pos, y_pos)), text_pos in surf_and_pos_line:
             x_pos += x_off
             match text_pos:
                 case RichTextPos.STILL:
@@ -206,7 +205,7 @@ and positions."""
                         -TEXTBOX_MAX_SHAKE_SHIFT,
                         TEXTBOX_MAX_SHAKE_SHIFT
                     )
-            result.append((surf, x_pos, y_pos))
+            result.append((surf, (x_pos, y_pos)))
     return ((max_x_size, height * total_lines), result)
 
 

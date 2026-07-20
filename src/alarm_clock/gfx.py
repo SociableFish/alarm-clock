@@ -1,11 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+import abc
 from collections.abc import Iterable, Iterator
+import contextlib
 import dataclasses
 import enum
 import itertools
 import re
-from typing import final, Generic, Literal, NamedTuple, TypeVar
+from typing import final, Generator, Generic, Literal, NamedTuple, Protocol, \
+    TypeVar
 
 import numpy as np
 import pygame
@@ -16,7 +19,7 @@ from alarm_clock.files import AbsPath, StrPath
 from alarm_clock import typed_cache
 
 
-type SurfAndPos = tuple[pygame.Surface, int, int]
+type SurfAndPos = tuple[pygame.Surface, tuple[int, int]]
 
 
 type Surfarray = np.ndarray[tuple[int, int, Literal[4]], np.dtype[np.uint8]]
@@ -206,6 +209,25 @@ TRANSPARENT = Color[Literal[0]](0, 0, 0, 0)
 type OpaqueColor = Color[Literal[255]]
 
 
+class _HasLockUnlock(Protocol):
+    @abc.abstractmethod
+    def lock(self, /) -> object:
+        raise NotImplementedError
+
+    @abc.abstractmethod
+    def unlock(self, /) -> object:
+        raise NotImplementedError
+
+
+@contextlib.contextmanager
+def lock_unlock(obj: _HasLockUnlock, /) -> Generator[None]:
+    obj.lock()
+    try:
+        yield
+    finally:
+        obj.unlock()
+
+
 def unicolor_surface(
         xsize: float,
         ysize: float,
@@ -271,12 +293,7 @@ def offset(
         x: int = 0,
         y: int = 0
 ) -> Iterator[SurfAndPos]:
-    return ((surf, px + x, py + y) for surf, px, py in surfs)
-
-
-def blit_all(dest: pygame.Surface, src: Iterable[SurfAndPos], /) -> None:
-    for surf, x, y in src:
-        dest.blit(surf, (x, y))
+    return ((surf, (px + x, py + y)) for surf, (px, py) in surfs)
 
 
 def single_surface_from(
@@ -286,33 +303,33 @@ def single_surface_from(
     it1, it2 = itertools.tee(surf_and_pos)
     max_x: float = 0
     max_y: float = 0
-    for surf, x, y in it1:
+    for surf, (x, y) in it1:
         sxs, sys = surf.size
         max_x = max(max_x, sxs + x)
         max_y = max(max_y, sys + y)
     result: pygame.Surface = unicolor_surface(max_x, max_y, TRANSPARENT)
-    blit_all(result, it2)
+    result.blits(it2)
     return result
 
 
 def to_surfarray(surf: pygame.Surface, /) -> Surfarray:
-    """Mutable array of dtype `uint8` and shape `surf.size + (4,)`, copied. No
-unnecessary copies."""
+    """Mutable array of dtype `uint8` and shape `surf.size + (4,)` returned."""
     result = np.zeros(surf.size + (4,), dtype=np.uint8)
-    # Arranged like this so that pixels3d claims a lock for both assignments
-    pixels3d: np.ndarray = pygame.surfarray.pixels3d(surf)
-    pixels_alpha: np.ndarray = pygame.surfarray.pixels_alpha(surf)
-    result[:, :, :3] = pixels3d
-    result[:, :, 3] = pixels_alpha
-    del pixels3d
-    del pixels_alpha
+    with lock_unlock(surf):
+        result[:, :, :3] = pygame.surfarray.array3d(surf)
+        result[:, :, 3] = pygame.surfarray.array_alpha(surf)
     return result
 
 
 def from_surfarray(arr: Surfarray, /) -> pygame.Surface:
-    """Array of dtype `uint8` and shape `surf.size + (4,)` expected. No
-unnecessary copies."""
+    """Array of dtype `uint8` and shape `<result>.size + (4,)` expected."""
     result = unicolor_surface(*arr.shape[:2], TRANSPARENT)
-    pygame.surfarray.pixels3d(result)[:] = arr[:, :, :3]
-    pygame.surfarray.pixels_alpha(result)[:] = arr[:, :, 3]
+    rshift, gshift, bshift, ashift = result.get_shifts()
+    pygame.surfarray.blit_array(
+        result,
+        (arr[:, :, 0].astype(np.uint32) << np.uint32(rshift))
+        | (arr[:, :, 1].astype(np.uint32) << np.uint32(gshift))
+        | (arr[:, :, 2].astype(np.uint32) << np.uint32(bshift))
+        | (arr[:, :, 3].astype(np.uint32) << np.uint32(ashift))
+    )
     return result

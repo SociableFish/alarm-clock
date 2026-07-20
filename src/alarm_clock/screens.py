@@ -443,8 +443,7 @@ class Textbox:
             ):
                 line = line[2:]
                 this_line_x_textoff += asterisk_space_textoff
-            gfx.blit_all(
-                textbox_surface,
+            textbox_surface.blits(
                 gfx.offset(
                     rich_text.render_as_chars(
                         self.font.font,
@@ -909,7 +908,7 @@ class State:
             gfx.BLACK,
             gfx.Rect(0, 0, *hold_esc_padded.size).shift_in(5)
         )
-        gfx.blit_all(hold_esc_padded, gfx.offset(surfaces, 5, 5))
+        hold_esc_padded.blits(gfx.offset(surfaces, 5, 5))
         hold_esc_padded_arr: Surfarray = gfx.to_surfarray(hold_esc_padded)
         max_x_invert: int = round(exit_progress * (width_no_pad + 10))
         hold_esc_padded_arr[:max_x_invert, :, :3] = \
