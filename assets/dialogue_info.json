@@ -50,11 +50,15 @@
         ]
     ],
     [
-        "July 4th, 3776",
+        "Pulling Flowey Out of Mount Ebott",
         [
             [
                 "Frisk",
-                "0704_frisk.json"
+                "flowey_out_frisk.json"
+            ],
+            [
+                "Flowey",
+                "flowey_out_flowey.json"
             ]
         ]
     ]

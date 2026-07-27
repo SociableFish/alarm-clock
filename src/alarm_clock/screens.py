@@ -41,33 +41,42 @@ from alarm_clock import typed_cache
 _T_co = TypeVar("_T_co", covariant=True)
 
 
-UI_KEYS = frozenset((
-    Key.D,  # Dismiss
-    Key.Z,  # Select
-    Key.X,  # Deny/Go back
-    Key.UP,
-    Key.DOWN,
-    Key.LEFT,
-    Key.RIGHT
-))
+class KeySet(frozenset[Key], enum.Enum):
+    """`frozenset`s of `Key`s with special meaning for the UI."""
+    CONFIRM = frozenset((Key.Z, Key.RETURN, Key.KP_ENTER))
+    CANCEL = frozenset((Key.X, Key.LSHIFT, Key.RSHIFT))
+    # MENU not present because the whole app except dialogue is a menu
+    UP = frozenset((Key.UP, Key.KP8))
+    DOWN = frozenset((Key.DOWN, Key.KP2))
+    LEFT = frozenset((Key.LEFT, Key.KP4))
+    RIGHT = frozenset((Key.RIGHT, Key.KP6))
 
 
 @final
-@dataclasses.dataclass(frozen=True, slots=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class Input:
-    held_for: FrozenDict[Key, ImmutableStopwatch]
+    held_for: FrozenDict[Key, ImmutableStopwatch] = FrozenDict()
+    one_of_held_for: FrozenDict[KeySet, ImmutableStopwatch] = FrozenDict()
 
-    def key_held_for(self, key: Key) -> dt.timedelta:
+    def key_held_for(self, key: Key, /) -> dt.timedelta:
         """Outputs `datetime.timedelta()` if it is not held."""
-        if (pressed_for := self.held_for.get(key)) is not None:
-            return pressed_for.elapsed
+        if (held_for := self.held_for.get(key)) is not None:
+            return held_for.elapsed
         return dt.timedelta()
 
-    def as_ui_key(self, /) -> Key | None:
-        just_pressed = (k for k, v in self.held_for.items() if not v.elapsed)
-        if len(ui_key_pressed := UI_KEYS.intersection(just_pressed)) != 1:
+    def key_set_held_for(self, key_set: KeySet, /) -> dt.timedelta:
+        """Outputs `datetime.timedelta()` if it is not held."""
+        if (held_for := self.one_of_held_for.get(key_set)) is not None:
+            return held_for.elapsed
+        return dt.timedelta()
+
+    def as_key_set(self, /) -> KeySet | None:
+        if not (
+            just_pressed :=
+            [k for k, v in self.one_of_held_for.items() if not v.elapsed]
+        ):
             return None
-        return next(iter(ui_key_pressed))
+        return just_pressed[0]
 
 
 class StateHandler(Protocol):
@@ -143,7 +152,7 @@ class TitleScreen(StateHandler):
                 ),
                 *bottom_area.pos_and_args(gfx.Align.MID, gfx.Align.MIN)
             )
-        if state.input.as_ui_key() == Key.Z:
+        if state.input.as_key_set() == KeySet.CONFIRM:
             SELECT.play()
             state.screen = MAIN_MENU
 
@@ -198,19 +207,19 @@ class SelectScreen(StateHandler):
             ),
             *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
         )
-        match state.input.as_ui_key():
-            case Key.UP:
+        match state.input.as_key_set():
+            case KeySet.UP:
                 SQUEAK.play()
                 state.screen = self.at(max(self.index - 1, 0))
-            case Key.DOWN:
+            case KeySet.DOWN:
                 SQUEAK.play()
                 state.screen = \
                     self.at(min(self.index + 1, len(self.options) - 1))
-            case Key.X:
-                state.move_to_parent_screen()
-            case Key.Z:
+            case KeySet.CONFIRM:
                 SELECT.play()
                 state.move_to_child_screen(self.options[self.index][1](state))
+            case KeySet.CANCEL:
+                state.move_to_parent_screen()
             case _:
                 pass
 
@@ -233,7 +242,7 @@ class ShowTopTextBarCenterText(StateHandler):
             rich_text.render(DT_SANS_32, self.center_text, gfx.Align.MID),
             *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
         )
-        if state.input.as_ui_key() == Key.X:
+        if state.input.as_key_set() == KeySet.CANCEL:
             state.move_to_parent_screen()
 
 
@@ -655,19 +664,20 @@ class DialogueScreen(StateHandler):
         draw_in: gfx.Rect = \
             draw_top_text_bar_get_below_rect(state.window, self._title)
         exit_progress: float = min(
-            state.input.key_held_for(Key.X) / dt.timedelta(seconds=3),
+            state.input.key_set_held_for(KeySet.CANCEL)
+            / dt.timedelta(seconds=3),
             1
         )
         if (
             self._from_entry.elapsed <= dt.timedelta(seconds=5)
-            or Key.X in state.input.held_for
+            or KeySet.CANCEL in state.input.one_of_held_for
         ):
             hold_x_arr: Surfarray = gfx.to_surfarray(rich_text.render(
                 DT_MONO_16X32,
                 rich_text.rich_text(
-                    "Hold X for 3 seconds to exit",
+                    "Hold X or SHIFT for 3 seconds to exit",
                     gfx.GRAY127
-                    if Key.X not in state.input.held_for
+                    if KeySet.CANCEL not in state.input.one_of_held_for
                     else gfx.WHITE
                 )
             ))
@@ -700,10 +710,8 @@ class DialogueScreen(StateHandler):
             random.choice(voice).play()
         if exit_progress >= 1:
             state.move_to_parent_screen()
-        match state.input.as_ui_key():
-            case Key.X:
-                self._skipped_to_end = True
-            case Key.Z:
+        match state.input.as_key_set():
+            case KeySet.CONFIRM:
                 if chars >= textbox.max_chars:
                     if self._curr_textbox_idx != len(self._textboxes) - 1:
                         self._curr_textbox_idx += 1
@@ -711,6 +719,8 @@ class DialogueScreen(StateHandler):
                         self._skipped_to_end = False
                     else:
                         state.move_to_parent_screen()
+            case KeySet.CANCEL:
+                self._skipped_to_end = True
             case _:
                 pass
 
@@ -817,7 +827,7 @@ class State:
             self._from_invalid_settings = True
         self._window = window
         self._screens = [TitleScreen(Stopwatch(GetCurrFrame(self)))]
-        self._input = Input(FrozenDict())
+        self._input = Input()
         self._events = ()
         self._curr_frame = now
         self._prev_frame = now
@@ -871,6 +881,9 @@ class State:
     @property
     def timer(self, /) -> Timer:
         return self._timer
+
+    def stopwatch_started_now(self, /) -> ImmutableStopwatch:
+        return ImmutableStopwatch.started_now(GetCurrFrame(self))
 
     def move_to_child_screen(self, to_add: StateHandler, /) -> None:
         self._screens.append(to_add)
@@ -936,21 +949,34 @@ class State:
         self._prev_frame = TimePoint.now()
         try:
             while True:
-                held_for = dict(self.input.held_for)
+                started_now = \
+                    ImmutableStopwatch.started_now(GetCurrFrame(self))
                 self._events = tuple(pygame.event.get())
+                held_for = dict(self.input.held_for)
+                one_of_held_for = dict(self.input.one_of_held_for)
                 for event in self.events:
                     if event.type == pygame.QUIT:
                         sys.exit()
                     elif event.type == pygame.KEYDOWN:
                         if event.key not in Key:
                             continue
-                        held_for[Key(event.key)] = \
-                            ImmutableStopwatch.started_now(GetCurrFrame(self))
+                        key = Key(event.key)
+                        held_for[key] = started_now
                     elif event.type == pygame.KEYUP:
                         if event.key not in Key:
                             continue
-                        del held_for[Key(event.key)]
-                self._input = Input(FrozenDict(held_for))
+                        key = Key(event.key)
+                        del held_for[key]
+                for key_set in KeySet:
+                    if key_set & held_for.keys():
+                        if key_set not in one_of_held_for:
+                            one_of_held_for[key_set] = started_now
+                    else:
+                        one_of_held_for.pop(key_set, None)
+                self._input = Input(
+                    held_for=FrozenDict(held_for),
+                    one_of_held_for=FrozenDict(one_of_held_for)
+                )
                 self.window.fill(gfx.BLACK)
                 self.screen(self)
                 self.went_off_handler()
@@ -1100,8 +1126,8 @@ even after exiting and reentering this screen."""
             rich_text.render(DT_MONO_16X32, button_text, gfx.Align.MID),
             *right_area.pos_and_args(gfx.Align.MIN, gfx.Align.MID)
         )
-        match state.input.as_ui_key():
-            case Key.UP if self.index != TimerScreen.MAX_INDEX:
+        match state.input.as_key_set():
+            case KeySet.UP if self.index != TimerScreen.MAX_INDEX:
                 SQUEAK.play()
                 to_add: dt.timedelta = place_values[self.index]
                 if (
@@ -1110,22 +1136,22 @@ even after exiting and reentering this screen."""
                 ):
                     to_add *= -max_digits[self.index]
                 state.timer.remaining = nonnegative_remaining + to_add
-            case Key.DOWN if self.index != TimerScreen.MAX_INDEX:
+            case KeySet.DOWN if self.index != TimerScreen.MAX_INDEX:
                 SQUEAK.play()
                 to_sub: dt.timedelta = place_values[self.index]
                 if raw_timer[string_indices[self.index]] == "0":
                     to_sub *= -max_digits[self.index]
                 state.timer.remaining = nonnegative_remaining - to_sub
-            case Key.LEFT if self.index != 0:
+            case KeySet.LEFT if self.index != 0:
                 SQUEAK.play()
                 state.screen = copy.replace(self, index=self.index - 1)
-            case Key.RIGHT if self.index != TimerScreen.MAX_INDEX:
+            case KeySet.RIGHT if self.index != TimerScreen.MAX_INDEX:
                 SQUEAK.play()
                 state.screen = copy.replace(self, index=self.index + 1)
-            case Key.Z if self.index == TimerScreen.MAX_INDEX:
+            case KeySet.CONFIRM if self.index == TimerScreen.MAX_INDEX:
                 SELECT.play()
                 state.timer.running ^= True
-            case Key.X:
+            case KeySet.CANCEL:
                 state.move_to_parent_screen()
             case _:
                 pass
@@ -1182,18 +1208,18 @@ persists even after exiting and reentering this screen."""
             rich_text.render(DT_MONO_16X32, buttons_text, gfx.Align.MID),
             *bottom_area.pos_and_args(gfx.Align.MID, gfx.Align.MIN)
         )
-        match self, state.input.as_ui_key():
-            case StopwatchScreen.RESET, Key.LEFT:
+        match self, state.input.as_key_set():
+            case StopwatchScreen.RESET, KeySet.LEFT:
                 SQUEAK.play()
                 state.screen = StopwatchScreen.START_STOP
-            case StopwatchScreen.START_STOP, Key.RIGHT:
+            case StopwatchScreen.START_STOP, KeySet.RIGHT:
                 SQUEAK.play()
                 state.screen = StopwatchScreen.RESET
-            case _, Key.X:
+            case _, KeySet.CANCEL:
                 state.move_to_parent_screen()
-            case StopwatchScreen.START_STOP, Key.Z:
+            case StopwatchScreen.START_STOP, KeySet.CONFIRM:
                 state.stopwatch.running ^= True
-            case StopwatchScreen.RESET, Key.Z:
+            case StopwatchScreen.RESET, KeySet.CONFIRM:
                 state.stopwatch.elapsed = dt.timedelta()
             case _:
                 pass
@@ -1222,13 +1248,13 @@ class SettingsScreen(enum.Enum):
             *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
         )
         try_saving: bool = False
-        match self, state.input.as_ui_key():
-            case _, Key.X:
-                state.move_to_parent_screen()
-                try_saving = True
-            case SettingsScreen.USE_12_HOUR_TIME, Key.Z:
+        match self, state.input.as_key_set():
+            case SettingsScreen.USE_12_HOUR_TIME, KeySet.CONFIRM:
                 SELECT.play()
                 state.settings.use_12_hour_time ^= True
+                try_saving = True
+            case _, KeySet.CANCEL:
+                state.move_to_parent_screen()
                 try_saving = True
             case _:
                 pass
