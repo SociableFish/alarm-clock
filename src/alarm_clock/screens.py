@@ -22,7 +22,7 @@ import pygame
 
 from alarm_clock.constants import Key, ASSETS, SETTINGS_NAME, SETTINGS, \
     UNDERTALE_LOGO, TORIEL_BODY, RIBBON, DT_MONO_16X32, DT_MONO_32X64, \
-    DT_SANS_32, NAMES_TO_FONTS, DT_SANS_64, INTRO, SELECT, SQUEAK
+    DT_SANS_32, NAMES_TO_FONTS, DT_SANS_64, ALARM, INTRO, SELECT, SQUEAK
 from alarm_clock import errors
 from alarm_clock import files
 from alarm_clock.files import StrPath
@@ -79,7 +79,7 @@ class Input:
         return just_pressed[0]
 
 
-class StateHandler(Protocol):
+class Screen(Protocol):
     __slots__ = ()
 
     """Callable with a state."""
@@ -90,7 +90,7 @@ class StateHandler(Protocol):
 
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
-class TitleScreen(StateHandler):
+class TitleScreen(Screen):
     from_entry: Stopwatch
 
     @override
@@ -179,9 +179,9 @@ def draw_top_text_bar_get_below_rect(
 
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
-class SelectScreen(StateHandler):
+class SelectScreen(Screen):
     title: str
-    options: tuple[tuple[str, Callable[[State], StateHandler]], ...]
+    options: tuple[tuple[str, Callable[[State], Screen]], ...]
     index: int = 0
 
     def __post_init__(self, /) -> None:
@@ -229,7 +229,7 @@ class SelectScreen(StateHandler):
 
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
-class ShowTopTextBarCenterText(StateHandler):
+class ShowTopTextBarCenterText(Screen):
     top_text: str
     center_text: rich_text.RichText
 
@@ -613,7 +613,7 @@ def textboxes_from(info: StrPath, /) -> tuple[Textbox, ...]:
 
 
 @final
-class DialogueScreen(StateHandler):
+class DialogueScreen(Screen):
     __slots__ = (
         "_title",
         "_textboxes",
@@ -737,6 +737,36 @@ stored separately, they are counted as 24 hours each."""
 
 
 @final
+@dataclasses.dataclass(frozen=True, slots=True)
+class WentOff(Screen):
+    background: pygame.Surface
+
+    @override
+    def __call__(self, state: State, /) -> None:
+        state.window.blit(self.background)
+        draw_in: gfx.Rect = draw_top_text_bar_get_below_rect(
+            state.window,
+            "The following went off (press X to dismiss all):"
+        )
+        gfx.blit(
+            state.window,
+            rich_text.render(
+                DT_SANS_32,
+                rich_text.join(
+                    rich_text.rich_text("\n"),
+                    map(rich_text.rich_text, state.went_off)
+                ),
+                gfx.Align.MID
+            ),
+            *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
+        )
+        if state.input.as_key_set() == KeySet.CANCEL:
+            ALARM.stop()
+            state.went_off.clear()
+            state.move_to_parent_screen()
+
+
+@final
 @dataclasses.dataclass(slots=True, kw_only=True)
 class Settings:
     """Current schema (everything must be backwards compatible, but loading
@@ -790,18 +820,20 @@ class State:
         "_prev_frame",
         "_stopwatch",
         "_timer",
+        "_went_off",
     )
 
     _settings: Settings
     _from_invalid_settings: bool
     _window: pygame.Surface
-    _screens: list[StateHandler]
+    _screens: list[Screen]
     _input: Input
     _events: tuple[pygame.Event, ...]
     _curr_frame: TimePoint
     _prev_frame: TimePoint
     _stopwatch: Stopwatch
     _timer: Timer
+    _went_off: list[str]
 
     def __init__(self, window: pygame.Surface, /) -> None:
         if window.size != gfx.DIMENSIONS:
@@ -833,6 +865,7 @@ class State:
         self._prev_frame = now
         self._stopwatch = Stopwatch(GetCurrFrame(self))
         self._timer = Timer(GetCurrFrame(self))
+        self._went_off = []
 
     @property
     def settings(self, /) -> Settings:
@@ -851,11 +884,11 @@ class State:
         return self._window
 
     @property
-    def screen(self, /) -> StateHandler:
+    def screen(self, /) -> Screen:
         return self._screens[-1]
 
     @screen.setter
-    def screen(self, set_to: StateHandler, /) -> None:
+    def screen(self, set_to: Screen, /) -> None:
         self._screens[-1] = set_to
 
     @property
@@ -882,10 +915,18 @@ class State:
     def timer(self, /) -> Timer:
         return self._timer
 
+    @property
+    def went_off(self, /) -> list[str]:
+        return self._went_off
+
+    @went_off.setter
+    def went_off(self, set_to: list[str], /) -> None:
+        self._went_off = set_to
+
     def stopwatch_started_now(self, /) -> ImmutableStopwatch:
         return ImmutableStopwatch.started_now(GetCurrFrame(self))
 
-    def move_to_child_screen(self, to_add: StateHandler, /) -> None:
+    def move_to_child_screen(self, to_add: Screen, /) -> None:
         self._screens.append(to_add)
 
     def move_to_parent_screen(self, /) -> None:
@@ -897,7 +938,14 @@ class State:
             self.timer.running
             and self.prev_frame <= self.timer.deadline <= self.curr_frame
         ):
-            pass  # TODO: Implement this
+            ALARM.play(loops=9)
+            self.went_off.append("Timer")
+            self.timer.running = False
+        if not self.went_off or isinstance(self.screen, WentOff):
+            return
+        background: Surfarray = gfx.to_surfarray(self.window)
+        background >>= 2
+        self.move_to_child_screen(WentOff(gfx.from_surfarray(background)))
 
     def exit_on_esc_handler(self, /) -> None:
         if Key.ESCAPE not in self.input.held_for:
@@ -1011,7 +1059,7 @@ class ReturnArg(Generic[_T_co]):
         return self.arg
 
 
-def dialogue_selector_screen() -> StateHandler:
+def dialogue_selector_screen() -> Screen:
     dialogue_folder: pathlib.Path = ASSETS / "dialogues"
     info_path: pathlib.Path = ASSETS / "dialogue_info.json"
     try:
@@ -1020,14 +1068,14 @@ def dialogue_selector_screen() -> StateHandler:
         errors.invalid_internal_path(info_path)
     if not isinstance(info_file, tuple):
         errors.invalid_internal_path(info_path)
-    options = list[tuple[str, Callable[[State], StateHandler]]]()
+    options = list[tuple[str, Callable[[State], Screen]]]()
     for category in info_file:
         match category:
             case tuple((str(cat_name), tuple(cat_info))):
                 pass
             case _:
                 errors.invalid_internal_path(info_path)
-        cat_options = list[tuple[str, Callable[[State], StateHandler]]]()
+        cat_options = list[tuple[str, Callable[[State], Screen]]]()
         for dialogue in cat_info:
             match dialogue:
                 case tuple((str(name), str(rel_path))):
@@ -1053,7 +1101,7 @@ NOT_IMPLEMENTED_SCREEN = ShowTopTextBarCenterText(
 
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
-class TimerScreen(StateHandler):
+class TimerScreen(Screen):
     """Does not store a timer, that's done inside `State` so that it persists
 even after exiting and reentering this screen."""
     # 0 1 2 3 4 5 6

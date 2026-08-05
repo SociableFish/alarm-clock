@@ -195,6 +195,7 @@ NAMES_TO_FONTS = FrozenDict({
 })
 
 
+ALARM = sounds.get_sound(ASSETS / "alarm.ogg")
 INTRO = sounds.get_sound(ASSETS / "intro.ogg")
 SELECT = sounds.get_sound(ASSETS / "select.wav")
 SQUEAK = sounds.get_sound(ASSETS / "squeak.wav")
