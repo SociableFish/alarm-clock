@@ -818,6 +818,8 @@ class State:
         "_events",
         "_curr_frame",
         "_prev_frame",
+        "_curr_frame_wall",
+        "_prev_frame_wall",
         "_stopwatch",
         "_timer",
         "_went_off",
@@ -831,6 +833,8 @@ class State:
     _events: tuple[pygame.Event, ...]
     _curr_frame: TimePoint
     _prev_frame: TimePoint
+    _curr_frame_wall: dt.datetime
+    _prev_frame_wall: dt.datetime
     _stopwatch: Stopwatch
     _timer: Timer
     _went_off: list[str]
@@ -839,6 +843,7 @@ class State:
         if window.size != gfx.DIMENSIONS:
             raise ValueError("Invalid window")
         now: TimePoint = TimePoint.now()
+        now_local_time: dt.datetime = dt.datetime.now().astimezone()
         try:
             self._settings = Settings.from_json(
                 strict_json.load_from_filename(SETTINGS)
@@ -863,6 +868,8 @@ class State:
         self._events = ()
         self._curr_frame = now
         self._prev_frame = now
+        self._curr_frame_wall = now_local_time
+        self._prev_frame_wall = now_local_time
         self._stopwatch = Stopwatch(GetCurrFrame(self))
         self._timer = Timer(GetCurrFrame(self))
         self._went_off = []
@@ -906,6 +913,16 @@ class State:
     @property
     def prev_frame(self, /) -> TimePoint:
         return self._prev_frame
+
+    @property
+    def curr_frame_wall(self, /) -> dt.datetime:
+        """Aware, uses local time"""
+        return self._curr_frame_wall
+
+    @property
+    def prev_frame_wall(self, /) -> dt.datetime:
+        """Aware, uses local time"""
+        return self._prev_frame_wall
 
     @property
     def stopwatch(self, /) -> Stopwatch:
@@ -995,6 +1012,7 @@ class State:
 
     def event_loop(self, /) -> NoReturn:
         self._prev_frame = TimePoint.now()
+        self._prev_frame_wall = dt.datetime.now().astimezone()
         try:
             while True:
                 started_now = \
@@ -1031,7 +1049,9 @@ class State:
                 self.exit_on_esc_handler()
                 pygame.display.update()
                 self._prev_frame = self.curr_frame
+                self._prev_frame_wall = self.curr_frame_wall
                 self._curr_frame = TimePoint.now()
+                self._curr_frame_wall = dt.datetime.now().astimezone()
         finally:
             if not self.from_invalid_settings or messagebox.askyesno(
                 title="Overwriting invalid settings file",
@@ -1091,6 +1111,94 @@ def dialogue_selector_screen() -> Screen:
             (cat_name, ReturnArg(SelectScreen(cat_name, tuple(cat_options))))
         )
     return SelectScreen("Dialogues", tuple(options))
+
+
+def clock_angle_for(hour: float, /, *, total: int) -> float:
+    return (0.25 - hour % total / total) % 1 * math.tau
+
+
+@final
+class Clock(enum.Enum):
+    INSTANCE = enum.auto()
+
+    def __call__(self, state: State, /) -> None:
+        draw_in: gfx.Rect = \
+            draw_top_text_bar_get_below_rect(state.window, "Clock")
+        match state.curr_frame_wall.time():
+            case dt.time(
+                hour=hour,
+                minute=minute,
+                second=second,
+                microsecond=microsecond
+            ):
+                pass
+        middle_x, middle_y = draw_in.pos(gfx.Align.MID, gfx.Align.MID)
+        pygame.draw.circle(
+            state.window,
+            gfx.GRAY63,
+            draw_in.pos(gfx.Align.MID, gfx.Align.MID),
+            200,
+            10
+        )
+        for mark_count, start, thickness in (
+            (12, 160, 10),
+            (60, 180, 4)
+        ):
+            for mark in range(mark_count):
+                angle: float = clock_angle_for(mark, total=mark_count)
+                gfx.line_as_thin_rect(
+                    state.window,
+                    gfx.GRAY63,
+                    (
+                        middle_x + start * math.cos(angle),
+                        middle_y - start * math.sin(angle)
+                    ),
+                    # Not 200 because it would poke beyond the circle
+                    (
+                        middle_x + 195 * math.cos(angle),
+                        middle_y - 195 * math.sin(angle)
+                    ),
+                    thickness
+                )
+        total_seconds: float = second + microsecond / 1000000
+        total_minutes: float = minute + total_seconds / 60
+        total_hours: float = hour + total_minutes / 60
+        for angle, length, thickness in (
+            (clock_angle_for(total_hours, total=12), 80, 10),
+            (clock_angle_for(total_minutes, total=60), 140, 6),
+            (clock_angle_for(total_seconds, total=60), 180, 4)
+        ):
+            gfx.line_as_thin_rect(
+                state.window,
+                gfx.GRAY127,
+                (middle_x, middle_y),
+                (
+                    middle_x + length * math.cos(angle),
+                    middle_y - length * math.sin(angle)
+                ),
+                thickness
+            )
+        time_str: str
+        if state.settings.use_12_hour_time:
+            time_str = f"{hour % 12:02}:{minute:02}:{second:02} "
+            if hour < 12:
+                time_str += "AM"
+            else:
+                time_str += "PM"
+        else:
+            time_str = f"{hour:02}:{minute:02}:{second:02}"
+        gfx.blit(
+            state.window,
+            rich_text.render(
+                DT_MONO_32X64,
+                rich_text.rich_text(time_str),
+                gfx.Align.MID
+            ),
+            (middle_x, middle_y),
+            (gfx.Align.MID, gfx.Align.MID)
+        )
+        if state.input.as_key_set() == KeySet.CANCEL:
+            state.move_to_parent_screen()
 
 
 NOT_IMPLEMENTED_SCREEN = ShowTopTextBarCenterText(
@@ -1340,7 +1448,7 @@ MAIN_MENU = SelectScreen(
     "Main Menu",
     (
         ("Dialogues", ReturnArg(dialogue_selector_screen())),
-        ("Clock", ReturnArg(NOT_IMPLEMENTED_SCREEN)),
+        ("Clock", ReturnArg(Clock.INSTANCE)),
         ("Alarms", ReturnArg(NOT_IMPLEMENTED_SCREEN)),
         ("Timer", ReturnArg(TimerScreen(TimerScreen.MAX_INDEX))),
         ("Stopwatch", ReturnArg(StopwatchScreen.START_STOP)),

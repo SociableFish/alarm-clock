@@ -6,6 +6,7 @@ import contextlib
 import dataclasses
 import enum
 import itertools
+import math
 import re
 from typing import final, Generator, Generic, Literal, NamedTuple, Protocol, \
     TypeVar
@@ -202,6 +203,7 @@ SOUL_PURPLE = Color.from_hex("#D535D9")
 SOUL_GREEN = Color.from_hex("#00C000")
 YELLOW = Color.from_hex("#FFFF00")
 WHITE = Color.from_hex("#FFFFFF")
+GRAY63 = Color.from_hex("#3F3F3F")
 GRAY127 = Color.from_hex("#7F7F7F")
 TRANSPARENT = Color[Literal[0]](0, 0, 0, 0)
 
@@ -264,24 +266,25 @@ def get_image(filename: StrPath, /) -> pygame.Surface:
 def blit(
         dst: pygame.Surface,
         src: pygame.Surface,
-        pos: tuple[int, int],
+        pos: tuple[float, float],
         align: tuple[Align, Align],
         /
 ) -> None:
-    blit_x, blit_y = pos
+    blit_x: float = pos[0]
+    blit_y: float = pos[1]
     src_xsize, src_ysize = src.size
     match align[0]:
         case Align.MIN:
             pass
         case Align.MID:
-            blit_x -= src_xsize // 2
+            blit_x -= src_xsize / 2
         case Align.MAX:
             blit_x -= src_xsize
     match align[1]:
         case Align.MIN:
             pass
         case Align.MID:
-            blit_y -= src_ysize // 2
+            blit_y -= src_ysize / 2
         case Align.MAX:
             blit_y -= src_ysize
     dst.blit(src, (blit_x, blit_y))
@@ -333,3 +336,43 @@ def from_surfarray(arr: Surfarray, /) -> pygame.Surface:
         | (arr[:, :, 3].astype(np.uint32) << np.uint32(ashift))
     )
     return result
+
+
+def line_as_thin_rect(
+        surf: pygame.Surface,
+        color: OpaqueColor,
+        p1: tuple[float, float],
+        p2: tuple[float, float],
+        thickness: int,
+        /
+) -> None:
+    if thickness <= 0:
+        return
+    # pygame-ce does not use order-independent algorithms
+    # Canonicalization step
+    if p1 > p2:
+        p1, p2 = p2, p1
+    if thickness == 1:
+        pygame.draw.line(surf, color, p1, p2)
+        return
+    p1x, p1y = p1
+    p2x, p2y = p2
+    perpx: float = p2y - p1y
+    perpy: float = p1x - p2x
+    if (linelen := math.hypot(perpx, perpy)) < 0.5:
+        return
+    perpx = perpx / linelen * thickness / 2
+    perpy = perpy / linelen * thickness / 2
+    # Canonicalization step
+    verts: tuple[tuple[float, float], ...] = (
+        (p1x + perpx, p1y + perpy),
+        (p2x + perpx, p2y + perpy),
+        (p2x - perpx, p2y - perpy),
+        (p1x - perpx, p1y - perpy)
+    )
+    # Booth's algorithm not used because O(N^2) is for N=4
+    verts = min(
+        min(verts[i:] + verts[:i], verts[::-1][i:] + verts[::-1][:i])
+        for i in range(len(verts))
+    )
+    pygame.draw.polygon(surf, color, verts)
