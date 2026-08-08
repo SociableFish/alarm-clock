@@ -13,6 +13,7 @@ import math
 import os
 import pathlib
 import random
+import re
 import sys
 from tkinter import messagebox
 from typing import ClassVar, final, Generic, override, NoReturn, Protocol, \
@@ -33,7 +34,7 @@ from alarm_clock import rich_text
 from alarm_clock import sounds
 from alarm_clock import strict_json
 from alarm_clock.time_utils import TimePoint, Stopwatch, ImmutableStopwatch, \
-    Timer
+    Timer, IsoWeekday, Timespec
 from alarm_clock.strict_json import EncodeInput, Json, JsonNumber
 from alarm_clock import typed_cache
 
@@ -247,7 +248,7 @@ class ShowTopTextBarCenterText(Screen):
 
 
 @final
-@dataclasses.dataclass(frozen=True, slots=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class Face:
     images: tuple[pygame.Surface, ...]
     x_pos: int
@@ -766,6 +767,259 @@ class WentOff(Screen):
             state.move_to_parent_screen()
 
 
+class Alarm(Protocol):
+    __slots__ = ()
+
+    @abc.abstractmethod
+    def go_off_between(
+        self,
+        from_excl: dt.datetime,
+        to_incl: dt.datetime,
+        /
+    ) -> bool:
+        """May assume that both `from_excl` and `to_incl` are aware. Returns
+whether there is at least one time the alarm should have gone off `t` such that
+`from_excl < t <= to_incl`."""
+        raise NotImplementedError
+
+    @abc.abstractmethod
+    def to_json(self, /) -> EncodeInput:
+        raise NotImplementedError
+
+
+_ONE_TIME_ALARM_AT = re.compile(
+    r"[0-9]{4}\-[01][0-9]\-[0-3][0-9]T[012][0-9]:[0-5][0-9]Z"
+)
+
+
+@final
+@dataclasses.dataclass(frozen=True, slots=True)
+class OneTimeAlarm(Alarm):
+    """Alarm that goes off once, at a `datetime.datetime` with `second=0` and
+`microsecond=0` and `tzinfo=datetime.UTC`. Current schema (everything must be
+backwards compatible, but loading configurations with past versions is not
+guaranteed):
+
+JSON object with only these keys:
+* `"type": "one_time"`
+* `"at"`
+    * Must be an ISO 8601 datetime of the form `"yyyy-mm-ddThh:mmZ"` """
+    at: dt.datetime
+
+    def __post_init__(self, /) -> None:
+        match self.at:
+            case dt.datetime(second=0, microsecond=0, tzinfo=dt.UTC):
+                pass
+            case _:
+                raise ValueError
+
+    @override
+    def go_off_between(
+            self,
+            from_excl: dt.datetime,
+            to_incl: dt.datetime,
+            /
+    ) -> bool:
+        return from_excl < self.at <= to_incl
+
+    @staticmethod
+    def from_json(alarm: Json, /) -> OneTimeAlarm:
+        if not isinstance(alarm, Mapping):
+            raise ValueError
+        if not alarm.keys() == {"type", "at"}:  # type: ignore
+            raise ValueError
+        if alarm["type"] != "one_time":
+            raise ValueError
+        if not isinstance(at_str := alarm["at"], str):
+            raise ValueError
+        if not _ONE_TIME_ALARM_AT.fullmatch(at_str):
+            raise ValueError
+        return OneTimeAlarm(dt.datetime.fromisoformat(at_str))
+
+    @override
+    def to_json(self, /) -> EncodeInput:
+        return {
+            "type": "one_time",
+            "at": (
+                self.at.replace(tzinfo=None)
+                .isoformat(timespec=Timespec.MINUTES)
+                + "Z"
+            )
+        }
+
+
+_WEEKLY_ALARM_AT = re.compile(r"[012][0-9]:[0-5][0-9]")
+
+
+@final
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
+class WeeklyAlarm(Alarm):
+    """Alarm that goes off at a given `datetime.time` with `second=0` and
+`microsecond=0` and `tzinfo=None`, as determined by ignoring timezone
+information. Current schema (everything must be backwards compatible,
+but loading configurations with past versions is not guaranteed):
+
+JSON object with only these keys:
+* `"type": "weekly"`
+* `"at"`
+    * Must be an ISO 8601 time of the form `"hh:mm"`
+* `"only_on"` (optional, default `[1, 2, 3, 4, 5, 6, 7]`)
+    * Must be a nonempty JSON array containing integers 1-7"""
+    at: dt.time
+    only_on: frozenset[IsoWeekday]
+
+    def __post_init__(self, /) -> None:
+        match self.at:
+            case dt.time(second=0, microsecond=0, tzinfo=None):
+                pass
+            case _:
+                raise ValueError
+        if not self.only_on:
+            raise ValueError
+
+    @override
+    def go_off_between(
+            self,
+            from_excl: dt.datetime,
+            to_incl: dt.datetime,
+            /
+    ) -> bool:
+        from_excl = from_excl.replace(tzinfo=None)
+        to_incl = to_incl.replace(tzinfo=None)
+        if from_excl >= to_incl:
+            return False
+        after_from: dt.datetime = dt.datetime.combine(from_excl, self.at)
+        not_after_to: dt.datetime = dt.datetime.combine(to_incl, self.at)
+        if after_from <= from_excl:
+            after_from += dt.timedelta(days=1)
+        if not_after_to > to_incl:
+            not_after_to -= dt.timedelta(days=1)
+        while after_from.isoweekday() not in self.only_on:
+            after_from += dt.timedelta(days=1)
+        while not_after_to.isoweekday() not in self.only_on:
+            not_after_to -= dt.timedelta(days=1)
+        return after_from <= not_after_to
+
+    @staticmethod
+    def from_json(alarm: Json, /) -> WeeklyAlarm:
+        if not isinstance(alarm, Mapping):
+            raise ValueError
+        if not (
+            {"type", "at"}
+            <= alarm.keys()
+            <= {"type", "at", "only_on"}
+        ):
+            raise ValueError
+        if alarm["type"] != "weekly":
+            raise ValueError
+        if not isinstance(at_str := alarm["at"], str):
+            raise ValueError
+        if not _WEEKLY_ALARM_AT.fullmatch(at_str):
+            raise ValueError
+        at: dt.time = dt.time.fromisoformat(at_str)
+        only_on: set[IsoWeekday]
+        if "only_on" not in alarm:
+            only_on = set(IsoWeekday)
+        elif not isinstance(only_on_tuple := alarm["only_on"], tuple):
+            raise ValueError
+        elif not only_on_tuple:
+            raise ValueError
+        else:
+            only_on = set()
+            for iso_weekday_json in only_on_tuple:
+                if not isinstance(iso_weekday_json, JsonNumber):
+                    raise ValueError
+                match iso_weekday_json.as_int():
+                    case 1 | 2 | 3 | 4 | 5 | 6 | 7 as weekday:
+                        only_on.add(IsoWeekday(weekday))
+                    case _:
+                        raise ValueError
+        return WeeklyAlarm(at=at, only_on=frozenset(only_on))
+
+    @override
+    def to_json(self, /) -> EncodeInput:
+        return {
+            "type": "weekly",
+            "at": self.at.isoformat(timespec=Timespec.MINUTES),
+            "only_on": sorted(self.only_on)
+        }
+
+
+type ConcreteAlarm = OneTimeAlarm | WeeklyAlarm
+
+
+def alarm_from_json(alarm: Json, /) -> ConcreteAlarm:
+    """Current schema (everything must be backwards compatible, but loading
+configurations with past versions is not guaranteed):
+
+JSON object that is either a `OneTimeAlarm` or a `WeeklyAlarm`"""
+    if not isinstance(alarm, Mapping):
+        raise ValueError
+    if not alarm.keys() >= {"type"}:
+        raise ValueError
+    match alarm["type"]:
+        case "one_time":
+            return OneTimeAlarm.from_json(alarm)
+        case "weekly":
+            return WeeklyAlarm.from_json(alarm)
+        case _:
+            raise ValueError
+
+
+@final
+@dataclasses.dataclass(slots=True, kw_only=True)
+class AlarmInfo:
+    """Current schema (everything must be backwards compatible,
+but loading configurations with past versions is not guaranteed):
+
+JSON object with only these keys:
+* `"name"`
+    * Must be a nonempty Unicode string (no unpaired surrogates)
+* `"alarm"`
+    * Valid alarm that can be passed to `alarm_from_json`
+* `"active"` (optional, default `true`)
+    * Must be a JSON boolean"""
+    name: str
+    alarm: ConcreteAlarm
+    active: bool = True
+
+    def __post_init__(self, /) -> None:
+        if not self.name:
+            raise ValueError
+        for char in self.name:
+            if "\uD800" <= char <= "\uDFFF":
+                raise ValueError
+
+    @staticmethod
+    def from_json(info: Json, /) -> AlarmInfo:
+        if not isinstance(info, Mapping):
+            raise ValueError
+        if not (
+            {"name", "alarm"}
+            <= info.keys()
+            <= {"name", "alarm", "active"}
+        ):
+            raise ValueError
+        if not isinstance(name := info["name"], str):
+            raise ValueError
+        elif not name:
+            raise ValueError
+        for char in name:
+            if "\uD800" <= char <= "\uDFFF":
+                raise ValueError
+        alarm: ConcreteAlarm = alarm_from_json(info["alarm"])
+        if not isinstance(active := info.get("active", True), bool):
+            raise ValueError
+        return AlarmInfo(name=name, alarm=alarm, active=active)
+
+    def to_json(self, /) -> EncodeInput:
+        return {
+            "name": self.name,
+            "alarm": self.alarm.to_json(),
+            "active": self.active
+        }
+
+
 @final
 @dataclasses.dataclass(slots=True, kw_only=True)
 class Settings:
@@ -774,25 +1028,38 @@ configurations with past versions is not guaranteed):
 
 `alarmclock_settings.json` must be a JSON object with only these keys:
 * `"use_12_hour_time"` (optional, default `false`)
-    * Must be a JSON boolean"""
-    use_12_hour_time: bool = False
+    * Must be a JSON boolean
+* `"alarms"` (optional, default `[]`)
+    * Must be a JSON array of valid alarm information objects that can be
+passed to `AlarmInfo.from_json`"""
+    use_12_hour_time: bool
+    alarms: list[AlarmInfo]
 
     @staticmethod
     def from_json(settings: Json, /) -> Settings:
         if not isinstance(settings, Mapping):
             raise ValueError
-        if not settings.keys() <= {"use_12_hour_time"}:
+        if not settings.keys() <= {"use_12_hour_time", "alarms"}:
             raise ValueError
         if not isinstance(
             use_12_hour_time := settings.get("use_12_hour_time", False),
             bool
         ):
             raise ValueError
-        return Settings(use_12_hour_time=use_12_hour_time)
+        if not isinstance(alarms_tuple := settings.get("alarms", ()), tuple):
+            raise ValueError
+        alarms = list[AlarmInfo]()
+        for alarm in alarms_tuple:
+            alarms.append(AlarmInfo.from_json(alarm))
+        return Settings(
+            use_12_hour_time=use_12_hour_time,
+            alarms=alarms
+        )
 
     def to_json(self, /) -> EncodeInput:
         return {
-            "use_12_hour_time": self.use_12_hour_time
+            "use_12_hour_time": self.use_12_hour_time,
+            "alarms": [alarm.to_json() for alarm in self.alarms]
         }
 
 
@@ -850,7 +1117,7 @@ class State:
             )
             self._from_invalid_settings = False
         except FileNotFoundError:
-            self._settings = Settings()
+            self._settings = Settings.from_json(FrozenDict())
             self._from_invalid_settings = False
         except ValueError, OSError:
             messagebox.showerror(
@@ -860,7 +1127,7 @@ class State:
                     "default app configuration"
                 )
             )
-            self._settings = Settings()
+            self._settings = Settings.from_json(FrozenDict())
             self._from_invalid_settings = True
         self._window = window
         self._screens = [TitleScreen(Stopwatch(GetCurrFrame(self)))]
@@ -953,11 +1220,20 @@ class State:
     def went_off_handler(self, /) -> None:
         if (
             self.timer.running
-            and self.prev_frame <= self.timer.deadline <= self.curr_frame
+            and self.prev_frame < self.timer.deadline <= self.curr_frame
         ):
+            ALARM.stop()
             ALARM.play(loops=9)
             self.went_off.append("Timer")
             self.timer.running = False
+        for alarm in self.settings.alarms:
+            if alarm.active and alarm.alarm.go_off_between(
+                self.prev_frame_wall,
+                self.curr_frame_wall
+            ):
+                ALARM.stop()
+                ALARM.play(loops=9)
+                self.went_off.append(alarm.name)
         if not self.went_off or isinstance(self.screen, WentOff):
             return
         background: Surfarray = gfx.to_surfarray(self.window)

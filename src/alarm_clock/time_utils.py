@@ -3,6 +3,7 @@
 from collections.abc import Callable
 import dataclasses
 import datetime as dt
+import enum
 import time
 from typing import Any, final, Literal, overload
 
@@ -187,3 +188,37 @@ construct with a function that returns the current time. You can then:
     @running.setter
     def running(self, to: bool, /) -> None:
         self._stopwatch.running = to
+
+
+@final
+class IsoWeekday(enum.IntEnum):
+    """Integer values (this is an `enum.IntEnum` subclass) are ISO weekday
+numbers:
+```
+MONDAY = 1
+TUESDAY = 2
+WEDNESDAY = 3
+THURSDAY = 4
+FRIDAY = 5
+SATURDAY = 6
+SUNDAY = 7
+```"""
+    MONDAY = 1
+    TUESDAY = 2
+    WEDNESDAY = 3
+    THURSDAY = 4
+    FRIDAY = 5
+    SATURDAY = 6
+    SUNDAY = 7
+
+
+@final
+class Timespec(enum.StrEnum):
+    """`enum.StrEnum` to use instead of literal strings for `datetime`'s
+functions with `timespec=...`."""
+    AUTO = "auto"
+    HOURS = "hours"
+    MINUTES = "minutes"
+    SECONDS = "seconds"
+    MILLISECONDS = "milliseconds"
+    MICROSECONDS = "microseconds"
