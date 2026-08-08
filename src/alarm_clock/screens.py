@@ -1389,8 +1389,8 @@ def dialogue_selector_screen() -> Screen:
     return SelectScreen("Dialogues", tuple(options))
 
 
-def clock_angle_for(hour: float, /, *, total: int) -> float:
-    return (0.25 - hour % total / total) % 1 * math.tau
+def clock_angle_for(value: float, /, *, total: int) -> float:
+    return (0.25 - value % total / total) % 1 * math.tau
 
 
 @final
@@ -1456,7 +1456,7 @@ class Clock(enum.Enum):
             )
         time_str: str
         if state.settings.use_12_hour_time:
-            time_str = f"{hour % 12:02}:{minute:02}:{second:02} "
+            time_str = f"{(hour - 1) % 12 + 1:02}:{minute:02}:{second:02} "
             if hour < 12:
                 time_str += "AM"
             else:
