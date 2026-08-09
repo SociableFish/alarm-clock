@@ -2,13 +2,14 @@
 
 import abc
 import bisect
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 import copy
 import dataclasses
 import datetime as dt
 import enum
 import functools
 import io
+import itertools
 import math
 import os
 import pathlib
@@ -16,8 +17,8 @@ import random
 import re
 import sys
 from tkinter import messagebox
-from typing import ClassVar, final, Generic, override, NoReturn, Protocol, \
-    TypeVar
+from typing import ClassVar, final, Generic, override, NoReturn, Literal, \
+    Protocol, TypeVar
 
 import pygame
 
@@ -181,6 +182,8 @@ def draw_top_text_bar_get_below_rect(
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
 class SelectScreen(Screen):
+    """Paginated selection screen. Requires at least one option to select."""
+    MAX_OPTIONS: ClassVar[int] = 10
     title: str
     options: tuple[tuple[str, Callable[[State], Screen]], ...]
     index: int = 0
@@ -189,10 +192,41 @@ class SelectScreen(Screen):
         if self.index not in range(len(self.options)):
             raise IndexError
 
+    @property
+    def pages(self, /) -> int:
+        return (len(self.options) - 1) // SelectScreen.MAX_OPTIONS + 1
+
     @override
     def __call__(self, state: State, /) -> None:
+        title: str
+        indexed_options: Iterable[tuple[int | None, str]]
+        if self.pages == 1:
+            title = self.title
+            indexed_options = \
+                ((idx, name) for idx, (name, _) in enumerate(self.options))
+        else:
+            page_0idx: int = self.index // SelectScreen.MAX_OPTIONS
+            start_idx: int = page_0idx * SelectScreen.MAX_OPTIONS
+            end_idx: int = start_idx + SelectScreen.MAX_OPTIONS
+            title = f"{self.title} (Page {page_0idx + 1}/{self.pages})"
+            indexed_options = (
+                [(
+                    None,
+                    f"Page {page_0idx}/{self.pages}" if page_0idx else ""
+                )]
+                + [
+                    (idx, self.options[idx][0])
+                    for idx in range(len(self.options))[start_idx:end_idx]
+                ]
+                + [(
+                    None,
+                    f"Page {page_0idx + 2}/{self.pages}"
+                    if page_0idx != self.pages - 1
+                    else ""
+                )]
+            )
         draw_in: gfx.Rect = \
-            draw_top_text_bar_get_below_rect(state.window, self.title)
+            draw_top_text_bar_get_below_rect(state.window, title)
         gfx.blit(
             state.window,
             rich_text.render(
@@ -201,7 +235,7 @@ class SelectScreen(Screen):
                     rich_text.rich_text("\n"),
                     (
                         rich_text.button_text(name, idx == self.index)
-                        for idx, (name, _) in enumerate(self.options)
+                        for idx, name in indexed_options
                     )
                 ),
                 gfx.Align.MID
@@ -245,6 +279,155 @@ class ShowTopTextBarCenterText(Screen):
         )
         if state.input.as_key_set() == KeySet.CANCEL:
             state.move_to_parent_screen()
+
+
+@final
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
+class StringEditor(Screen):
+    """Interface for creating a printable ASCII value similar to Undertale's
+"Name the fallen human." screen. Throws `IndexError` for out-of-bounds
+positions."""
+    MODE_TO_LAYOUT: ClassVar = FrozenDict[str, tuple[tuple[str, ...], ...]]({
+        "LETTER": (
+            tuple("BACKSPACE A B C D E F G H I J K L M".split(" ")),
+            tuple("SPACE N O P Q R S T U V W X Y Z".split(" ")),
+            tuple("LETTER a b c d e f g h i j k l m".split(" ")),
+            tuple("NUMBER n o p q r s t u v w x y z".split(" ")),
+            ("SYMBOL",)
+        ),
+        "NUMBER": (
+            tuple("BACKSPACE 0 1 2 3 4 5 6 7 8 9".split(" ")),
+            # To make all layouts the same width
+            ("SPACE                          ",),
+            ("LETTER",),
+            ("NUMBER",),
+            ("SYMBOL",)
+        ),
+        "SYMBOL": (
+            tuple("BACKSPACE ! \" # $ % & ' ( ) * + , -".split(" ")),
+            tuple("SPACE . / : ; < = > ? @ [ \\ ] ^".split(" ")),
+            tuple("LETTER _ ` { | } ~".split(" ")),
+            ("NUMBER",),
+            ("SYMBOL",)
+        )
+    })
+    OFFSETS: ClassVar[tuple[int, ...]] = (0, 4, 3, 3, 3)
+    BACKSPACE_POS: ClassVar[tuple[int, int]] = (0, 0)
+    SPACE_POS: ClassVar[tuple[int, int]] = (0, 1)
+    LETTER_POS: ClassVar[tuple[int, int]] = (0, 2)
+    NUMBER_POS: ClassVar[tuple[int, int]] = (0, 3)
+    SYMBOL_POS: ClassVar[tuple[int, int]] = (0, 4)
+    MAX_DRAWN_WIDTH: ClassVar[int] = 35
+    top_text: str
+    string: str
+    maxlen: int | None
+    on_change: Callable[[str], None]
+    mode: Literal["LETTER", "NUMBER", "SYMBOL"] = "LETTER"
+    x_pos: int = 0
+    y_pos: int = 0
+
+    def __post_init__(self, /) -> None:
+        if self.maxlen is not None:
+            if self.maxlen < 0:
+                raise ValueError
+            if len(self.string) > self.maxlen:
+                raise ValueError
+        if self.x_pos < 0 or self.y_pos < 0:
+            raise IndexError
+        # Ran for the IndexError if it is out-of-bounds
+        StringEditor.MODE_TO_LAYOUT[self.mode][self.y_pos][self.x_pos]
+
+    @override
+    def __call__(self, state: State, /) -> None:
+        draw_in: gfx.Rect = \
+            draw_top_text_bar_get_below_rect(state.window, self.top_text)
+        layout = StringEditor.MODE_TO_LAYOUT[self.mode]
+        x_pos: int = self.x_pos
+        y_pos: int = self.y_pos
+        layout_text: rich_text.RichText = rich_text.join(
+            rich_text.rich_text("\n"),
+            (
+                itertools.chain(
+                    rich_text.rich_text(" " * StringEditor.OFFSETS[y_idx]),
+                    rich_text.join(
+                        rich_text.rich_text(" "),
+                        (
+                            rich_text.button_text(
+                                char, (x_idx, y_idx) == (x_pos, y_pos)
+                            )
+                            for x_idx, char in enumerate(row)
+                        )
+                    )
+                )
+                for y_idx, row in enumerate(layout)
+            )
+        )
+        string: str = self.string
+        abbreviated: str = string
+        if len(abbreviated) > self.MAX_DRAWN_WIDTH:
+            abbreviated = "..." + abbreviated[3 - self.MAX_DRAWN_WIDTH:]
+        all_text: rich_text.RichText = \
+            rich_text.rich_text(abbreviated + "\n\n") + tuple(layout_text)
+        gfx.blit(
+            state.window,
+            rich_text.render(DT_MONO_16X32, all_text, gfx.Align.MIN),
+            *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
+        )
+        changed: str
+        match (x_pos, y_pos), state.input.as_key_set():
+            case _, KeySet.UP | KeySet.DOWN | KeySet.LEFT | KeySet.RIGHT as \
+                    dir:
+                new_x: int
+                new_y: int
+                match dir:
+                    case KeySet.UP:
+                        new_x = x_pos
+                        new_y = y_pos - 1
+                    case KeySet.DOWN:
+                        new_x = x_pos
+                        new_y = y_pos + 1
+                    case KeySet.LEFT:
+                        new_x = x_pos - 1
+                        new_y = y_pos
+                    case KeySet.RIGHT:
+                        new_x = x_pos + 1
+                        new_y = y_pos
+                try:
+                    state.screen = copy.replace(self, x_pos=new_x, y_pos=new_y)
+                    SQUEAK.play()
+                except IndexError:
+                    pass
+            case StringEditor.BACKSPACE_POS, KeySet.CONFIRM:
+                if self.string:
+                    SELECT.play()
+                    changed = string[:-1]
+                    self.on_change(changed)
+                    state.screen = copy.replace(self, string=changed)
+            case StringEditor.SPACE_POS, KeySet.CONFIRM:
+                if self.maxlen is None or len(string) < self.maxlen:
+                    SELECT.play()
+                    changed = string + " "
+                    self.on_change(changed)
+                    state.screen = copy.replace(self, string=changed)
+            case StringEditor.LETTER_POS, KeySet.CONFIRM:
+                SELECT.play()
+                state.screen = copy.replace(self, mode="LETTER")
+            case StringEditor.NUMBER_POS, KeySet.CONFIRM:
+                SELECT.play()
+                state.screen = copy.replace(self, mode="NUMBER")
+            case StringEditor.SYMBOL_POS, KeySet.CONFIRM:
+                SELECT.play()
+                state.screen = copy.replace(self, mode="SYMBOL")
+            case _, KeySet.CONFIRM:
+                if self.maxlen is None or len(string) < self.maxlen:
+                    SELECT.play()
+                    changed = string + layout[y_pos][x_pos]
+                    self.on_change(changed)
+                    state.screen = copy.replace(self, string=changed)
+            case _, KeySet.CANCEL:
+                state.move_to_parent_screen()
+            case _, None:
+                pass
 
 
 @final
@@ -787,11 +970,6 @@ whether there is at least one time the alarm should have gone off `t` such that
         raise NotImplementedError
 
 
-_ONE_TIME_ALARM_AT = re.compile(
-    r"[0-9]{4}\-[01][0-9]\-[0-3][0-9]T[012][0-9]:[0-5][0-9]Z"
-)
-
-
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
 class OneTimeAlarm(Alarm):
@@ -804,6 +982,9 @@ JSON object with only these keys:
 * `"type": "one_time"`
 * `"at"`
     * Must be an ISO 8601 datetime of the form `"yyyy-mm-ddThh:mmZ"` """
+    AT: ClassVar = re.compile(
+        r"[0-9]{4}\-[01][0-9]\-[0-3][0-9]T[012][0-9]:[0-5][0-9]Z"
+    )
     at: dt.datetime
 
     def __post_init__(self, /) -> None:
@@ -832,7 +1013,7 @@ JSON object with only these keys:
             raise ValueError
         if not isinstance(at_str := alarm["at"], str):
             raise ValueError
-        if not _ONE_TIME_ALARM_AT.fullmatch(at_str):
+        if not OneTimeAlarm.AT.fullmatch(at_str):
             raise ValueError
         return OneTimeAlarm(dt.datetime.fromisoformat(at_str))
 
@@ -846,9 +1027,6 @@ JSON object with only these keys:
                 + "Z"
             )
         }
-
-
-_WEEKLY_ALARM_AT = re.compile(r"[012][0-9]:[0-5][0-9]")
 
 
 @final
@@ -865,6 +1043,7 @@ JSON object with only these keys:
     * Must be an ISO 8601 time of the form `"hh:mm"`
 * `"only_on"` (optional, default `[1, 2, 3, 4, 5, 6, 7]`)
     * Must be a nonempty JSON array containing integers 1-7"""
+    AT: ClassVar = re.compile(r"[012][0-9]:[0-5][0-9]")
     at: dt.time
     only_on: frozenset[IsoWeekday]
 
@@ -914,7 +1093,7 @@ JSON object with only these keys:
             raise ValueError
         if not isinstance(at_str := alarm["at"], str):
             raise ValueError
-        if not _WEEKLY_ALARM_AT.fullmatch(at_str):
+        if not WeeklyAlarm.AT.fullmatch(at_str):
             raise ValueError
         at: dt.time = dt.time.fromisoformat(at_str)
         only_on: set[IsoWeekday]
@@ -1036,6 +1215,10 @@ passed to `AlarmInfo.from_json`"""
     alarms: list[AlarmInfo]
 
     @staticmethod
+    def default() -> Settings:
+        return Settings.from_json(FrozenDict())
+
+    @staticmethod
     def from_json(settings: Json, /) -> Settings:
         if not isinstance(settings, Mapping):
             raise ValueError
@@ -1117,7 +1300,7 @@ class State:
             )
             self._from_invalid_settings = False
         except FileNotFoundError:
-            self._settings = Settings.from_json(FrozenDict())
+            self._settings = Settings.default()
             self._from_invalid_settings = False
         except ValueError, OSError:
             messagebox.showerror(
@@ -1127,7 +1310,7 @@ class State:
                     "default app configuration"
                 )
             )
-            self._settings = Settings.from_json(FrozenDict())
+            self._settings = Settings.default()
             self._from_invalid_settings = True
         self._window = window
         self._screens = [TitleScreen(Stopwatch(GetCurrFrame(self)))]
@@ -1289,6 +1472,8 @@ class State:
     def event_loop(self, /) -> NoReturn:
         self._prev_frame = TimePoint.now()
         self._prev_frame_wall = dt.datetime.now().astimezone()
+        self._curr_frame = TimePoint.now()
+        self._curr_frame_wall = dt.datetime.now().astimezone()
         try:
             while True:
                 started_now = \
@@ -1481,6 +1666,28 @@ NOT_IMPLEMENTED_SCREEN = ShowTopTextBarCenterText(
     "Not implemented",
     rich_text.rich_text("Not implemented right now\nCome back later")
 )
+
+
+NEW_ALARM_SCREEN = SelectScreen(
+    "Choose a type",
+    (
+        ("One-time", ReturnArg(NOT_IMPLEMENTED_SCREEN)),
+        ("Daily or weekly", ReturnArg(NOT_IMPLEMENTED_SCREEN))
+    )
+)
+
+
+def alarm_selector_screen_maker(state: State, /) -> Screen:
+    return SelectScreen(
+        "Alarms",
+        (("Create new alarm", ReturnArg(NEW_ALARM_SCREEN)),) + tuple(
+            (
+                alarm.name if alarm.active else "(Inactive) " + alarm.name,
+                ReturnArg(NOT_IMPLEMENTED_SCREEN)
+            )
+            for alarm in state.settings.alarms
+        )
+    )
 
 
 @final
@@ -1725,7 +1932,7 @@ MAIN_MENU = SelectScreen(
     (
         ("Dialogues", ReturnArg(dialogue_selector_screen())),
         ("Clock", ReturnArg(Clock.INSTANCE)),
-        ("Alarms", ReturnArg(NOT_IMPLEMENTED_SCREEN)),
+        ("Alarms", alarm_selector_screen_maker),
         ("Timer", ReturnArg(TimerScreen(TimerScreen.MAX_INDEX))),
         ("Stopwatch", ReturnArg(StopwatchScreen.START_STOP)),
         ("Settings", ReturnArg(SettingsScreen.USE_12_HOUR_TIME)),

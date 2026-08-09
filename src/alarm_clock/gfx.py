@@ -5,7 +5,6 @@ from collections.abc import Iterable, Iterator
 import contextlib
 import dataclasses
 import enum
-import itertools
 import math
 import re
 from typing import final, Generator, Generic, Literal, NamedTuple, Protocol, \
@@ -231,8 +230,8 @@ def lock_unlock(obj: _HasLockUnlock, /) -> Generator[None]:
 
 
 def unicolor_surface(
-        xsize: float,
-        ysize: float,
+        xsize: int,
+        ysize: int,
         color: Color[int],
         /
 ) -> pygame.Surface:
@@ -301,17 +300,11 @@ def offset(
 
 def single_surface_from(
         surf_and_pos: Iterable[SurfAndPos],
+        size: tuple[int, int],
         /
 ) -> pygame.Surface:
-    it1, it2 = itertools.tee(surf_and_pos)
-    max_x: float = 0
-    max_y: float = 0
-    for surf, (x, y) in it1:
-        sxs, sys = surf.size
-        max_x = max(max_x, sxs + x)
-        max_y = max(max_y, sys + y)
-    result: pygame.Surface = unicolor_surface(max_x, max_y, TRANSPARENT)
-    result.blits(it2)
+    result: pygame.Surface = unicolor_surface(*size, TRANSPARENT)
+    result.blits(surf_and_pos)
     return result
 
 

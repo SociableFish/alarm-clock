@@ -215,7 +215,8 @@ def render(
         align: gfx.Align = gfx.Align.MIN,
         /
 ) -> pygame.Surface:
-    return gfx.single_surface_from(render_as_chars(font, text, align)[1])
+    size, surfaces = render_as_chars(font, text, align)
+    return gfx.single_surface_from(surfaces, size)
 
 
 @typed_cache.cache
