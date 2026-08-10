@@ -17,8 +17,8 @@ import random
 import re
 import sys
 from tkinter import messagebox
-from typing import ClassVar, final, Generic, override, NoReturn, Literal, \
-    Protocol, TypeVar
+from typing import Any, ClassVar, final, Generic, override, NoReturn, \
+    Literal, Protocol, TypeVar
 
 import pygame
 
@@ -40,7 +40,8 @@ from alarm_clock.strict_json import EncodeInput, Json, JsonNumber
 from alarm_clock import typed_cache
 
 
-_T_co = TypeVar("_T_co", covariant=True)
+_T_co = TypeVar("_T_co", default=Any, covariant=True)
+_U_co = TypeVar("_U_co", default=Any, covariant=True)
 
 
 class KeySet(frozenset[Key], enum.Enum):
@@ -179,13 +180,14 @@ def draw_top_text_bar_get_below_rect(
     return result.shift_edges(top=5 + gfx.UI_PAD)
 
 
-@final
 @dataclasses.dataclass(frozen=True, slots=True)
-class SelectScreen(Screen):
-    """Paginated selection screen. Requires at least one option to select."""
+class SelectScreen(Generic[_T_co]):
+    """Paginated selection screen. Requires at least one option to select.
+Supports being used even if not the actual screen by using the
+`render_and_capture_input` method."""
     MAX_OPTIONS: ClassVar[int] = 10
     title: str
-    options: tuple[tuple[str, Callable[[State], Screen]], ...]
+    options: tuple[tuple[str, _T_co], ...]
     index: int = 0
 
     def __post_init__(self, /) -> None:
@@ -196,20 +198,48 @@ class SelectScreen(Screen):
     def pages(self, /) -> int:
         return (len(self.options) - 1) // SelectScreen.MAX_OPTIONS + 1
 
-    @override
-    def __call__(self, state: State, /) -> None:
+    def moved_up(self, /) -> SelectScreen:
+        return copy.replace(self, index=max(self.index - 1, 0))
+
+    def moved_down(self, /) -> SelectScreen:
+        return copy.replace(
+            self,
+            index=min(self.index + 1, len(self.options) - 1)
+        )
+
+    @final
+    class Action(enum.Enum):
+        MOVE_UP = enum.auto()
+        MOVE_DOWN = enum.auto()
+        MOVE_TO_PARENT = enum.auto()
+
+    MOVE_UP: ClassVar = Action.MOVE_UP
+    MOVE_DOWN: ClassVar = Action.MOVE_DOWN
+    MOVE_TO_PARENT: ClassVar = Action.MOVE_TO_PARENT
+
+    @final
+    @dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
+    class Selection(Generic[_U_co]):
+        index: int
+        value: _U_co  # type: ignore
+
+    def render_and_capture_input(
+            self,
+            state: State,
+            /
+    ) -> "SelectScreen.Action | SelectScreen.Selection[_T_co] | None":
         title: str
-        indexed_options: Iterable[tuple[int | None, str]]
+        indexed_names: Iterable[tuple[int | None, str]]
         if self.pages == 1:
             title = self.title
-            indexed_options = \
+            indexed_names = \
                 ((idx, name) for idx, (name, _) in enumerate(self.options))
         else:
             page_0idx: int = self.index // SelectScreen.MAX_OPTIONS
             start_idx: int = page_0idx * SelectScreen.MAX_OPTIONS
             end_idx: int = start_idx + SelectScreen.MAX_OPTIONS
             title = f"{self.title} (Page {page_0idx + 1}/{self.pages})"
-            indexed_options = (
+            indexed_names = (
                 [(
                     None,
                     f"Page {page_0idx}/{self.pages}" if page_0idx else ""
@@ -235,7 +265,7 @@ class SelectScreen(Screen):
                     rich_text.rich_text("\n"),
                     (
                         rich_text.button_text(name, idx == self.index)
-                        for idx, name in indexed_options
+                        for idx, name in indexed_names
                     )
                 ),
                 gfx.Align.MID
@@ -244,22 +274,42 @@ class SelectScreen(Screen):
         )
         match state.input.as_key_set():
             case KeySet.UP:
-                SQUEAK.play()
-                state.screen = self.at(max(self.index - 1, 0))
+                if self.index:
+                    SQUEAK.play()
+                    return SelectScreen.MOVE_UP
+                return None
             case KeySet.DOWN:
-                SQUEAK.play()
-                state.screen = \
-                    self.at(min(self.index + 1, len(self.options) - 1))
+                if self.index != len(self.options) - 1:
+                    SQUEAK.play()
+                    return SelectScreen.MOVE_DOWN
+                return None
             case KeySet.CONFIRM:
                 SELECT.play()
-                state.move_to_child_screen(self.options[self.index][1](state))
+                return SelectScreen.Selection(
+                    index=self.index,
+                    value=self.options[self.index][1]
+                )
             case KeySet.CANCEL:
-                state.move_to_parent_screen()
-            case _:
-                pass
+                return SelectScreen.MOVE_TO_PARENT
+            case KeySet() | None:
+                return None
 
-    def at(self, index: int, /) -> SelectScreen:
-        return copy.replace(self, index=index)
+    def __call__(
+            self: SelectScreen[Callable[[State], Screen]],
+            state: State,
+            /
+    ) -> None:
+        match self.render_and_capture_input(state):
+            case SelectScreen.MOVE_UP:
+                state.screen = self.moved_up()
+            case SelectScreen.MOVE_DOWN:
+                state.screen = self.moved_down()
+            case SelectScreen.MOVE_TO_PARENT:
+                state.move_to_parent_screen()
+            case SelectScreen.Selection(value=screen_maker):
+                state.move_to_child_screen(screen_maker(state))
+            case None:
+                pass
 
 
 @final
@@ -950,7 +1000,7 @@ class WentOff(Screen):
             state.move_to_parent_screen()
 
 
-class Alarm(Protocol):
+class AlarmInterface(Protocol):
     __slots__ = ()
 
     @abc.abstractmethod
@@ -972,7 +1022,7 @@ whether there is at least one time the alarm should have gone off `t` such that
 
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
-class OneTimeAlarm(Alarm):
+class OneTimeAlarm(AlarmInterface):
     """Alarm that goes off once, at a `datetime.datetime` with `second=0` and
 `microsecond=0` and `tzinfo=datetime.UTC`. Current schema (everything must be
 backwards compatible, but loading configurations with past versions is not
@@ -1031,7 +1081,7 @@ JSON object with only these keys:
 
 @final
 @dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
-class WeeklyAlarm(Alarm):
+class WeeklyAlarm(AlarmInterface):
     """Alarm that goes off at a given `datetime.time` with `second=0` and
 `microsecond=0` and `tzinfo=None`, as determined by ignoring timezone
 information. Current schema (everything must be backwards compatible,
@@ -1124,10 +1174,10 @@ JSON object with only these keys:
         }
 
 
-type ConcreteAlarm = OneTimeAlarm | WeeklyAlarm
+type Alarm = OneTimeAlarm | WeeklyAlarm
 
 
-def alarm_from_json(alarm: Json, /) -> ConcreteAlarm:
+def alarm_from_json(alarm: Json, /) -> Alarm:
     """Current schema (everything must be backwards compatible, but loading
 configurations with past versions is not guaranteed):
 
@@ -1159,7 +1209,7 @@ JSON object with only these keys:
 * `"active"` (optional, default `true`)
     * Must be a JSON boolean"""
     name: str
-    alarm: ConcreteAlarm
+    alarm: Alarm
     active: bool = True
 
     def __post_init__(self, /) -> None:
@@ -1186,7 +1236,7 @@ JSON object with only these keys:
         for char in name:
             if "\uD800" <= char <= "\uDFFF":
                 raise ValueError
-        alarm: ConcreteAlarm = alarm_from_json(info["alarm"])
+        alarm: Alarm = alarm_from_json(info["alarm"])
         if not isinstance(active := info.get("active", True), bool):
             raise ValueError
         return AlarmInfo(name=name, alarm=alarm, active=active)
@@ -1417,6 +1467,8 @@ class State:
                 ALARM.stop()
                 ALARM.play(loops=9)
                 self.went_off.append(alarm.name)
+            if isinstance(alarm.alarm, OneTimeAlarm):
+                alarm.active = False
         if not self.went_off or isinstance(self.screen, WentOff):
             return
         background: Surfarray = gfx.to_surfarray(self.window)
@@ -1468,6 +1520,14 @@ class State:
         ) as settings_file:
             strict_json.dump(self.settings.to_json(), settings_file)
             raw_file.replace = True
+
+    def try_save_settings(self, /) -> None:
+        if self.from_invalid_settings:
+            return
+        try:
+            self.save_settings()
+        except OSError:
+            pass
 
     def event_loop(self, /) -> NoReturn:
         self._prev_frame = TimePoint.now()
@@ -1668,26 +1728,82 @@ NOT_IMPLEMENTED_SCREEN = ShowTopTextBarCenterText(
 )
 
 
-NEW_ALARM_SCREEN = SelectScreen(
-    "Choose a type",
-    (
-        ("One-time", ReturnArg(NOT_IMPLEMENTED_SCREEN)),
-        ("Daily or weekly", ReturnArg(NOT_IMPLEMENTED_SCREEN))
-    )
-)
-
-
-def alarm_selector_screen_maker(state: State, /) -> Screen:
-    return SelectScreen(
-        "Alarms",
-        (("Create new alarm", ReturnArg(NEW_ALARM_SCREEN)),) + tuple(
-            (
-                alarm.name if alarm.active else "(Inactive) " + alarm.name,
-                ReturnArg(NOT_IMPLEMENTED_SCREEN)
-            )
-            for alarm in state.settings.alarms
+@final
+@dataclasses.dataclass(frozen=True, slots=True)
+class CreateANewAlarm(Screen):
+    OPTIONS: ClassVar = SelectScreen[None](
+        "Create a new alarm",
+        (
+            ("One that never repeats", None),
+            ("One that repeats daily or weekly", None)
         )
     )
+    refresh_alarm_list: Callable[[State], None]
+    options: SelectScreen[None] = OPTIONS
+
+    def __call__(self, state: State, /) -> None:
+        match self.options.render_and_capture_input(state):
+            case SelectScreen.MOVE_UP:
+                self = copy.replace(self, options=self.options.moved_up())
+            case SelectScreen.MOVE_DOWN:
+                self = copy.replace(self, options=self.options.moved_down())
+            case SelectScreen.MOVE_TO_PARENT:
+                state.move_to_parent_screen()
+            case SelectScreen.Selection():
+                state.move_to_child_screen(NOT_IMPLEMENTED_SCREEN)
+            case None:
+                pass
+
+
+@final
+@dataclasses.dataclass(slots=True)
+class AlarmsScreen(Screen):
+    # Pass self.refresh to allow alarm editor screens to refresh this one for
+    # name changes, activity changes, or deletions
+    options: SelectScreen[Callable[[Callable[[State], None]], Screen]]
+
+    @staticmethod
+    def options_from_state(state: State, /) -> SelectScreen[
+        Callable[[Callable[[State], None]], Screen]
+    ]:
+        return SelectScreen(
+            "Alarms",
+            (
+                ("Create a new alarm", CreateANewAlarm),
+            ) + tuple(
+                (
+                    alarm.name if alarm.active else f"(Inactive) {alarm.name}",
+                    ReturnArg(NOT_IMPLEMENTED_SCREEN)
+                )
+                for _, alarm in enumerate(state.settings.alarms)
+            )
+        )
+
+    @staticmethod
+    def from_state(state: State, /) -> AlarmsScreen:
+        return AlarmsScreen(AlarmsScreen.options_from_state(state))
+
+    def refresh(self, state: State, /) -> None:
+        old_index: int = self.options.index
+        self.options = AlarmsScreen.options_from_state(state)
+        self.options = copy.replace(
+            self.options,
+            index=min(old_index, len(self.options.options) - 1)
+        )
+
+    @override
+    def __call__(self, state: State, /) -> None:
+        match self.options.render_and_capture_input(state):
+            case SelectScreen.MOVE_UP:
+                self.options = self.options.moved_up()
+            case SelectScreen.MOVE_DOWN:
+                self.options = self.options.moved_down()
+            case SelectScreen.MOVE_TO_PARENT:
+                state.move_to_parent_screen()
+            case SelectScreen.Selection(value=child_maker):
+                state.move_to_child_screen(child_maker(self.refresh))
+            case None:
+                pass
 
 
 @final
@@ -1897,11 +2013,8 @@ class SettingsScreen(enum.Enum):
                 try_saving = True
             case _:
                 pass
-        if try_saving and not state.from_invalid_settings:
-            try:
-                state.save_settings()
-            except OSError:
-                pass
+        if try_saving:
+            state.try_save_settings()
 
 
 CREDITS_SCREEN = ShowTopTextBarCenterText(
@@ -1932,8 +2045,8 @@ MAIN_MENU = SelectScreen(
     (
         ("Dialogues", ReturnArg(dialogue_selector_screen())),
         ("Clock", ReturnArg(Clock.INSTANCE)),
-        ("Alarms", alarm_selector_screen_maker),
-        ("Timer", ReturnArg(TimerScreen(TimerScreen.MAX_INDEX))),
+        ("Alarms", AlarmsScreen.from_state),
+        ("Timer", ReturnArg(TimerScreen())),
         ("Stopwatch", ReturnArg(StopwatchScreen.START_STOP)),
         ("Settings", ReturnArg(SettingsScreen.USE_12_HOUR_TIME)),
         ("Credits", ReturnArg(CREDITS_SCREEN))
