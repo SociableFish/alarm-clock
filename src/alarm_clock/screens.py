@@ -2092,7 +2092,7 @@ class ManageAlarm(Screen):
                 only_on = frozenset()
             case WeeklyAlarm(at=at, only_on=only_on):
                 pass
-        dividing_height: int = draw_in.h // 2
+        dividing_height: int = draw_in.h // 2 + 16
         time_area: gfx.Rect = draw_in.only(top=dividing_height)
         bottom_area: gfx.Rect = draw_in.shift_edges(top=dividing_height)
         time_str: str = state.settings.time_string(at, Timespec.MINUTES)
