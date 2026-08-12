@@ -35,7 +35,7 @@ from alarm_clock import rich_text
 from alarm_clock import sounds
 from alarm_clock import strict_json
 from alarm_clock.time_utils import TimePoint, Stopwatch, ImmutableStopwatch, \
-    Timer, IsoWeekday, Timespec
+    Timer, IsoWeekday, Timespec, fixed_width_timedelta_string, twelve_hour_time
 from alarm_clock.strict_json import EncodeInput, Json, JsonNumber
 from alarm_clock import typed_cache
 
@@ -83,9 +83,9 @@ class Input:
 
 
 class Screen(Protocol):
+    """Callable with a state."""
     __slots__ = ()
 
-    """Callable with a state."""
     @abc.abstractmethod
     def __call__(self, state: State, /) -> None:
         raise NotImplementedError
@@ -332,11 +332,22 @@ class ShowTopTextBarCenterText(Screen):
 
 
 @final
+@dataclasses.dataclass(frozen=True, slots=True)
+class ReturnArg(Generic[_T_co]):
+    arg: _T_co  # type: ignore
+
+    def __call__(self, /, *_: object, **__: object) -> _T_co:
+        return self.arg
+
+
+@final
 @dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class StringEditor(Screen):
     """Interface for creating a printable ASCII value similar to Undertale's
 "Name the fallen human." screen. Throws `IndexError` for out-of-bounds
-positions."""
+positions. `on_change` must return whether a string was successfully able to be
+changed, and the user cannot leave this screen until the string can
+successfully be changed."""
     MODE_TO_LAYOUT: ClassVar = FrozenDict[str, tuple[tuple[str, ...], ...]]({
         "LETTER": (
             tuple("BACKSPACE A B C D E F G H I J K L M".split(" ")),
@@ -371,12 +382,16 @@ positions."""
     top_text: str
     string: str
     maxlen: int | None
-    on_change: Callable[[str], None]
+    try_change: Callable[[str], bool]
+    on_exit: Callable[[], None] = ReturnArg(None)
     mode: Literal["LETTER", "NUMBER", "SYMBOL"] = "LETTER"
     x_pos: int = 0
     y_pos: int = 0
 
     def __post_init__(self, /) -> None:
+        for char in self.string:
+            if not "\x20" <= char <= "\x7E":
+                raise ValueError
         if self.maxlen is not None:
             if self.maxlen < 0:
                 raise ValueError
@@ -416,11 +431,13 @@ positions."""
         abbreviated: str = string
         if len(abbreviated) > self.MAX_DRAWN_WIDTH:
             abbreviated = "..." + abbreviated[3 - self.MAX_DRAWN_WIDTH:]
-        all_text: rich_text.RichText = \
-            rich_text.rich_text(abbreviated + "\n\n") + tuple(layout_text)
         gfx.blit(
             state.window,
-            rich_text.render(DT_MONO_16X32, all_text, gfx.Align.MIN),
+            rich_text.render(
+                DT_MONO_16X32,
+                rich_text.rich_text(abbreviated + "\n\n") + tuple(layout_text),
+                gfx.Align.MIN
+            ),
             *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
         )
         changed: str
@@ -451,13 +468,13 @@ positions."""
                 if self.string:
                     SELECT.play()
                     changed = string[:-1]
-                    self.on_change(changed)
+                    self.try_change(changed)
                     state.screen = copy.replace(self, string=changed)
             case StringEditor.SPACE_POS, KeySet.CONFIRM:
                 if self.maxlen is None or len(string) < self.maxlen:
                     SELECT.play()
                     changed = string + " "
-                    self.on_change(changed)
+                    self.try_change(changed)
                     state.screen = copy.replace(self, string=changed)
             case StringEditor.LETTER_POS, KeySet.CONFIRM:
                 SELECT.play()
@@ -472,10 +489,12 @@ positions."""
                 if self.maxlen is None or len(string) < self.maxlen:
                     SELECT.play()
                     changed = string + layout[y_pos][x_pos]
-                    self.on_change(changed)
+                    self.try_change(changed)
                     state.screen = copy.replace(self, string=changed)
             case _, KeySet.CANCEL:
-                state.move_to_parent_screen()
+                if self.try_change(self.string):
+                    self.on_exit()
+                    state.move_to_parent_screen()
             case _, None:
                 pass
 
@@ -959,17 +978,6 @@ class DialogueScreen(Screen):
                 pass
 
 
-def fixed_width_timedelta_string(td: dt.timedelta, /) -> str:
-    """Only fixed-width for positive `td` less than 100 hours. Days are not
-stored separately, they are counted as 24 hours each."""
-    sign: str = "+" if td < dt.timedelta() else ""
-    td = abs(td)
-    seconds: int = td.seconds % 60
-    minutes: int = td.seconds // 60 % 60
-    hours: int = td.days * 24 + td.seconds // 3600
-    return f"{sign}{hours:02}:{minutes:02}:{seconds:02}.{td.microseconds:06}"
-
-
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
 class WentOff(Screen):
@@ -1044,6 +1052,56 @@ JSON object with only these keys:
             case _:
                 raise ValueError
 
+    def display_local_time(self, /) -> dt.time:
+        """Returns a `datetime.time` with `second=0` and `microsecond=0` and
+`tzinfo=None`."""
+        return self.at.astimezone().time().replace(second=0, microsecond=0)
+
+    @staticmethod
+    def at_local_time_after_now(
+            now: dt.datetime,
+            at: dt.time,
+            /
+    ) -> OneTimeAlarm:
+        """`now` must be aware, "local time" is its `tzinfo`, and `at` must
+have `second=0` and `microsecond=0` and `tzinfo=None`."""
+        match now:
+            case dt.datetime(tzinfo=None):
+                raise ValueError
+            case dt.datetime(
+                hour=hour,
+                minute=minute,
+                second=second,
+                microsecond=microsecond
+            ):
+                now_day_offset = dt.timedelta(
+                    hours=hour,
+                    minutes=minute,
+                    seconds=second,
+                    microseconds=microsecond
+                )
+        match at:
+            case dt.time(
+                hour=hour,
+                minute=minute,
+                second=0,
+                microsecond=0,
+                tzinfo=None
+            ):
+                at_day_offset = dt.timedelta(hours=hour, minutes=minute)
+            case _:
+                raise ValueError
+        result_at: dt.datetime = (
+            now.astimezone(dt.UTC)
+            - now_day_offset
+            + at_day_offset
+        ).replace(second=0, microsecond=0)
+        while result_at > now:
+            result_at -= dt.timedelta(days=1)
+        while result_at <= now:
+            result_at += dt.timedelta(days=1)
+        return OneTimeAlarm(result_at)
+
     @override
     def go_off_between(
             self,
@@ -1051,6 +1109,8 @@ JSON object with only these keys:
             to_incl: dt.datetime,
             /
     ) -> bool:
+        if from_excl.tzinfo is None or to_incl.tzinfo is None:
+            raise ValueError
         return from_excl < self.at <= to_incl
 
     @staticmethod
@@ -1090,10 +1150,10 @@ but loading configurations with past versions is not guaranteed):
 JSON object with only these keys:
 * `"type": "weekly"`
 * `"at"`
-    * Must be an ISO 8601 time of the form `"hh:mm"`
+    * Must be an ISO 8601 time of the form `"Thh:mm"`
 * `"only_on"` (optional, default `[1, 2, 3, 4, 5, 6, 7]`)
     * Must be a nonempty JSON array containing integers 1-7"""
-    AT: ClassVar = re.compile(r"[012][0-9]:[0-5][0-9]")
+    AT: ClassVar = re.compile(r"T[012][0-9]:[0-5][0-9]")
     at: dt.time
     only_on: frozenset[IsoWeekday]
 
@@ -1113,6 +1173,8 @@ JSON object with only these keys:
             to_incl: dt.datetime,
             /
     ) -> bool:
+        if from_excl.tzinfo is None or to_incl.tzinfo is None:
+            raise ValueError
         from_excl = from_excl.replace(tzinfo=None)
         to_incl = to_incl.replace(tzinfo=None)
         if from_excl >= to_incl:
@@ -1169,7 +1231,7 @@ JSON object with only these keys:
     def to_json(self, /) -> EncodeInput:
         return {
             "type": "weekly",
-            "at": self.at.isoformat(timespec=Timespec.MINUTES),
+            "at": "T" + self.at.isoformat(timespec=Timespec.MINUTES),
             "only_on": sorted(self.only_on)
         }
 
@@ -1196,28 +1258,74 @@ JSON object that is either a `OneTimeAlarm` or a `WeeklyAlarm`"""
 
 
 @final
-@dataclasses.dataclass(slots=True, kw_only=True)
 class AlarmInfo:
     """Current schema (everything must be backwards compatible,
 but loading configurations with past versions is not guaranteed):
 
 JSON object with only these keys:
 * `"name"`
-    * Must be a nonempty Unicode string (no unpaired surrogates)
+    * Must be a printable ASCII string of length 1-20
 * `"alarm"`
     * Valid alarm that can be passed to `alarm_from_json`
 * `"active"` (optional, default `true`)
     * Must be a JSON boolean"""
-    name: str
-    alarm: Alarm
-    active: bool = True
+    __slots__ = ("_name", "_alarm", "_active")
 
-    def __post_init__(self, /) -> None:
-        if not self.name:
+    MAX_NAME_LEN: ClassVar[int] = 20
+    _name: str
+    _alarm: Alarm
+    _active: bool
+
+    def __init__(
+            self,
+            /,
+            *,
+            name: str,
+            alarm: Alarm,
+            active: bool = True
+    ) -> None:
+        if not 1 <= len(name) <= AlarmInfo.MAX_NAME_LEN:
             raise ValueError
-        for char in self.name:
-            if "\uD800" <= char <= "\uDFFF":
+        for char in name:
+            if not "\x20" <= char <= "\x7E":
                 raise ValueError
+        self._name = name
+        self._alarm = alarm
+        self._active = active
+
+    @property
+    def name(self, /) -> str:
+        return self._name
+
+    @name.setter
+    def name(self, set_to: str, /) -> None:
+        if not self.try_change_name(set_to):
+            raise ValueError
+
+    @property
+    def alarm(self, /) -> Alarm:
+        return self._alarm
+
+    @alarm.setter
+    def alarm(self, set_to: Alarm, /) -> None:
+        self._alarm = set_to
+
+    @property
+    def active(self, /) -> bool:
+        return self._active
+
+    @active.setter
+    def active(self, set_to: bool, /) -> None:
+        self._active = set_to
+
+    def try_change_name(self, new_name: str, /) -> bool:
+        if not 1 <= len(new_name) <= AlarmInfo.MAX_NAME_LEN:
+            return False
+        for char in new_name:
+            if not "\x20" <= char <= "\x7E":
+                return False
+        self._name = new_name
+        return True
 
     @staticmethod
     def from_json(info: Json, /) -> AlarmInfo:
@@ -1231,10 +1339,10 @@ JSON object with only these keys:
             raise ValueError
         if not isinstance(name := info["name"], str):
             raise ValueError
-        elif not name:
+        elif not 1 <= len(name) <= AlarmInfo.MAX_NAME_LEN:
             raise ValueError
         for char in name:
-            if "\uD800" <= char <= "\uDFFF":
+            if not "\x20" <= char <= "\x7E":
                 raise ValueError
         alarm: Alarm = alarm_from_json(info["alarm"])
         if not isinstance(active := info.get("active", True), bool):
@@ -1294,6 +1402,19 @@ passed to `AlarmInfo.from_json`"""
             "use_12_hour_time": self.use_12_hour_time,
             "alarms": [alarm.to_json() for alarm in self.alarms]
         }
+
+    def time_string(
+            self,
+            t: dt.time,
+            /,
+            timespec: Timespec = Timespec.AUTO
+    ) -> str:
+        """Time string respecting the value of `use_12_hour_time` by using that
+to switch between `twelve_hour_time` and `datetime.time.isoformat`."""
+        if self.use_12_hour_time:
+            return twelve_hour_time(t, timespec)
+        else:
+            return t.isoformat(timespec)
 
 
 @final
@@ -1440,6 +1561,10 @@ class State:
     def went_off(self, set_to: list[str], /) -> None:
         self._went_off = set_to
 
+    def switch_and_run_screen(self, screen: Screen, /) -> None:
+        self.screen = screen
+        self.screen(self)
+
     def stopwatch_started_now(self, /) -> ImmutableStopwatch:
         return ImmutableStopwatch.started_now(GetCurrFrame(self))
 
@@ -1467,8 +1592,6 @@ class State:
                 ALARM.stop()
                 ALARM.play(loops=9)
                 self.went_off.append(alarm.name)
-            if isinstance(alarm.alarm, OneTimeAlarm):
-                alarm.active = False
         if not self.went_off or isinstance(self.screen, WentOff):
             return
         background: Surfarray = gfx.to_surfarray(self.window)
@@ -1591,15 +1714,6 @@ class State:
                     )
 
 
-@final
-@dataclasses.dataclass(frozen=True, slots=True)
-class ReturnArg(Generic[_T_co]):
-    arg: _T_co  # type: ignore
-
-    def __call__(self, /, *_: object, **__: object) -> _T_co:
-        return self.arg
-
-
 def dialogue_selector_screen() -> Screen:
     dialogue_folder: pathlib.Path = ASSETS / "dialogues"
     info_path: pathlib.Path = ASSETS / "dialogue_info.json"
@@ -1639,7 +1753,7 @@ def clock_angle_for(value: float, /, *, total: int) -> float:
 
 
 @final
-class Clock(enum.Enum):
+class ClockScreen(enum.Enum):
     INSTANCE = enum.auto()
 
     def __call__(self, state: State, /) -> None:
@@ -1651,7 +1765,7 @@ class Clock(enum.Enum):
                 minute=minute,
                 second=second,
                 microsecond=microsecond
-            ):
+            ) as wall_time:
                 pass
         middle_x, middle_y = draw_in.pos(gfx.Align.MID, gfx.Align.MID)
         pygame.draw.circle(
@@ -1699,20 +1813,13 @@ class Clock(enum.Enum):
                 ),
                 thickness
             )
-        time_str: str
-        if state.settings.use_12_hour_time:
-            time_str = f"{(hour - 1) % 12 + 1:02}:{minute:02}:{second:02} "
-            if hour < 12:
-                time_str += "AM"
-            else:
-                time_str += "PM"
-        else:
-            time_str = f"{hour:02}:{minute:02}:{second:02}"
         gfx.blit(
             state.window,
             rich_text.render(
                 DT_MONO_32X64,
-                rich_text.rich_text(time_str),
+                rich_text.rich_text(
+                    state.settings.time_string(wall_time, Timespec.SECONDS)
+                ),
                 gfx.Align.MID
             ),
             (middle_x, middle_y),
@@ -1731,28 +1838,433 @@ NOT_IMPLEMENTED_SCREEN = ShowTopTextBarCenterText(
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
 class CreateANewAlarm(Screen):
-    OPTIONS: ClassVar = SelectScreen[None](
-        "Create a new alarm",
-        (
-            ("One that never repeats", None),
-            ("One that repeats daily or weekly", None)
-        )
-    )
+    """Screen entered upon pressing "Create a new alarm," instantly switching
+itself to `ManageAlarm` for the newly created alarm."""
     refresh_alarm_list: Callable[[State], None]
-    options: SelectScreen[None] = OPTIONS
 
     def __call__(self, state: State, /) -> None:
-        match self.options.render_and_capture_input(state):
-            case SelectScreen.MOVE_UP:
-                self = copy.replace(self, options=self.options.moved_up())
-            case SelectScreen.MOVE_DOWN:
-                self = copy.replace(self, options=self.options.moved_down())
-            case SelectScreen.MOVE_TO_PARENT:
-                state.move_to_parent_screen()
-            case SelectScreen.Selection():
-                state.move_to_child_screen(NOT_IMPLEMENTED_SCREEN)
-            case None:
+        state.settings.alarms.insert(0, AlarmInfo(
+            name="New Alarm",
+            alarm=OneTimeAlarm.at_local_time_after_now(
+                state.curr_frame_wall,
+                dt.time()
+            )
+        ))
+        state.try_save_settings()
+        state.switch_and_run_screen(
+            ManageAlarm(
+                index=0,
+                refresh_alarm_list=self.refresh_alarm_list
+            )
+        )
+
+
+@final
+class ManageAlarmPos(enum.Enum):
+    # First row
+    INCR_HOUR = enum.auto()
+    INCR_TEN_MINUTES = enum.auto()
+    INCR_MINUTE = enum.auto()
+    # Second row (not visible or accessible in 24-hour mode)
+    AM_PM = enum.auto()
+    # Third row
+    DECR_HOUR = enum.auto()
+    DECR_TEN_MINUTES = enum.auto()
+    DECR_MINUTE = enum.auto()
+    # Fourth row
+    MONDAY = enum.auto()
+    TUESDAY = enum.auto()
+    WEDNESDAY = enum.auto()
+    THURSDAY = enum.auto()
+    FRIDAY = enum.auto()
+    SATURDAY = enum.auto()
+    SUNDAY = enum.auto()
+    # Fifth row
+    CHANGE_NAME = enum.auto()
+    # Sixth row
+    ACTIVATE_DEACTIVATE = enum.auto()
+    # Seventh row
+    DELETE = enum.auto()
+
+    def up(self, _: Settings, /) -> ManageAlarmPos:
+        match self:
+            case (
+                ManageAlarmPos.INCR_HOUR
+                | ManageAlarmPos.INCR_TEN_MINUTES
+                | ManageAlarmPos.INCR_MINUTE
+                | ManageAlarmPos.AM_PM
+            ):
+                return self
+            case ManageAlarmPos.DECR_HOUR:
+                return ManageAlarmPos.INCR_HOUR
+            case ManageAlarmPos.DECR_TEN_MINUTES:
+                return ManageAlarmPos.INCR_TEN_MINUTES
+            case ManageAlarmPos.DECR_MINUTE:
+                return ManageAlarmPos.INCR_MINUTE
+            case (
+                ManageAlarmPos.MONDAY
+                | ManageAlarmPos.TUESDAY
+                | ManageAlarmPos.WEDNESDAY
+                | ManageAlarmPos.THURSDAY
+                | ManageAlarmPos.FRIDAY
+                | ManageAlarmPos.SATURDAY
+                | ManageAlarmPos.SUNDAY
+            ):
+                return ManageAlarmPos.DECR_HOUR
+            case ManageAlarmPos.CHANGE_NAME:
+                return ManageAlarmPos.MONDAY
+            case ManageAlarmPos.ACTIVATE_DEACTIVATE:
+                return ManageAlarmPos.CHANGE_NAME
+            case ManageAlarmPos.DELETE:
+                return ManageAlarmPos.ACTIVATE_DEACTIVATE
+
+    def down(self, _: Settings, /) -> ManageAlarmPos:
+        match self:
+            case ManageAlarmPos.INCR_HOUR:
+                return ManageAlarmPos.DECR_HOUR
+            case ManageAlarmPos.INCR_TEN_MINUTES:
+                return ManageAlarmPos.DECR_TEN_MINUTES
+            case ManageAlarmPos.INCR_MINUTE:
+                return ManageAlarmPos.DECR_MINUTE
+            case (
+                ManageAlarmPos.AM_PM
+                | ManageAlarmPos.DECR_HOUR
+                | ManageAlarmPos.DECR_TEN_MINUTES
+                | ManageAlarmPos.DECR_MINUTE
+            ):
+                return ManageAlarmPos.MONDAY
+            case (
+                ManageAlarmPos.MONDAY
+                | ManageAlarmPos.TUESDAY
+                | ManageAlarmPos.WEDNESDAY
+                | ManageAlarmPos.THURSDAY
+                | ManageAlarmPos.FRIDAY
+                | ManageAlarmPos.SATURDAY
+                | ManageAlarmPos.SUNDAY
+            ):
+                return ManageAlarmPos.CHANGE_NAME
+            case ManageAlarmPos.CHANGE_NAME:
+                return ManageAlarmPos.ACTIVATE_DEACTIVATE
+            case ManageAlarmPos.ACTIVATE_DEACTIVATE:
+                return ManageAlarmPos.DELETE
+            case ManageAlarmPos.DELETE:
+                return ManageAlarmPos.DELETE
+
+    def left(self, _: Settings, /) -> ManageAlarmPos:
+        match self:
+            case (
+                ManageAlarmPos.INCR_HOUR
+                | ManageAlarmPos.DECR_HOUR
+                | ManageAlarmPos.MONDAY
+                | ManageAlarmPos.CHANGE_NAME
+                | ManageAlarmPos.ACTIVATE_DEACTIVATE
+                | ManageAlarmPos.DELETE
+            ):
+                return self
+            case ManageAlarmPos.INCR_TEN_MINUTES:
+                return ManageAlarmPos.INCR_HOUR
+            case ManageAlarmPos.INCR_MINUTE:
+                return ManageAlarmPos.INCR_TEN_MINUTES
+            case ManageAlarmPos.AM_PM:
+                return ManageAlarmPos.INCR_MINUTE
+            case ManageAlarmPos.DECR_TEN_MINUTES:
+                return ManageAlarmPos.DECR_HOUR
+            case ManageAlarmPos.DECR_MINUTE:
+                return ManageAlarmPos.DECR_TEN_MINUTES
+            case ManageAlarmPos.TUESDAY:
+                return ManageAlarmPos.MONDAY
+            case ManageAlarmPos.WEDNESDAY:
+                return ManageAlarmPos.TUESDAY
+            case ManageAlarmPos.THURSDAY:
+                return ManageAlarmPos.WEDNESDAY
+            case ManageAlarmPos.FRIDAY:
+                return ManageAlarmPos.THURSDAY
+            case ManageAlarmPos.SATURDAY:
+                return ManageAlarmPos.FRIDAY
+            case ManageAlarmPos.SUNDAY:
+                return ManageAlarmPos.SATURDAY
+
+    def right(self, settings: Settings, /) -> ManageAlarmPos:
+        match self:
+            case (
+                ManageAlarmPos.SUNDAY
+                | ManageAlarmPos.CHANGE_NAME
+                | ManageAlarmPos.ACTIVATE_DEACTIVATE
+                | ManageAlarmPos.DELETE
+            ):
+                return self
+            case ManageAlarmPos.INCR_HOUR:
+                return ManageAlarmPos.INCR_TEN_MINUTES
+            case ManageAlarmPos.INCR_TEN_MINUTES:
+                return ManageAlarmPos.INCR_MINUTE
+            case ManageAlarmPos.INCR_MINUTE:
+                if settings.use_12_hour_time:
+                    return ManageAlarmPos.AM_PM
+                else:
+                    return ManageAlarmPos.INCR_MINUTE
+            case ManageAlarmPos.DECR_HOUR:
+                return ManageAlarmPos.DECR_TEN_MINUTES
+            case ManageAlarmPos.DECR_TEN_MINUTES:
+                return ManageAlarmPos.DECR_MINUTE
+            case ManageAlarmPos.DECR_MINUTE:
+                if settings.use_12_hour_time:
+                    return ManageAlarmPos.AM_PM
+                else:
+                    return ManageAlarmPos.DECR_MINUTE
+            case ManageAlarmPos.AM_PM:
+                if settings.use_12_hour_time:
+                    return ManageAlarmPos.AM_PM
+                else:
+                    return ManageAlarmPos.INCR_MINUTE
+            case ManageAlarmPos.MONDAY:
+                return ManageAlarmPos.TUESDAY
+            case ManageAlarmPos.TUESDAY:
+                return ManageAlarmPos.WEDNESDAY
+            case ManageAlarmPos.WEDNESDAY:
+                return ManageAlarmPos.THURSDAY
+            case ManageAlarmPos.THURSDAY:
+                return ManageAlarmPos.FRIDAY
+            case ManageAlarmPos.FRIDAY:
+                return ManageAlarmPos.SATURDAY
+            case ManageAlarmPos.SATURDAY:
+                return ManageAlarmPos.SUNDAY
+
+    def as_weekday(self, /) -> IsoWeekday | None:
+        match self:
+            case ManageAlarmPos.MONDAY:
+                return IsoWeekday.MONDAY
+            case ManageAlarmPos.TUESDAY:
+                return IsoWeekday.TUESDAY
+            case ManageAlarmPos.WEDNESDAY:
+                return IsoWeekday.WEDNESDAY
+            case ManageAlarmPos.THURSDAY:
+                return IsoWeekday.THURSDAY
+            case ManageAlarmPos.FRIDAY:
+                return IsoWeekday.FRIDAY
+            case ManageAlarmPos.SATURDAY:
+                return IsoWeekday.SATURDAY
+            case ManageAlarmPos.SUNDAY:
+                return IsoWeekday.SUNDAY
+            case _:
+                return None
+
+
+@final
+@dataclasses.dataclass(frozen=True, slots=True)
+class ManageAlarm(Screen):
+    """Screen for managing or deleting a particular alarm."""
+    index: int
+    refresh_alarm_list: Callable[[State], None]
+    pos: ManageAlarmPos = ManageAlarmPos.INCR_HOUR
+
+    @staticmethod
+    def desired_alarm(
+            *,
+            now: dt.datetime,
+            at: dt.time,
+            only_on: frozenset[IsoWeekday]
+    ) -> Alarm:
+        """`now` must be aware, and `at` must have `second=0` and
+`microsecond=0` and `tzinfo=None`."""
+        if not only_on:
+            return OneTimeAlarm.at_local_time_after_now(now, at)
+        if now.tzinfo is None:
+            raise ValueError
+        return WeeklyAlarm(at=at, only_on=only_on)
+
+    def __call__(self, state: State, /) -> None:
+        if (
+            not state.settings.use_12_hour_time
+            and self.pos == ManageAlarmPos.AM_PM
+        ):
+            state.switch_and_run_screen(
+                copy.replace(self, state=ManageAlarmPos.INCR_MINUTE)
+            )
+            return
+        info: AlarmInfo = state.settings.alarms[self.index]
+        draw_in: gfx.Rect = \
+            draw_top_text_bar_get_below_rect(state.window, info.name)
+        at: dt.time
+        only_on: frozenset[IsoWeekday]
+        match info.alarm:
+            case OneTimeAlarm() as one_time:
+                at = one_time.display_local_time()
+                only_on = frozenset()
+            case WeeklyAlarm(at=at, only_on=only_on):
                 pass
+        dividing_height: int = draw_in.h // 2
+        time_area: gfx.Rect = draw_in.only(top=dividing_height)
+        bottom_area: gfx.Rect = draw_in.shift_edges(top=dividing_height)
+        time_str: str = state.settings.time_string(at, Timespec.MINUTES)
+        time_line_len: int = len(time_str)
+        rich_time_str = list(
+            rich_text.rich_text(f"{" + ++":{time_line_len}}\n", gfx.GRAY127)
+            + rich_text.rich_text(time_str)
+            + rich_text.rich_text(f"\n{" - --":{time_line_len}}", gfx.GRAY127)
+        )
+        yellow_idxs: Iterable[int] = ()
+        match self.pos:
+            case ManageAlarmPos.INCR_HOUR:
+                yellow_idxs = (1, time_line_len + 1, time_line_len + 2)
+            case ManageAlarmPos.INCR_TEN_MINUTES:
+                yellow_idxs = (3, time_line_len + 4)
+            case ManageAlarmPos.INCR_MINUTE:
+                yellow_idxs = (4, time_line_len + 5)
+            case ManageAlarmPos.DECR_HOUR:
+                yellow_idxs = (
+                    time_line_len + 1,
+                    time_line_len + 2,
+                    2 * time_line_len + 3
+                )
+            case ManageAlarmPos.DECR_TEN_MINUTES:
+                yellow_idxs = (time_line_len + 4, 2 * time_line_len + 5)
+            case ManageAlarmPos.DECR_MINUTE:
+                yellow_idxs = (time_line_len + 5, 2 * time_line_len + 6)
+            case ManageAlarmPos.AM_PM:
+                yellow_idxs = (time_line_len + 7, time_line_len + 8)
+            case _:
+                pass
+        for yellow_idx in yellow_idxs:
+            rich_time_str[yellow_idx] = \
+                copy.replace(rich_time_str[yellow_idx], color=gfx.YELLOW)
+        gfx.blit(
+            state.window,
+            rich_text.render(DT_MONO_32X64, rich_time_str),
+            *time_area.pos_and_args(gfx.Align.MID, gfx.Align.MAX)
+        )
+        weekdays = list(rich_text.rich_text(
+            "Mon Tue Wed Thu Fri Sat Sun",
+            color=gfx.GRAY127
+        ))
+        for weekday in only_on:
+            for index in range(4 * weekday - 4, 4 * weekday - 1):
+                weekdays[index] = \
+                    copy.replace(weekdays[index], color=gfx.WHITE)
+        if (curr_weekday := self.pos.as_weekday()) is not None:
+            new_color: gfx.Color
+            if curr_weekday in only_on:
+                new_color = gfx.YELLOW
+            else:
+                new_color = gfx.YELLOW127
+            for index in range(4 * curr_weekday - 4, 4 * curr_weekday - 1):
+                weekdays[index] = \
+                    copy.replace(weekdays[index], color=new_color)
+        buttons_text = (
+            rich_text.rich_text("Repeats on:\n")
+            + tuple(weekdays)
+            + rich_text.button_text(
+                "\nChange Name",
+                self.pos is ManageAlarmPos.CHANGE_NAME
+            )
+            + rich_text.button_text(
+                "\nDeactivate" if info.active else "\nActivate",
+                self.pos is ManageAlarmPos.ACTIVATE_DEACTIVATE
+            )
+            + rich_text.button_text(
+                "\nDelete",
+                self.pos is ManageAlarmPos.DELETE
+            )
+        )
+        gfx.blit(
+            state.window,
+            rich_text.render(DT_SANS_32, buttons_text, gfx.Align.MID),
+            *bottom_area.pos_and_args(gfx.Align.MID, gfx.Align.MIN)
+        )
+        change: bool = False
+        match self.pos, state.input.as_key_set():  # type: ignore
+            case (
+                _,
+                (KeySet.UP | KeySet.DOWN | KeySet.LEFT | KeySet.RIGHT)
+                as direction
+            ):
+                new_pos: ManageAlarmPos
+                if direction == KeySet.UP:
+                    new_pos = self.pos.up(state.settings)
+                elif direction == KeySet.DOWN:
+                    new_pos = self.pos.down(state.settings)
+                elif direction == KeySet.LEFT:
+                    new_pos = self.pos.left(state.settings)
+                else:
+                    new_pos = self.pos.right(state.settings)
+                if new_pos is not self.pos:
+                    SQUEAK.play()
+                    state.screen = copy.replace(self, pos=new_pos)
+            case ManageAlarmPos.INCR_HOUR, KeySet.CONFIRM:
+                at = at.replace(hour=(at.hour + 1) % 24)
+                change = True
+            case ManageAlarmPos.INCR_TEN_MINUTES, KeySet.CONFIRM:
+                if at.minute >= 50:
+                    at = at.replace(minute=at.minute - 50)
+                else:
+                    at = at.replace(minute=at.minute + 10)
+                change = True
+            case ManageAlarmPos.INCR_MINUTE, KeySet.CONFIRM:
+                if at.minute % 10 == 9:
+                    at = at.replace(minute=at.minute - 9)
+                else:
+                    at = at.replace(minute=at.minute + 1)
+                change = True
+            case ManageAlarmPos.AM_PM, KeySet.CONFIRM:
+                at = at.replace(hour=(at.hour + 12) % 24)
+                change = True
+            case ManageAlarmPos.DECR_HOUR, KeySet.CONFIRM:
+                at = at.replace(hour=(at.hour - 1) % 24)
+                change = True
+            case ManageAlarmPos.DECR_TEN_MINUTES, KeySet.CONFIRM:
+                if at.minute < 10:
+                    at = at.replace(minute=at.minute + 50)
+                else:
+                    at = at.replace(minute=at.minute - 10)
+                change = True
+            case ManageAlarmPos.DECR_MINUTE, KeySet.CONFIRM:
+                if at.minute % 10 == 0:
+                    at = at.replace(minute=at.minute + 9)
+                else:
+                    at = at.replace(minute=at.minute - 1)
+                change = True
+            case (
+                ManageAlarmPos.MONDAY
+                | ManageAlarmPos.TUESDAY
+                | ManageAlarmPos.WEDNESDAY
+                | ManageAlarmPos.THURSDAY
+                | ManageAlarmPos.FRIDAY
+                | ManageAlarmPos.SATURDAY
+                | ManageAlarmPos.SUNDAY
+            ) as weekday_pos, KeySet.CONFIRM:
+                weekday: IsoWeekday | None = (  # type: ignore
+                    weekday_pos.as_weekday()
+                )
+                assert weekday is not None
+                only_on ^= frozenset((weekday,))
+                change = True
+            case ManageAlarmPos.CHANGE_NAME, KeySet.CONFIRM:
+                state.move_to_child_screen(StringEditor(
+                    top_text="Change alarm name",
+                    string=info.name,
+                    maxlen=AlarmInfo.MAX_NAME_LEN,
+                    try_change=info.try_change_name,
+                    on_exit=state.try_save_settings
+                ))
+            case ManageAlarmPos.ACTIVATE_DEACTIVATE, KeySet.CONFIRM:
+                info.active ^= True
+                change = True
+            case ManageAlarmPos.DELETE, KeySet.CONFIRM:
+                state.settings.alarms.pop(self.index)
+                state.try_save_settings()
+                self.refresh_alarm_list(state)
+                state.move_to_parent_screen()
+            case _, KeySet.CANCEL:
+                self.refresh_alarm_list(state)
+                state.move_to_parent_screen()
+            case _, None:
+                pass
+        if change:
+            info.alarm = ManageAlarm.desired_alarm(
+                now=state.curr_frame_wall,
+                at=at,
+                only_on=only_on
+            )
+            state.try_save_settings()
 
 
 @final
@@ -1773,9 +2285,9 @@ class AlarmsScreen(Screen):
             ) + tuple(
                 (
                     alarm.name if alarm.active else f"(Inactive) {alarm.name}",
-                    ReturnArg(NOT_IMPLEMENTED_SCREEN)
+                    functools.partial(ManageAlarm, index)
                 )
-                for _, alarm in enumerate(state.settings.alarms)
+                for index, alarm in enumerate(state.settings.alarms)
             )
         )
 
@@ -1850,11 +2362,10 @@ even after exiting and reentering this screen."""
                 idx = (line_size + 1) * line + string_indices[self.index]
                 rich_plus_minus_timer[idx] = copy.replace(
                     rich_plus_minus_timer[idx],
-                    color=gfx.YELLOW
+                    color=gfx.YELLOW if line == 1 else gfx.YELLOW127
                 )
-        left_area: gfx.Rect = draw_in \
-            .only(left=gfx.WIDTH // 2 + 88) \
-            .shift_edges(right=-gfx.UI_PAD)
+        left_area: gfx.Rect = \
+            draw_in.only(left=dividing_width).shift_edges(right=-gfx.UI_PAD)
         right_area: gfx.Rect = \
             draw_in.shift_edges(left=dividing_width + gfx.UI_PAD)
         gfx.blit(
@@ -1925,7 +2436,7 @@ persists even after exiting and reentering this screen."""
             draw_top_text_bar_get_below_rect(state.window, "Timer")
         dividing_height: int = draw_in.h // 2 + 16
         top_area: gfx.Rect = \
-            draw_in.only(top=dividing_height).shift_edges(bottom=-gfx.UI_PAD)
+            draw_in.only(top=dividing_height)
         gfx.blit(
             state.window,
             rich_text.render(
@@ -1938,7 +2449,7 @@ persists even after exiting and reentering this screen."""
             *top_area.pos_and_args(gfx.Align.MID, gfx.Align.MAX)
         )
         bottom_area: gfx.Rect = \
-            draw_in.shift_edges(top=dividing_height + gfx.UI_PAD)
+            draw_in.shift_edges(top=dividing_height)
         buttons_text: rich_text.RichText
         if state.stopwatch.running:
             buttons_text = (
@@ -2044,7 +2555,7 @@ MAIN_MENU = SelectScreen(
     "Main Menu",
     (
         ("Dialogues", ReturnArg(dialogue_selector_screen())),
-        ("Clock", ReturnArg(Clock.INSTANCE)),
+        ("Clock", ReturnArg(ClockScreen.INSTANCE)),
         ("Alarms", AlarmsScreen.from_state),
         ("Timer", ReturnArg(TimerScreen())),
         ("Stopwatch", ReturnArg(StopwatchScreen.START_STOP)),

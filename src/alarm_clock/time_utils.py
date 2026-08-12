@@ -222,3 +222,39 @@ functions with `timespec=...`."""
     SECONDS = "seconds"
     MILLISECONDS = "milliseconds"
     MICROSECONDS = "microseconds"
+
+
+def fixed_width_timedelta_string(td: dt.timedelta, /) -> str:
+    """Only fixed-width for positive `td` less than 100 hours. Days are not
+stored separately, they are counted as 24 hours each."""
+    sign: str = "-" if td < dt.timedelta() else ""
+    td = abs(td)
+    seconds: int = td.seconds % 60
+    minutes: int = td.seconds // 60 % 60
+    hours: int = td.days * 24 + td.seconds // 3600
+    return f"{sign}{hours:02}:{minutes:02}:{seconds:02}.{td.microseconds:06}"
+
+
+def twelve_hour_time(t: dt.time, /, timespec: Timespec = Timespec.AUTO) -> str:
+    """Creates a string similar to `t.isoformat`, but with `" AM"` or `" PM"`
+appended right before the timezone."""
+    hour: int = t.hour
+    result: str = t.isoformat(timespec)
+    tz_part: str
+    if (tz_at := result.find("+")) != -1:
+        tz_part = result[tz_at:]
+        result = result[:tz_at]
+    elif (tz_at := result.find("-")) != -1:
+        tz_part = result[tz_at:]
+        result = result[:tz_at]
+    else:
+        tz_part = ""
+    if hour == 0:
+        result = "12" + result[2:]
+    if hour > 12:
+        result = f"{hour - 12:02}{result[2:]}"
+    if hour < 12:
+        result += " AM"
+    else:
+        result += " PM"
+    return result + tz_part
