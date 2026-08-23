@@ -141,9 +141,6 @@ The current implementation strategy (subject to change) is to use an internal
     def __deepcopy__(self, memo: dict[Any, Any], /) -> Self:
         return self._from_internal_dict(copy.deepcopy(self._dict, memo))
 
-    def _get_dict(self, /) -> dict[_K, _V_co]:
-        return self._dict
-
     @overload
     def get(self, key: _K, /) -> _V_co | None:
         ...
