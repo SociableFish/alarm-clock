@@ -133,7 +133,7 @@ The current implementation strategy (subject to change) is to use an internal
 
     @override
     def __reduce__(self, /) -> tuple[Any, Any]:
-        return (type(self)._from_internal_dict, self._dict)
+        return (type(self)._from_internal_dict, (self._dict,))
 
     def __copy__(self, /) -> Self:
         return self
