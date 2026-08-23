@@ -7,10 +7,13 @@ from typing import final
 
 import pygame.constants
 
+from alarm_clock import errors
 from alarm_clock.frozendict import FrozenDict
 from alarm_clock import gfx
 from alarm_clock import rich_text
 from alarm_clock import sounds
+from alarm_clock import strict_json
+from alarm_clock.strict_json import Json
 
 
 @final
@@ -199,3 +202,37 @@ ALARM = sounds.get_sound(ASSETS / "alarm.ogg")
 INTRO = sounds.get_sound(ASSETS / "intro.ogg")
 SELECT = sounds.get_sound(ASSETS / "select.wav")
 SQUEAK = sounds.get_sound(ASSETS / "squeak.wav")
+
+
+def _get_dialogue_info(
+) -> tuple[tuple[str, tuple[tuple[str, pathlib.Path], ...]], ...]:
+    dialogue_folder: pathlib.Path = ASSETS / "dialogues"
+    info_path: pathlib.Path = ASSETS / "dialogue_info.json"
+    try:
+        info_file: Json = strict_json.load_from_filename(info_path)
+    except strict_json.JSONDecodeError:
+        errors.invalid_internal_path(info_path)
+    if not isinstance(info_file, tuple) or not info_file:
+        errors.invalid_internal_path(info_path)
+    outer_result = list[tuple[str, tuple[tuple[str, pathlib.Path], ...]]]()
+    for outer_elem in info_file:
+        inner_result = list[tuple[str, pathlib.Path]]()
+        match outer_elem:
+            case (str(outer_name), tuple(inner)):
+                pass
+            case _:
+                errors.invalid_internal_path(info_path)
+        if not inner:
+            errors.invalid_internal_path(info_path)
+        for inner_elem in inner:
+            match inner_elem:
+                case (str(inner_name), str(path)):
+                    pass
+                case _:
+                    errors.invalid_internal_path(info_path)
+            inner_result.append((inner_name, dialogue_folder / path))
+        outer_result.append((outer_name, tuple(inner_result)))
+    return tuple(outer_result)
+
+
+DIALOGUE_INFO = _get_dialogue_info()

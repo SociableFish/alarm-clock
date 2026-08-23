@@ -24,7 +24,8 @@ import pygame
 
 from alarm_clock.constants import Key, ASSETS, SETTINGS_NAME, SETTINGS, \
     UNDERTALE_LOGO, TORIEL_BODY, RIBBON, DT_MONO_16X32, DT_MONO_32X64, \
-    DT_SANS_32, NAMES_TO_FONTS, DT_SANS_64, ALARM, INTRO, SELECT, SQUEAK
+    DT_SANS_32, NAMES_TO_FONTS, DT_SANS_64, ALARM, INTRO, SELECT, SQUEAK, \
+    DIALOGUE_INFO
 from alarm_clock import errors
 from alarm_clock import files
 from alarm_clock.files import StrPath
@@ -345,8 +346,8 @@ class ReturnArg(Generic[_T_co]):
 class StringEditor(Screen):
     """Interface for creating a printable ASCII value similar to Undertale's
 "Name the fallen human." screen. Throws `IndexError` for out-of-bounds
-positions. `on_change` must return whether a string was successfully able to be
-changed, and the user cannot leave this screen until the string can
+positions. `try_change` must return whether a string was successfully able to
+be changed, and the user cannot leave this screen until the string can
 successfully be changed."""
     MODE_TO_LAYOUT: ClassVar = FrozenDict[str, tuple[tuple[str, ...], ...]]({
         "LETTER": (
@@ -979,10 +980,26 @@ class DialogueScreen(Screen):
                 pass
 
 
+def _all_dialogues() -> tuple[Callable[[State], Screen], ...]:
+    result = list[Callable[["State"], Screen]]()
+    for _, cat_info in DIALOGUE_INFO:
+        for name, path in cat_info:
+            result.append(functools.partial(DialogueScreen, name, path))
+    return tuple(result)
+
+
+ALL_DIALOGUES = _all_dialogues()
+
+
 @final
-@dataclasses.dataclass(frozen=True, slots=True)
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class WentOff(Screen):
+    from_entry: ImmutableStopwatch
     background: pygame.Surface
+
+    def run_on_leaving(self, state: State, /) -> None:
+        ALARM.stop()
+        state.went_off.clear()
 
     @override
     def __call__(self, state: State, /) -> None:
@@ -1004,9 +1021,11 @@ class WentOff(Screen):
             *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
         )
         if state.input.as_key_set() == KeySet.CANCEL:
-            ALARM.stop()
-            state.went_off.clear()
+            self.run_on_leaving(state)
             state.move_to_parent_screen()
+        if self.from_entry.elapsed >= dt.timedelta(seconds=10):
+            self.run_on_leaving(state)
+            state.screen = random.choice(ALL_DIALOGUES)(state)
 
 
 class AlarmInterface(Protocol):
@@ -1597,7 +1616,10 @@ class State:
             return
         background: Surfarray = gfx.to_surfarray(self.window)
         background >>= 2
-        self.move_to_child_screen(WentOff(gfx.from_surfarray(background)))
+        self.move_to_child_screen(WentOff(
+            from_entry=ImmutableStopwatch.started_now(GetCurrFrame(self)),
+            background=gfx.from_surfarray(background))
+        )
 
     def exit_on_esc_handler(self, /) -> None:
         if Key.ESCAPE not in self.input.held_for:
@@ -1716,33 +1738,13 @@ class State:
 
 
 def dialogue_selector_screen() -> Screen:
-    dialogue_folder: pathlib.Path = ASSETS / "dialogues"
-    info_path: pathlib.Path = ASSETS / "dialogue_info.json"
-    try:
-        info_file: Json = strict_json.load_from_filename(info_path)
-    except strict_json.JSONDecodeError:
-        errors.invalid_internal_path(info_path)
-    if not isinstance(info_file, tuple):
-        errors.invalid_internal_path(info_path)
     options = list[tuple[str, Callable[[State], Screen]]]()
-    for category in info_file:
-        match category:
-            case tuple((str(cat_name), tuple(cat_info))):
-                pass
-            case _:
-                errors.invalid_internal_path(info_path)
+    for cat_name, cat_info in DIALOGUE_INFO:
         cat_options = list[tuple[str, Callable[[State], Screen]]]()
-        for dialogue in cat_info:
-            match dialogue:
-                case tuple((str(name), str(rel_path))):
-                    pass
-                case _:
-                    errors.invalid_internal_path(info_path)
-            abs_path: pathlib.Path = dialogue_folder / rel_path
-            cat_options.append((
-                name,
-                functools.partial(DialogueScreen, name, abs_path)
-            ))
+        for name, path in cat_info:
+            cat_options.append(
+                (name, functools.partial(DialogueScreen, name, path))
+            )
         options.append(
             (cat_name, ReturnArg(SelectScreen(cat_name, tuple(cat_options))))
         )
