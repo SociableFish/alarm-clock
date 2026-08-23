@@ -1832,12 +1832,6 @@ class ClockScreen(enum.Enum):
             state.move_to_parent_screen()
 
 
-NOT_IMPLEMENTED_SCREEN = ShowTopTextBarCenterText(
-    "Not implemented",
-    rich_text.rich_text("Not implemented right now\nCome back later")
-)
-
-
 @final
 @dataclasses.dataclass(frozen=True, slots=True)
 class CreateANewAlarm(Screen):
