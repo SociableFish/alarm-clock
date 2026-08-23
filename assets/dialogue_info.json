@@ -1,14 +1,5 @@
 [
     [
-        "Important Notes",
-        [
-            [
-                "Important Notes",
-                "important_notes.json"
-            ]
-        ]
-    ],
-    [
         "(Official) Winter Party & Snow Hockey Game",
         [
             [
@@ -46,19 +37,6 @@
             [
                 "Asgore",
                 "asgore.json"
-            ]
-        ]
-    ],
-    [
-        "Pulling Flowey Out of Mount Ebott",
-        [
-            [
-                "Frisk",
-                "flowey_out_frisk.json"
-            ],
-            [
-                "Flowey",
-                "flowey_out_flowey.json"
             ]
         ]
     ]

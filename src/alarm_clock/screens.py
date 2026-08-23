@@ -867,6 +867,7 @@ def textboxes_from(info: StrPath, /) -> tuple[Textbox, ...]:
 
 @final
 class DialogueScreen(Screen):
+    """Screen displaying a list of textboxes. """
     __slots__ = (
         "_title",
         "_textboxes",
@@ -2554,7 +2555,10 @@ CREDITS_SCREEN = ShowTopTextBarCenterText(
 MAIN_MENU = SelectScreen(
     "Main Menu",
     (
-        ("Dialogues", ReturnArg(dialogue_selector_screen())),
+        (
+            "Dialogues (Unofficial ones coming soon!)",
+            ReturnArg(dialogue_selector_screen())
+        ),
         ("Clock", ReturnArg(ClockScreen.INSTANCE)),
         ("Alarms", AlarmsScreen.from_state),
         ("Timer", ReturnArg(TimerScreen())),

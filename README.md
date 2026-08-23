@@ -23,14 +23,14 @@ To prepare the repository for building:
 
 1. Navigate to the repository root.
 1. Create a `venv` virtual environment under EXACTLY Python 3.14.6.
-1. With the virtual environment activated, run `python3.14 -m pip install .`.
+1. With the virtual environment activated, run `python -m pip install .`.
 
-To build, run `python3.14 build.py` in the repository root with the virtual
+To build, run `python build.py` in the repository root with the virtual
 environment activated, creating the `dist` folder, which is renamed and
 distributed to users as the binary download.
 
 To run from source without building, navigate to `src` and run
-`python3.14 -m alarm_clock` with the virtual environment activated.
+`python -m alarm_clock` with the virtual environment activated.
 
 ## CONTRIBUTIONS
 
