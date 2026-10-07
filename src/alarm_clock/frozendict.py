@@ -6,6 +6,11 @@ from collections.abc import ItemsView, Iterable, Iterator, \
 from typing import Any, final, overload, override, Self, TypeVar
 
 
+__all__ = (
+    "FrozenDict",
+)
+
+
 _K = TypeVar("_K")
 _V_co = TypeVar("_V_co", covariant=True)
 
@@ -139,7 +144,18 @@ The current implementation strategy (subject to change) is to use an internal
         return self
 
     def __deepcopy__(self, memo: dict[Any, Any], /) -> Self:
-        return self._from_internal_dict(copy.deepcopy(self._dict, memo))
+        # Same strategy as copy.deepcopy(<tuple>)
+        copied_internal_dict = dict[_K, _V_co]()
+        use_copy: bool = False
+        for k, v in self._dict.items():
+            kc: _K = copy.deepcopy(k, memo)
+            vc: _V_co = copy.deepcopy(v, memo)
+            copied_internal_dict[kc] = vc
+            use_copy |= k is not kc or v is not vc
+        if use_copy:
+            return self._from_internal_dict(copied_internal_dict)
+        else:
+            return self
 
     @overload
     def get(self, key: _K, /) -> _V_co | None:
