@@ -130,11 +130,14 @@ surfaces and positions and how to shake them."""
     xsize: int = font.size(combined)[0]
     second = list[tuple[gfx.SurfAndPos, RichTextPos]]()
     curr_x: int = 0
-    for char, (_, _, _, _, advance) in zip(
+    for char, char_metrics in zip(
         chars,
         font.metrics(combined),
         strict=True
     ):
+        if char_metrics is None:
+            raise ValueError("Cannot parse an unrecognized character")
+        (_, _, _, _, advance) = char_metrics
         second.append((
             (
                 font.render(char.char, False, char.color),

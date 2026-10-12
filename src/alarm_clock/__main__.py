@@ -16,11 +16,12 @@ from alarm_clock import screens
 def main() -> NoReturn:
     try:
         pygame.display.init()
-        window: pygame.Surface = \
-            pygame.display.set_mode(gfx.DIMENSIONS, vsync=True)
-        pygame.display.set_icon(gfx.get_image(ASSETS / "icon.ico"))
-        pygame.display.set_caption("UNOFFICIAL Undertale Alarm Clock")
-        screens.State(window).event_loop()
+        window = pygame.Window(
+            title="UNOFFICIAL Undertale Alarm Clock",
+            size=gfx.DIMENSIONS
+        )
+        window.set_icon(gfx.get_image(ASSETS / "icon.ico"))
+        screens.State(window_object=window, window_shown=True).event_loop()
     except FileNotFoundError as exc:
         filename: Any = exc.filename
         if not isinstance(filename, str | bytes):
