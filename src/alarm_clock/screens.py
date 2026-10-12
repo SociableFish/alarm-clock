@@ -29,7 +29,6 @@ from alarm_clock.constants import Key, ASSETS, SETTINGS_NAME, SETTINGS, \
 from alarm_clock import errors
 from alarm_clock import files
 from alarm_clock.files import StrPath
-from alarm_clock.frozendict import FrozenDict
 from alarm_clock import gfx
 from alarm_clock.gfx import Surfarray
 from alarm_clock import rich_text
@@ -59,8 +58,8 @@ class KeySet(frozenset[Key], enum.Enum):
 @final
 @dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
 class Input:
-    held_for: FrozenDict[Key, ImmutableStopwatch] = FrozenDict()
-    one_of_held_for: FrozenDict[KeySet, ImmutableStopwatch] = FrozenDict()
+    held_for: frozendict[Key, ImmutableStopwatch] = frozendict()
+    one_of_held_for: frozendict[KeySet, ImmutableStopwatch] = frozendict()
 
     def key_held_for(self, key: Key, /) -> dt.timedelta:
         """Outputs `datetime.timedelta()` if it is not held."""
@@ -349,7 +348,7 @@ class StringEditor(Screen):
 positions. `try_change` must return whether a string was successfully able to
 be changed, and the user cannot leave this screen until the string can
 successfully be changed."""
-    MODE_TO_LAYOUT: ClassVar = FrozenDict[str, tuple[tuple[str, ...], ...]]({
+    MODE_TO_LAYOUT: ClassVar = frozendict[str, tuple[tuple[str, ...], ...]]({
         "LETTER": (
             tuple("BACKSPACE A B C D E F G H I J K L M".split(" ")),
             tuple("SPACE N O P Q R S T U V W X Y Z".split(" ")),
@@ -1394,7 +1393,7 @@ passed to `AlarmInfo.from_json`"""
 
     @staticmethod
     def default() -> Settings:
-        return Settings.from_json(FrozenDict())
+        return Settings.from_json(frozendict())
 
     @staticmethod
     def from_json(settings: Json, /) -> Settings:
@@ -1707,8 +1706,8 @@ class State:
                     else:
                         one_of_held_for.pop(key_set, None)
                 self._input = Input(
-                    held_for=FrozenDict(held_for),
-                    one_of_held_for=FrozenDict(one_of_held_for)
+                    held_for=frozendict(held_for),
+                    one_of_held_for=frozendict(one_of_held_for)
                 )
                 self.window.fill(gfx.BLACK)
                 self.screen(self)

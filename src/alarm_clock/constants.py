@@ -8,7 +8,6 @@ from typing import final
 import pygame.constants
 
 from alarm_clock import errors
-from alarm_clock.frozendict import FrozenDict
 from alarm_clock import gfx
 from alarm_clock import rich_text
 from alarm_clock import sounds
@@ -191,7 +190,7 @@ UT_SANS_TEXTBOX = rich_text.TextboxFont(font=UT_SANS_32, y_textoff=26)
 UT_PAPYRUS_TEXTBOX = rich_text.TextboxFont(font=UT_PAPYRUS_32, y_textoff=22)
 
 
-NAMES_TO_FONTS = FrozenDict({
+NAMES_TO_FONTS = frozendict({
     "Determination Mono": DT_MONO_TEXTBOX,
     "Undertale Sans": UT_SANS_TEXTBOX,
     "Undertale Papyrus": UT_PAPYRUS_TEXTBOX

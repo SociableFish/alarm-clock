@@ -9,12 +9,11 @@ import json
 from json import JSONDecodeError
 import operator
 import re
-from typing import cast, final, Protocol, SupportsIndex
+from typing import final, Protocol, SupportsIndex
 
 from alarm_clock import errors
 from alarm_clock import files
 from alarm_clock.files import StrPath, AbsPath
-from alarm_clock.frozendict import FrozenDict
 from alarm_clock import typed_cache
 
 
@@ -97,6 +96,8 @@ _STRICT_DECODER = json.JSONDecoder(
     parse_int=JsonNumber,
     parse_float=JsonNumber,
     parse_constant=JsonNumber,
+    object_hook=frozendict,
+    array_hook=tuple,
     strict=True
 )
 
@@ -107,7 +108,7 @@ type Json = JsonNumber | str | bool | None | JsonArray | JsonObject
 type JsonArray = tuple[Json, ...]
 
 
-type JsonObject = FrozenDict[str, Json]
+type JsonObject = frozendict[str, Json]
 
 
 type _DecodeResult = (
@@ -118,7 +119,7 @@ type _DecodeResult = (
     | list[_DecodeResult]
     | tuple[_DecodeResult, ...]
     | dict[str, _DecodeResult]
-    | FrozenDict[str, _DecodeResult]
+    | frozendict[str, _DecodeResult]
 )
 
 
@@ -135,58 +136,10 @@ type EncodeInput = (
 )
 
 
-def _to_shallow_immutable(
-        value: _DecodeResult,
-        /
-) -> Json | tuple[_DecodeResult, ...] | FrozenDict[str, _DecodeResult]:
-    if isinstance(value, list):
-        return tuple(value)
-    elif isinstance(value, dict):
-        return FrozenDict(value)
-    return value
-
-
 def loads(document: str, /) -> Json:
     """Returns an immutable value and preserves numeric representations using
 `JsonNumber`."""
-    try:
-        result: _DecodeResult = _STRICT_DECODER.decode(document)
-    except RecursionError:
-        raise JSONDecodeError(
-            msg="JSON nested too deeply for this app to parse",
-            doc=document,
-            pos=0
-        )
-    # Convert mutable objects to immutable objects
-    to_convert_stack = list[
-        list[_DecodeResult]  # Convert elements
-        | dict[str, _DecodeResult]  # Convert values
-        | tuple[list[_DecodeResult], int]  # Replace element
-        | tuple[dict[str, _DecodeResult], str]  # Replace value
-    ]()
-    if isinstance(result, list | dict):
-        to_convert_stack.append(result)
-    while to_convert_stack:
-        match to_convert_stack.pop():
-            case list(mut_arr):
-                for idx, elem in enumerate(mut_arr):
-                    if not isinstance(elem, list | dict):
-                        continue
-                    to_convert_stack.append((mut_arr, idx))
-                    to_convert_stack.append(elem)
-            case dict(mut_obj):
-                for key, val in mut_obj.items():
-                    if not isinstance(val, list | dict):
-                        continue
-                    to_convert_stack.append((mut_obj, key))
-                    to_convert_stack.append(val)
-            # Over-explicitness works around mypy bug
-            case tuple((list(arr), int(mut_elem_idx))):
-                arr[mut_elem_idx] = _to_shallow_immutable(arr[mut_elem_idx])
-            case tuple((dict(obj), str(mut_elem_key))):
-                obj[mut_elem_key] = _to_shallow_immutable(obj[mut_elem_key])
-    result = _to_shallow_immutable(result)
-    return cast(Json, result)
+    return _STRICT_DECODER.decode(document)
 
 
 @typed_cache.cache

@@ -2,7 +2,7 @@
 To prepare the repository for building:
 
 1. Navigate to the repository root.
-1. Create a `venv` virtual environment under EXACTLY Python 3.14.6.
+1. Create a `venv` virtual environment under EXACTLY Python 3.15.0.
 1. With the virtual environment activated, run `python -m pip install .`.
 
 To build, run `python build.py` in the repository root with the virtual
