@@ -1,11 +1,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import enum
+import hashlib
 import pathlib
+import os
 import sys
 from typing import final
 
 import pygame.constants
+from win32com.shell import shell
+import win32ts
 
 from alarm_clock import errors
 from alarm_clock import gfx
@@ -158,9 +162,22 @@ if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
     MEIPASS = pathlib.Path(sys._MEIPASS).resolve()  # type: ignore
 else:
     MEIPASS = pathlib.Path(__file__, "../../..").resolve()  # type: ignore
+APP_IDENTITY = \
+    f"sociablefish.alarmclock.{
+        win32ts.ProcessIdToSessionId(os.getpid())  # type: ignore
+    }.{
+        hashlib.sha256(
+            os.path.normcase(MEIPASS)
+            .encode(encoding="utf-8", errors="surrogatepass")
+        ).hexdigest()
+    }"
 ASSETS = MEIPASS / "assets"
 SETTINGS_NAME = "alarmclock_settings.json"
 SETTINGS = MEIPASS / SETTINGS_NAME
+WINDOW_TITLE = "UNOFFICIAL Undertale Alarm Clock"
+STARTUP_SHORTCUTS = pathlib.Path(
+    shell.SHGetKnownFolderPath(shell.FOLDERID_Startup)  # type: ignore
+).resolve()
 
 
 UNDERTALE_LOGO = pygame.transform.scale_by(

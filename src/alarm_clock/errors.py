@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import abc
+from collections.abc import Callable
 import sys
 from tkinter import messagebox
 from typing import NoReturn, Protocol, runtime_checkable
 
 import pygame
 
+lazy from alarm_clock.constants import WINDOW_TITLE
 from alarm_clock import files
 from alarm_clock.files import StrPath
 
@@ -28,12 +30,17 @@ class CustomErrorMessageBox(Protocol):
         raise NotImplementedError
 
 
-def showerror_exit(*, title: str, message: str) -> NoReturn:
+def showerror_exit(
+        *,
+        title: str,
+        message: str,
+        exiter: Callable[[int], NoReturn] = sys.exit,
+) -> NoReturn:
     """Closes the display and shows an error message box before calling
-`sys.exit(1)`."""
+`exiter(1)`."""
     pygame.display.quit()
-    messagebox.showerror(title=title, message=message)
-    sys.exit(1)
+    messagebox.showerror(title=f"{WINDOW_TITLE}: {title}", message=message)
+    exiter(1)
 
 
 def raise_with_title_and_message(

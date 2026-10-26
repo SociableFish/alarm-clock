@@ -6,8 +6,8 @@
 
 ## USE
 
-**The developers of this app take no responsibility if you use this as your
-actual alarm clock.**
+**The developer of this app, SociableFish, takes no responsibility if you use
+this as your actual alarm clock.**
 
 **For now, Windows is the only supported operating system.**
 
@@ -22,7 +22,18 @@ controls (arrow keys, Z, X are the only buttons in use) to navigate the app.
 This app is portable (no installation needed). You only need the `ALARMCLOCK`
 folder, which need not be called that.
 
-## IF AN ALARM GOES OFF
+### PORTABILITY CONSIDERATIONS
+
+Because of portability, by default, alarms and timers will only go off once you
+open the app (though they will continue to work once the app is closed). On the
+main menu, you can disable them to render the app's files no longer in use,
+allowing its deletion.
+
+On a per-computer basis (portable apps can be stored on shared drives accessible
+by many computers), you can enable or disable the activation of alarms from
+logon.
+
+## IF AN ALARM OR TIMER GOES OFF
 
 Press X to dismiss it. If you do not for 10 seconds, you will be redirected to
 an alarm clock dialogue at random. (Also accessible by going to "Dialogues" on

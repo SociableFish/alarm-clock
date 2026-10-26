@@ -15,22 +15,23 @@ import os
 import pathlib
 import random
 import re
-from tkinter import messagebox
+import sys
 from typing import Any, ClassVar, final, Generic, override, NoReturn, \
     Literal, Protocol, TypeVar
 
 import pygame
 
 from alarm_clock.constants import Key, ASSETS, SETTINGS_NAME, SETTINGS, \
-    UNDERTALE_LOGO, TORIEL_BODY, RIBBON, DT_MONO_16X32, DT_MONO_32X64, \
-    DT_SANS_32, NAMES_TO_FONTS, DT_SANS_64, ALARM, INTRO, SELECT, SQUEAK, \
-    DIALOGUE_INFO
+    WINDOW_TITLE, STARTUP_SHORTCUTS, UNDERTALE_LOGO, TORIEL_BODY, RIBBON, \
+    DT_MONO_16X32, DT_MONO_32X64, DT_SANS_32, NAMES_TO_FONTS, DT_SANS_64, \
+    ALARM, INTRO, SELECT, SQUEAK, DIALOGUE_INFO
 from alarm_clock import errors
 from alarm_clock import files
 from alarm_clock.files import StrPath
 from alarm_clock import gfx
 from alarm_clock.gfx import Surfarray
 from alarm_clock import rich_text
+from alarm_clock import single_instance
 from alarm_clock import sounds
 from alarm_clock import strict_json
 from alarm_clock.time_utils import TimePoint, Stopwatch, ImmutableStopwatch, \
@@ -108,7 +109,7 @@ class TitleScreen(Screen):
         divided_height: int = (gfx.HEIGHT - logo_height) // 2
         if self.from_entry.elapsed >= render_first_line_at:
             if prev_frame_elapsed < render_first_line_at:
-                state.play_if_window_shown(INTRO)
+                INTRO.play()
             top_area: gfx.Rect = gfx.SCREEN_RECT \
                 .only(top=divided_height) \
                 .shift_edges(bottom=-gfx.UI_PAD)
@@ -122,7 +123,7 @@ class TitleScreen(Screen):
             )
         if self.from_entry.elapsed >= render_second_line_at:
             if prev_frame_elapsed < render_second_line_at:
-                state.play_if_window_shown(INTRO)
+                INTRO.play()
             gfx.blit(
                 state.window,
                 UNDERTALE_LOGO,
@@ -133,7 +134,7 @@ class TitleScreen(Screen):
             .shift_edges(top=gfx.UI_PAD)
         if self.from_entry.elapsed >= render_third_line_at:
             if prev_frame_elapsed < render_third_line_at:
-                state.play_if_window_shown(INTRO)
+                INTRO.play()
             gfx.blit(
                 state.window,
                 rich_text.render(
@@ -145,7 +146,7 @@ class TitleScreen(Screen):
         bottom_area = bottom_area.shift_edges(top=64)
         if self.from_entry.elapsed >= render_fourth_line_at:
             if prev_frame_elapsed < render_fourth_line_at:
-                state.play_if_window_shown(INTRO)
+                INTRO.play()
             gfx.blit(
                 state.window,
                 rich_text.render(
@@ -155,7 +156,7 @@ class TitleScreen(Screen):
                 *bottom_area.pos_and_args(gfx.Align.MID, gfx.Align.MIN)
             )
         if state.input.as_key_set() == KeySet.CONFIRM:
-            state.play_if_window_shown(SELECT)
+            SELECT.play()
             state.screen = MAIN_MENU
 
 
@@ -274,16 +275,16 @@ Supports being used even if not the actual screen by using the
         match state.input.as_key_set():
             case KeySet.UP:
                 if self.index:
-                    state.play_if_window_shown(SQUEAK)
+                    SQUEAK.play()
                     return SelectScreen.MOVE_UP
                 return None
             case KeySet.DOWN:
                 if self.index != len(self.options) - 1:
-                    state.play_if_window_shown(SQUEAK)
+                    SQUEAK.play()
                     return SelectScreen.MOVE_DOWN
                 return None
             case KeySet.CONFIRM:
-                state.play_if_window_shown(SELECT)
+                SELECT.play()
                 return SelectScreen.Selection(
                     index=self.index,
                     value=self.options[self.index][1]
@@ -331,13 +332,49 @@ class ShowTopTextBarCenterText(Screen):
 
 
 @final
-class GoBackScreen(enum.Enum):
-    INSTANCE = enum.auto()
+@dataclasses.dataclass(frozen=True, slots=True)
+class YesNoScreen(Screen):
+    top_text: str
+    above_buttons: rich_text.RichText
+    # Buttons: Yes No
+    on_yes_button: bool
+    on_yes: Callable[[], None]
 
+    @override
     def __call__(self, state: State, /) -> None:
-        state.move_to_parent_screen()
-        assert state.screen is not self
-        state.screen(state)
+        draw_in: gfx.Rect = \
+            draw_top_text_bar_get_below_rect(state.window, self.top_text)
+        gfx.blit(
+            state.window,
+            rich_text.render(
+                DT_SANS_32,
+                tuple(self.above_buttons)
+                + rich_text.button_text("\nYes", self.on_yes_button)
+                + rich_text.rich_text(" ")
+                + rich_text.button_text("No", not self.on_yes_button),
+                gfx.Align.MID
+            ),
+            *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
+        )
+        match state.input.as_key_set():
+            case KeySet.LEFT:
+                if not self.on_yes_button:
+                    SQUEAK.play()
+                    state.screen = copy.replace(self, on_yes_button=True)
+            case KeySet.RIGHT:
+                if self.on_yes_button:
+                    SQUEAK.play()
+                    state.screen = copy.replace(self, on_yes_button=False)
+            case KeySet.CONFIRM:
+                SELECT.play()
+                if self.on_yes_button:
+                    self.on_yes()
+                else:
+                    state.move_to_parent_screen()
+            case KeySet.CANCEL:
+                state.move_to_parent_screen()
+            case KeySet() | None:
+                pass
 
 
 @final
@@ -470,33 +507,33 @@ successfully be changed."""
                         new_y = y_pos
                 try:
                     state.screen = copy.replace(self, x_pos=new_x, y_pos=new_y)
-                    state.play_if_window_shown(SQUEAK)
+                    SQUEAK.play()
                 except IndexError:
                     pass
             case StringEditor.BACKSPACE_POS, KeySet.CONFIRM:
                 if self.string:
-                    state.play_if_window_shown(SELECT)
+                    SELECT.play()
                     changed = string[:-1]
                     self.try_change(changed)
                     state.screen = copy.replace(self, string=changed)
             case StringEditor.SPACE_POS, KeySet.CONFIRM:
                 if self.maxlen is None or len(string) < self.maxlen:
-                    state.play_if_window_shown(SELECT)
+                    SELECT.play()
                     changed = string + " "
                     self.try_change(changed)
                     state.screen = copy.replace(self, string=changed)
             case StringEditor.LETTER_POS, KeySet.CONFIRM:
-                state.play_if_window_shown(SELECT)
+                SELECT.play()
                 state.screen = copy.replace(self, mode="LETTER")
             case StringEditor.NUMBER_POS, KeySet.CONFIRM:
-                state.play_if_window_shown(SELECT)
+                SELECT.play()
                 state.screen = copy.replace(self, mode="NUMBER")
             case StringEditor.SYMBOL_POS, KeySet.CONFIRM:
-                state.play_if_window_shown(SELECT)
+                SELECT.play()
                 state.screen = copy.replace(self, mode="SYMBOL")
             case _, KeySet.CONFIRM:
                 if self.maxlen is None or len(string) < self.maxlen:
-                    state.play_if_window_shown(SELECT)
+                    SELECT.play()
                     changed = string + layout[y_pos][x_pos]
                     self.try_change(changed)
                     state.screen = copy.replace(self, string=changed)
@@ -969,7 +1006,7 @@ class DialogueScreen(Screen):
             .pos_and_args(gfx.Align.MID, gfx.Align.MAX)
         )
         if index_changed and (voice := textbox.voice):
-            state.play_if_window_shown(random.choice(voice))
+            random.choice(voice).play()
         if exit_progress >= 1:
             state.move_to_parent_screen()
         match state.input.as_key_set():
@@ -1459,6 +1496,13 @@ class FlashMode(enum.IntEnum):
 
 
 @final
+class MessageboxType(enum.StrEnum):
+    INFO = "info"
+    WARN = "warn"
+    ERROR = "error"
+
+
+@final
 class State:
     __slots__ = (
         "_settings",
@@ -1500,10 +1544,7 @@ class State:
     ) -> None:
         if window_object.size != gfx.DIMENSIONS:
             raise ValueError("Invalid window")
-        if window_shown:
-            window_object.show()
-        else:
-            window_object.hide()
+        window_object.hide()
         now: TimePoint = TimePoint.now()
         now_local_time: dt.datetime = dt.datetime.now().astimezone()
         try:
@@ -1515,12 +1556,13 @@ class State:
             self._settings = Settings.default()
             self._from_invalid_settings = False
         except ValueError, OSError:
-            messagebox.showerror(
-                title="Invalid settings file",
+            pygame.display.message_box(
+                title=f"{WINDOW_TITLE}: Invalid settings file",
                 message=(
                     f"{SETTINGS!s} is not valid or is a folder, assuming "
                     "default app configuration"
-                )
+                ),
+                message_type="warn"
             )
             self._settings = Settings.default()
             self._from_invalid_settings = True
@@ -1536,6 +1578,10 @@ class State:
         self._stopwatch = Stopwatch(GetCurrFrame(self))
         self._timer = Timer(GetCurrFrame(self))
         self._went_off = []
+        if window_shown:
+            window_object.show()
+        else:
+            window_object.hide()
 
     @property
     def settings(self, /) -> Settings:
@@ -1553,18 +1599,18 @@ class State:
     def window_shown(self, /) -> bool:
         return self._window_shown
 
-    @window_shown.setter
-    def window_shown(self, to: bool, /) -> None:
-        if self._window_shown == to:
+    def show_window(self, /) -> None:
+        self._window_object.show()
+        self._window_object.focus()
+        if not self._window_shown:
+            self._screens = [TitleScreen(Stopwatch(GetCurrFrame(self)))]
+        self._window_shown = True
+
+    def hide_window(self, /) -> None:
+        if not self._window_shown:
             return
-        elif to:
-            self._window_object.show()
-            self._window_shown = True
-            if isinstance(self.screen, TitleScreen):
-                self.screen = MAIN_MENU
-        else:
-            self._window_object.hide()
-            self._window_shown = False
+        self._window_object.hide()
+        self._window_shown = False
 
     @property
     def window(self, /) -> pygame.Surface:
@@ -1626,22 +1672,30 @@ class State:
         except pygame.error:
             pass
 
-    def play_if_window_shown(
+    def hidden_window_message_box(
             self,
-            sound: pygame.Sound,
             /,
             *,
-            loops: int = 0,
-            maxtime: dt.timedelta = dt.timedelta(),
-            fade_ms: dt.timedelta = dt.timedelta(),
-    ) -> pygame.Channel | None:
-        if not self.window_shown:
-            return None
-        return sound.play(
-            loops=loops,
-            maxtime=maxtime // dt.timedelta(milliseconds=1),
-            fade_ms=fade_ms // dt.timedelta(milliseconds=1),
+            title: str,
+            message: str,
+            message_type: MessageboxType,
+            buttons: Iterable[str] = ("OK",),
+            return_button: int = 0,
+            escape_button: int | None = None,
+    ) -> int:
+        show_once_done: bool = self.window_shown
+        self._window_object.hide()
+        result: int = pygame.display.message_box(
+            title=title,
+            message=message,
+            message_type=message_type.value,
+            buttons=tuple(buttons),
+            return_button=return_button,
+            escape_button=escape_button,
         )
+        if show_once_done:
+            self._window_object.show()
+        return result
 
     def switch_and_run_screen(self, screen: Screen, /) -> None:
         self.screen = screen
@@ -1669,15 +1723,13 @@ class State:
                 self.went_off.append(alarm.name)
         if not self.went_off or isinstance(self.screen, WentOff):
             return
-        self.window_shown = True
+        self.show_window()
+        self._screens = [MAIN_MENU]
         ALARM.stop()
         ALARM.play(loops=9)
         self.flash_window(FlashMode.BRIEFLY)
         background: Surfarray = gfx.to_surfarray(self.window)
-        if isinstance(self.screen, TitleScreen):
-            background[:] = 0
-        else:
-            background >>= 2
+        background >>= 2
         self.move_to_child_screen(WentOff(
             from_entry=ImmutableStopwatch.started_now(GetCurrFrame(self)),
             background=gfx.from_surfarray(background))
@@ -1737,21 +1789,24 @@ class State:
         except OSError:
             pass
 
-    def stop_alarms(self, /) -> None:
-        ALARM.stop()
-        self.went_off.clear()
-
-    def soft_exit(self, /) -> None:
-        """Leaves the app still capable of listening to alarms and counting
-down the timer."""
-        if not self.from_invalid_settings or messagebox.askyesno(
-            title="Overwriting invalid settings file",
-            message=(
-                "Do you want to overwrite the invalid configuration file "
-                f"at {SETTINGS!s}?"
-            ),
-            icon=messagebox.WARNING
-        ):
+    def ui_try_save_settings(self, /) -> None:
+        self.hide_window()
+        try_save: bool
+        if not self.from_invalid_settings:
+            try_save = True
+        elif not self._window_shown:
+            try_save = False
+        else:
+            try_save = pygame.display.message_box(
+                title="Overwriting invalid settings file",
+                message=(
+                    "Do you want to overwrite the invalid configuration file "
+                    f"at {SETTINGS!s}?"
+                ),
+                message_type="warn",
+                buttons=("Yes", "No")
+            ) == 0
+        if try_save:
             try:
                 self.save_settings()
             except OSError:
@@ -1759,10 +1814,17 @@ down the timer."""
                     title="Failed to write settings file",
                     message="Failed to write settings file"
                 )
+
+    def stop_alarms(self, /) -> None:
+        ALARM.stop()
+        self.went_off.clear()
+
+    def soft_exit(self, /) -> None:
+        """Leaves the app still capable of listening to alarms and counting
+down the timer."""
+        self.ui_try_save_settings()
         if isinstance(self.screen, WentOff):
             self.stop_alarms()
-        self._screens = [TitleScreen(Stopwatch(GetCurrFrame(self)))]
-        self.window_shown = False
 
     def event_loop(self, /) -> NoReturn:
         self._prev_frame = TimePoint.now()
@@ -1789,6 +1851,8 @@ down the timer."""
                             continue
                         key = Key(event.key)
                         del held_for[key]
+                    elif event.type == single_instance.SHOW_INSTANCE_EVENT:
+                        self.show_window()
                 for key_set in KeySet:
                     if key_set & held_for.keys():
                         if key_set not in one_of_held_for:
@@ -1800,16 +1864,20 @@ down the timer."""
                     one_of_held_for=frozendict(one_of_held_for)
                 )
                 self.window.fill(gfx.BLACK)
-                self.screen(self)
+                if self._window_shown:
+                    self.screen(self)
+                    self.exit_on_esc_handler()
                 self.went_off_handler()
-                self.exit_on_esc_handler()
-                self._window_object.flip()
+                if self._window_shown:
+                    self._window_object.flip()
                 self._prev_frame = self.curr_frame
                 self._prev_frame_wall = self.curr_frame_wall
                 self._curr_frame = TimePoint.now()
                 self._curr_frame_wall = dt.datetime.now().astimezone()
         finally:
-            self.soft_exit()
+            self.ui_try_save_settings()
+            if isinstance(self.screen, WentOff):
+                self.stop_alarms()
 
 
 def dialogue_selector_screen() -> Screen:
@@ -2250,16 +2318,16 @@ class ManageAlarm(Screen):
                 as direction
             ):
                 new_pos: ManageAlarmPos
-                if direction == KeySet.UP:
+                if direction is KeySet.UP:
                     new_pos = self.pos.up(state.settings)
-                elif direction == KeySet.DOWN:
+                elif direction is KeySet.DOWN:
                     new_pos = self.pos.down(state.settings)
-                elif direction == KeySet.LEFT:
+                elif direction is KeySet.LEFT:
                     new_pos = self.pos.left(state.settings)
                 else:
                     new_pos = self.pos.right(state.settings)
                 if new_pos is not self.pos:
-                    state.play_if_window_shown(SQUEAK)
+                    SQUEAK.play()
                     state.screen = copy.replace(self, pos=new_pos)
             case ManageAlarmPos.INCR_HOUR, KeySet.CONFIRM:
                 at = at.replace(hour=(at.hour + 1) % 24)
@@ -2466,7 +2534,7 @@ even after exiting and reentering this screen."""
         )
         match state.input.as_key_set():
             case KeySet.UP if self.index != TimerScreen.MAX_INDEX:
-                state.play_if_window_shown(SQUEAK)
+                SQUEAK.play()
                 to_add: dt.timedelta = place_values[self.index]
                 if (
                     raw_timer[string_indices[self.index]]
@@ -2475,19 +2543,19 @@ even after exiting and reentering this screen."""
                     to_add *= -max_digits[self.index]
                 state.timer.remaining = nonnegative_remaining + to_add
             case KeySet.DOWN if self.index != TimerScreen.MAX_INDEX:
-                state.play_if_window_shown(SQUEAK)
+                SQUEAK.play()
                 to_sub: dt.timedelta = place_values[self.index]
                 if raw_timer[string_indices[self.index]] == "0":
                     to_sub *= -max_digits[self.index]
                 state.timer.remaining = nonnegative_remaining - to_sub
             case KeySet.LEFT if self.index != 0:
-                state.play_if_window_shown(SQUEAK)
+                SQUEAK.play()
                 state.screen = copy.replace(self, index=self.index - 1)
             case KeySet.RIGHT if self.index != TimerScreen.MAX_INDEX:
-                state.play_if_window_shown(SQUEAK)
+                SQUEAK.play()
                 state.screen = copy.replace(self, index=self.index + 1)
             case KeySet.CONFIRM if self.index == TimerScreen.MAX_INDEX:
-                state.play_if_window_shown(SELECT)
+                SELECT.play()
                 state.timer.running ^= True
             case KeySet.CANCEL:
                 state.move_to_parent_screen()
@@ -2527,10 +2595,10 @@ persists even after exiting and reentering this screen."""
             buttons_text = (
                 rich_text.button_text(
                     "Stop",
-                    self == StopwatchScreen.START_STOP
+                    self is StopwatchScreen.START_STOP
                 )
                 + rich_text.rich_text("  ")
-                + rich_text.button_text("Reset", self == StopwatchScreen.RESET)
+                + rich_text.button_text("Reset", self is StopwatchScreen.RESET)
             )
         else:
             buttons_text = (
@@ -2539,7 +2607,7 @@ persists even after exiting and reentering this screen."""
                     self == StopwatchScreen.START_STOP
                 )
                 + rich_text.rich_text(" ")
-                + rich_text.button_text("Reset", self == StopwatchScreen.RESET)
+                + rich_text.button_text("Reset", self is StopwatchScreen.RESET)
             )
         gfx.blit(
             state.window,
@@ -2548,51 +2616,158 @@ persists even after exiting and reentering this screen."""
         )
         match self, state.input.as_key_set():
             case StopwatchScreen.RESET, KeySet.LEFT:
-                state.play_if_window_shown(SQUEAK)
+                SQUEAK.play()
                 state.screen = StopwatchScreen.START_STOP
             case StopwatchScreen.START_STOP, KeySet.RIGHT:
-                state.play_if_window_shown(SQUEAK)
+                SQUEAK.play()
                 state.screen = StopwatchScreen.RESET
             case _, KeySet.CANCEL:
                 state.move_to_parent_screen()
             case StopwatchScreen.START_STOP, KeySet.CONFIRM:
-                state.play_if_window_shown(SELECT)
+                SELECT.play()
                 state.stopwatch.running ^= True
             case StopwatchScreen.RESET, KeySet.CONFIRM:
-                state.play_if_window_shown(SELECT)
+                SELECT.play()
                 state.stopwatch.elapsed = dt.timedelta()
             case _:
                 pass
 
 
 @final
-class SettingsScreen(enum.Enum):
+class SettingsScreenPos(enum.Enum):
     # Buttons arranged like that vertically
-    USE_12_HOUR_TIME = enum.auto()
+    TOGGLE_12_24_HOUR_TIME = enum.auto()
+    TOGGLE_ALARM_LOGON_ACTIVATION = enum.auto()
+
+    def up(self, /) -> SettingsScreenPos:
+        match self:
+            case SettingsScreenPos.TOGGLE_12_24_HOUR_TIME:
+                return SettingsScreenPos.TOGGLE_12_24_HOUR_TIME
+            case SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION:
+                return SettingsScreenPos.TOGGLE_12_24_HOUR_TIME
+
+    def down(self, /) -> SettingsScreenPos:
+        match self:
+            case SettingsScreenPos.TOGGLE_12_24_HOUR_TIME:
+                return SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION
+            case SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION:
+                return SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION
+
+
+@final
+@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
+class SettingsScreen(Screen):
+    pos: SettingsScreenPos
+    # This app never emits symlinks, only real shortcut files
+    app_startup_shortcuts: tuple[pathlib.Path, ...]
+
+    @staticmethod
+    def get_app_startup_shortcuts() -> tuple[pathlib.Path, ...]:
+        app_startup_shortcuts = list[pathlib.Path]()
+        try:
+            for shortcut in STARTUP_SHORTCUTS.iterdir():
+                if shortcut.suffix != ".lnk":
+                    continue
+                if not shortcut.is_file(follow_symlinks=False):
+                    continue
+                if (
+                    files.read_shortcut(shortcut).resolve()
+                    != pathlib.Path(sys.executable).resolve()
+                ):
+                    continue
+                app_startup_shortcuts.append(shortcut)
+        except OSError:
+            app_startup_shortcuts.clear()
+        return tuple(app_startup_shortcuts)
+
+    @staticmethod
+    def from_state(_: State, /) -> SettingsScreen:
+        return SettingsScreen(
+            pos=SettingsScreenPos.TOGGLE_12_24_HOUR_TIME,
+            app_startup_shortcuts=SettingsScreen.get_app_startup_shortcuts()
+        )
 
     def __call__(self, state: State, /) -> None:
         draw_in: gfx.Rect = \
             draw_top_text_bar_get_below_rect(state.window, "Settings")
+        text = (
+            rich_text.button_text(
+                "Use 24 hour time"
+                if state.settings.use_12_hour_time
+                else "Use 12 hour time",
+                self.pos is SettingsScreenPos.TOGGLE_12_24_HOUR_TIME
+            )
+            + rich_text.rich_text("\n")
+            + rich_text.button_text(
+                "Disable alarm activation at logon"
+                if self.app_startup_shortcuts
+                else "Enable alarm activation at logon",
+                self.pos is SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION
+            )
+        )
         gfx.blit(
             state.window,
-            rich_text.render(
-                DT_SANS_32,
-                rich_text.button_text(
-                    "Use 24 hour time"
-                    if state.settings.use_12_hour_time
-                    else "Use 12 hour time",
-                    self == SettingsScreen.USE_12_HOUR_TIME
-                ),
-                gfx.Align.MID
-            ),
+            rich_text.render(DT_SANS_32, text, gfx.Align.MID),
             *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
         )
         try_saving: bool = False
-        match self, state.input.as_key_set():
-            case SettingsScreen.USE_12_HOUR_TIME, KeySet.CONFIRM:
-                state.play_if_window_shown(SELECT)
+        match self.pos, state.input.as_key_set():
+            case _, (KeySet.UP | KeySet.DOWN as direction):
+                new_pos: SettingsScreenPos
+                if direction is KeySet.UP:
+                    new_pos = self.pos.up()
+                else:
+                    new_pos = self.pos.down()
+                if new_pos is not self.pos:
+                    SQUEAK.play()
+                    state.screen = copy.replace(self, pos=new_pos)
+            case SettingsScreenPos.TOGGLE_12_24_HOUR_TIME, KeySet.CONFIRM:
+                SELECT.play()
                 state.settings.use_12_hour_time ^= True
                 try_saving = True
+            case (
+                SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION,
+                KeySet.CONFIRM
+            ):
+                SELECT.play()
+                if self.app_startup_shortcuts:
+                    try:
+                        for shortcut in self.app_startup_shortcuts:
+                            os.remove(STARTUP_SHORTCUTS / shortcut)
+                    except OSError:
+                        state.hidden_window_message_box(
+                            title=f"{WINDOW_TITLE}: Operation failed",
+                            message=(
+                                "Failed to disable alarm activation at logon"
+                            ),
+                            message_type=MessageboxType.ERROR
+                        )
+                else:
+                    try:
+                        new_shortcut_name: str = "ALARMCLOCK.lnk"
+                        while (STARTUP_SHORTCUTS / new_shortcut_name) in \
+                                self.app_startup_shortcuts:
+                            # 256-bit guarantee of uniqueness
+                            new_shortcut_name = os.urandom(32).hex() + ".lnk"
+                        files.create_shortcut(
+                            shortcut=STARTUP_SHORTCUTS / new_shortcut_name,
+                            target=sys.executable,
+                            args=("--hide-window",),
+                        )
+                    except OSError:
+                        state.hidden_window_message_box(
+                            title=f"{WINDOW_TITLE}: Operation failed",
+                            message=(
+                                "Failed to enable alarm activation at logon"
+                            ),
+                            message_type=MessageboxType.ERROR
+                        )
+                state.screen = copy.replace(
+                    self,
+                    app_startup_shortcuts=(
+                        SettingsScreen.get_app_startup_shortcuts()
+                    )
+                )
             case _, KeySet.CANCEL:
                 state.move_to_parent_screen()
                 try_saving = True
@@ -2625,6 +2800,19 @@ CREDITS_SCREEN = ShowTopTextBarCenterText(
 )
 
 
+DISABLE_APP = YesNoScreen(
+    "Disable app until reopening",
+    rich_text.rich_text(
+        "Alarms will not go off until the app is reopened.\n"
+        "The timer will reset.\n"
+        "Only use to delete the app from the system once it\n"
+        "is closed."
+    ),
+    False,
+    sys.exit
+)
+
+
 MAIN_MENU = SelectScreen(
     "Main Menu",
     (
@@ -2636,7 +2824,8 @@ MAIN_MENU = SelectScreen(
         ("Alarms", AlarmsScreen.from_state),
         ("Timer", ReturnArg(TimerScreen())),
         ("Stopwatch", ReturnArg(StopwatchScreen.START_STOP)),
-        ("Settings", ReturnArg(SettingsScreen.USE_12_HOUR_TIME)),
-        ("Credits", ReturnArg(CREDITS_SCREEN))
+        ("Settings", SettingsScreen.from_state),
+        ("Credits", ReturnArg(CREDITS_SCREEN)),
+        ("Disable app until reopening", ReturnArg(DISABLE_APP)),
     )
 )

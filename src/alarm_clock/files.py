@@ -9,11 +9,78 @@ import threading
 import types
 from typing import Any, final, Literal, NewType, override, Self
 
+import pythoncom
+import win32com.client
+
 
 type StrPath = str | os.PathLike[str]
 
 
 AbsPath = NewType("AbsPath", pathlib.Path)
+
+
+def _convert_com_error(exc: pythoncom.com_error, /) -> OSError:
+    FACILITY_WIN32 = 7
+    hresult: int = exc.args[0] & 0xFFFFFFFF
+    strerror: str = exc.args[1]
+    facility: int = (hresult >> 16) & 0x1FFF
+    if facility == FACILITY_WIN32:
+        return OSError(0, strerror, None, hresult & 0xFFFF)
+    return OSError(0, strerror)
+
+
+def _windows_escape_args(args: Iterable[str], /) -> str:
+    """Behaves like the undocumented function `subprocess.list2cmdline`."""
+    result = list[str]()
+    for arg in args:
+        if result:
+            result.append(" ")
+        needquote: bool = " " in arg or "\t" in arg or not arg
+        if needquote:
+            result.append('"')
+        backslashes: int = 0
+        for char in arg:
+            if char == "\\":
+                backslashes += 1
+            elif char == '"':
+                result.extend("\\" for _ in range(2 * backslashes))
+                backslashes = 0
+                result.append('\\"')
+            else:
+                result.extend("\\" for _ in range(backslashes))
+                backslashes = 0
+                result.append(char)
+        if needquote:
+            result.extend("\\" for _ in range(2 * backslashes))
+            result.append('"')
+        else:
+            result.extend("\\" for _ in range(backslashes))
+    return "".join(result)
+
+
+def create_shortcut(
+        *,
+        shortcut: StrPath,
+        target: StrPath,
+        args: Iterable[str],
+) -> None:
+    try:
+        shell = win32com.client.Dispatch("WScript.Shell")
+        shortcut = shell.CreateShortcut(str(pathlib.Path(shortcut)))
+        shortcut.TargetPath = str(pathlib.Path(target))  # type: ignore
+        shortcut.Arguments = _windows_escape_args(args)  # type: ignore
+        shortcut.Save()  # type: ignore
+    except pythoncom.com_error as e:
+        raise _convert_com_error(e) from e
+
+
+def read_shortcut(shortcut: StrPath, /) -> pathlib.Path:
+    try:
+        shell = win32com.client.Dispatch("WScript.Shell")
+        shortcut = shell.CreateShortcut(str(pathlib.Path(shortcut)))
+        return pathlib.Path(shortcut.TargetPath)  # type: ignore
+    except pythoncom.com_error as e:
+        raise _convert_com_error(e) from e
 
 
 def absolute(path: StrPath, /) -> AbsPath:

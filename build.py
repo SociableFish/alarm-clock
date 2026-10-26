@@ -2,15 +2,15 @@
 To prepare the repository for building:
 
 1. Navigate to the repository root.
-1. Create a `venv` virtual environment under EXACTLY Python 3.15.0.
-1. With the virtual environment activated, run `python -m pip install .`.
+2. Create a `venv` virtual environment under EXACTLY Python 3.15.0.
+3. With the virtual environment activated, run `python -m pip install -e .`.
 
 To build, run `python build.py` in the repository root with the virtual
 environment activated, creating the `dist` folder, which is renamed and
 distributed to users as the binary download.
 
-To run from source without building, navigate to `src` and run
-`python -m alarm_clock` with the virtual environment activated.
+To run from source without building, run `python -m alarm_clock` with the
+virtual environment activated.
 """
 
 import pathlib
