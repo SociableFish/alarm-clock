@@ -1908,6 +1908,13 @@ down the timer."""
                 one_of_held_for = dict(self.input.one_of_held_for)
                 for event in self.events:
                     if event.type == pygame.QUIT:
+                        # Don't do this the first time we boot, or else AVs
+                        # will flag it as establishing persistence (see comment
+                        # in CreateANewAlarm.__call__); the app is only
+                        # re-enabled if it was disabled and re-enabled by
+                        # opening (but without creating a new alarm)
+                        if self._settings.alarms:
+                            self.enable_app()
                         self.soft_exit()
                     elif event.type == pygame.KEYDOWN:
                         if event.key not in Key:
@@ -1943,9 +1950,7 @@ down the timer."""
                 self._curr_frame = TimePoint.now()
                 self._curr_frame_wall = dt.datetime.now().astimezone()
         finally:
-            self.ui_try_save_settings()
-            if isinstance(self.screen, WentOff):
-                self.stop_alarms()
+            self.soft_exit()
 
 
 def dialogue_selector_screen() -> Screen:
@@ -2060,9 +2065,9 @@ itself to `ManageAlarm` for the newly created alarm."""
         ))
         state.try_save_settings()
         # Enabling the app establishes persistence; if we do this when the app
-        # starts, AVs will flag it; a disabled app has full functionality
-        # except for alarms, so we delay enabling the app until we need to in
-        # order to prevent AV false flags
+        # starts for the first time, AVs will flag it; a disabled app has full
+        # functionality except for alarms, so we delay enabling the app until
+        # we need to in order to prevent AV false flags
         state.enable_app()
         state.switch_and_run_screen(
             ManageAlarm(
