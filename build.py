@@ -9,8 +9,7 @@ To build, run `python build.py` in the repository root with the virtual
 environment activated, creating the `dist` folder, which is renamed and
 distributed to users as the binary download.
 
-To run from source without building, run `python -m alarm_clock` with the
-virtual environment activated.
+Do not run from source without building.
 """
 
 import pathlib

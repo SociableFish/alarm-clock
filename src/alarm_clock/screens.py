@@ -338,7 +338,7 @@ class YesNoScreen(Screen):
     above_buttons: rich_text.RichText
     # Buttons: Yes No
     on_yes_button: bool
-    on_yes: Callable[[], None]
+    on_yes: Callable[[State], None]
 
     @override
     def __call__(self, state: State, /) -> None:
@@ -368,7 +368,7 @@ class YesNoScreen(Screen):
             case KeySet.CONFIRM:
                 SELECT.play()
                 if self.on_yes_button:
-                    self.on_yes()
+                    self.on_yes(state)
                 else:
                     state.move_to_parent_screen()
             case KeySet.CANCEL:
@@ -1454,7 +1454,7 @@ passed to `AlarmInfo.from_json`"""
             alarms.append(AlarmInfo.from_json(alarm))
         return Settings(
             use_12_hour_time=use_12_hour_time,
-            alarms=alarms
+            alarms=alarms,
         )
 
     def to_json(self, /) -> EncodeInput:
@@ -1500,6 +1500,37 @@ class MessageboxType(enum.StrEnum):
     INFO = "info"
     WARN = "warn"
     ERROR = "error"
+
+
+def file_identity(path: StrPath, /) -> tuple[int, int] | None:
+    """Returns a `(st_dev, st_ino)` pair from `os.stat`, or `None` for
+nonexistent files. This tuple has meaning on both Unix and Windows with respect
+to `==`."""
+    try:
+        stat_result = os.stat(path, follow_symlinks=False)
+    # From inspecting the implementation of Path.exists
+    except OSError, ValueError:
+        return None
+    return (stat_result.st_dev, stat_result.st_ino)
+
+
+def get_app_startup_shortcuts() -> tuple[pathlib.Path, ...]:
+    app_startup_shortcuts = list[pathlib.Path]()
+    try:
+        for shortcut in STARTUP_SHORTCUTS.iterdir():
+            if shortcut.suffix != ".lnk":
+                continue
+            if not shortcut.is_file(follow_symlinks=False):
+                continue
+            if (
+                file_identity(files.read_shortcut(shortcut))
+                != file_identity(pathlib.Path(sys.executable))
+            ):
+                continue
+            app_startup_shortcuts.append(shortcut)
+    except OSError:
+        return ()
+    return tuple(app_startup_shortcuts)
 
 
 @final
@@ -1710,6 +1741,43 @@ class State:
     def move_to_parent_screen(self, /) -> None:
         if len(self._screens) > 1:
             self._screens.pop()
+
+    def enable_app(self, /) -> None:
+        if get_app_startup_shortcuts():
+            return
+        try:
+            new_shortcut_name: str = "ALARMCLOCK.lnk"
+            while (STARTUP_SHORTCUTS / new_shortcut_name).exists(
+                follow_symlinks=False
+            ):
+                # 128-bit guarantee of uniqueness
+                new_shortcut_name = \
+                    "ALARMCLOCK-" + os.urandom(16).hex() + ".lnk"
+            files.create_shortcut(
+                shortcut=STARTUP_SHORTCUTS / new_shortcut_name,
+                target=sys.executable,
+                args=("--hide-window",),
+            )
+        except OSError:
+            self.hidden_window_message_box(
+                title=f"{WINDOW_TITLE}: Operation failed",
+                message="Failed to enable alarm activation at logon",
+                message_type=MessageboxType.ERROR
+            )
+
+    def disable_app(self, /) -> None:
+        try:
+            for shortcut in get_app_startup_shortcuts():
+                os.remove(shortcut)
+        except OSError:
+            self.hidden_window_message_box(
+                title=f"{WINDOW_TITLE}: Operation failed",
+                message=(
+                    "Failed to disable alarm activation at logon"
+                ),
+                message_type=MessageboxType.ERROR
+            )
+        sys.exit()
 
     def went_off_handler(self, /) -> None:
         if self.timer.running and self.timer.remaining <= dt.timedelta():
@@ -1991,6 +2059,11 @@ itself to `ManageAlarm` for the newly created alarm."""
             )
         ))
         state.try_save_settings()
+        # Enabling the app establishes persistence; if we do this when the app
+        # starts, AVs will flag it; a disabled app has full functionality
+        # except for alarms, so we delay enabling the app until we need to in
+        # order to prevent AV false flags
+        state.enable_app()
         state.switch_and_run_screen(
             ManageAlarm(
                 index=0,
@@ -2634,58 +2707,19 @@ persists even after exiting and reentering this screen."""
 
 
 @final
-class SettingsScreenPos(enum.Enum):
+class SettingsScreen(enum.Enum):
     # Buttons arranged like that vertically
     TOGGLE_12_24_HOUR_TIME = enum.auto()
-    TOGGLE_ALARM_LOGON_ACTIVATION = enum.auto()
 
-    def up(self, /) -> SettingsScreenPos:
+    def up(self, /) -> SettingsScreen:
         match self:
-            case SettingsScreenPos.TOGGLE_12_24_HOUR_TIME:
-                return SettingsScreenPos.TOGGLE_12_24_HOUR_TIME
-            case SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION:
-                return SettingsScreenPos.TOGGLE_12_24_HOUR_TIME
+            case SettingsScreen.TOGGLE_12_24_HOUR_TIME:
+                return SettingsScreen.TOGGLE_12_24_HOUR_TIME
 
-    def down(self, /) -> SettingsScreenPos:
+    def down(self, /) -> SettingsScreen:
         match self:
-            case SettingsScreenPos.TOGGLE_12_24_HOUR_TIME:
-                return SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION
-            case SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION:
-                return SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION
-
-
-@final
-@dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
-class SettingsScreen(Screen):
-    pos: SettingsScreenPos
-    # This app never emits symlinks, only real shortcut files
-    app_startup_shortcuts: tuple[pathlib.Path, ...]
-
-    @staticmethod
-    def get_app_startup_shortcuts() -> tuple[pathlib.Path, ...]:
-        app_startup_shortcuts = list[pathlib.Path]()
-        try:
-            for shortcut in STARTUP_SHORTCUTS.iterdir():
-                if shortcut.suffix != ".lnk":
-                    continue
-                if not shortcut.is_file(follow_symlinks=False):
-                    continue
-                if (
-                    files.read_shortcut(shortcut).resolve()
-                    != pathlib.Path(sys.executable).resolve()
-                ):
-                    continue
-                app_startup_shortcuts.append(shortcut)
-        except OSError:
-            app_startup_shortcuts.clear()
-        return tuple(app_startup_shortcuts)
-
-    @staticmethod
-    def from_state(_: State, /) -> SettingsScreen:
-        return SettingsScreen(
-            pos=SettingsScreenPos.TOGGLE_12_24_HOUR_TIME,
-            app_startup_shortcuts=SettingsScreen.get_app_startup_shortcuts()
-        )
+            case SettingsScreen.TOGGLE_12_24_HOUR_TIME:
+                return SettingsScreen.TOGGLE_12_24_HOUR_TIME
 
     def __call__(self, state: State, /) -> None:
         draw_in: gfx.Rect = \
@@ -2695,14 +2729,7 @@ class SettingsScreen(Screen):
                 "Use 24 hour time"
                 if state.settings.use_12_hour_time
                 else "Use 12 hour time",
-                self.pos is SettingsScreenPos.TOGGLE_12_24_HOUR_TIME
-            )
-            + rich_text.rich_text("\n")
-            + rich_text.button_text(
-                "Disable alarm activation at logon"
-                if self.app_startup_shortcuts
-                else "Enable alarm activation at logon",
-                self.pos is SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION
+                self is SettingsScreen.TOGGLE_12_24_HOUR_TIME
             )
         )
         gfx.blit(
@@ -2710,69 +2737,25 @@ class SettingsScreen(Screen):
             rich_text.render(DT_SANS_32, text, gfx.Align.MID),
             *draw_in.pos_and_args(gfx.Align.MID, gfx.Align.MID)
         )
-        try_saving: bool = False
-        match self.pos, state.input.as_key_set():
+        try_saving: bool = True
+        match self, state.input.as_key_set():
             case _, (KeySet.UP | KeySet.DOWN as direction):
-                new_pos: SettingsScreenPos
+                new_pos: SettingsScreen
                 if direction is KeySet.UP:
-                    new_pos = self.pos.up()
+                    new_pos = self.up()
                 else:
-                    new_pos = self.pos.down()
-                if new_pos is not self.pos:
+                    new_pos = self.down()
+                if new_pos is not self:
                     SQUEAK.play()
-                    state.screen = copy.replace(self, pos=new_pos)
-            case SettingsScreenPos.TOGGLE_12_24_HOUR_TIME, KeySet.CONFIRM:
+                    state.screen = new_pos
+                try_saving = False
+            case SettingsScreen.TOGGLE_12_24_HOUR_TIME, KeySet.CONFIRM:
                 SELECT.play()
                 state.settings.use_12_hour_time ^= True
-                try_saving = True
-            case (
-                SettingsScreenPos.TOGGLE_ALARM_LOGON_ACTIVATION,
-                KeySet.CONFIRM
-            ):
-                SELECT.play()
-                if self.app_startup_shortcuts:
-                    try:
-                        for shortcut in self.app_startup_shortcuts:
-                            os.remove(STARTUP_SHORTCUTS / shortcut)
-                    except OSError:
-                        state.hidden_window_message_box(
-                            title=f"{WINDOW_TITLE}: Operation failed",
-                            message=(
-                                "Failed to disable alarm activation at logon"
-                            ),
-                            message_type=MessageboxType.ERROR
-                        )
-                else:
-                    try:
-                        new_shortcut_name: str = "ALARMCLOCK.lnk"
-                        while (STARTUP_SHORTCUTS / new_shortcut_name) in \
-                                self.app_startup_shortcuts:
-                            # 256-bit guarantee of uniqueness
-                            new_shortcut_name = os.urandom(32).hex() + ".lnk"
-                        files.create_shortcut(
-                            shortcut=STARTUP_SHORTCUTS / new_shortcut_name,
-                            target=sys.executable,
-                            args=("--hide-window",),
-                        )
-                    except OSError:
-                        state.hidden_window_message_box(
-                            title=f"{WINDOW_TITLE}: Operation failed",
-                            message=(
-                                "Failed to enable alarm activation at logon"
-                            ),
-                            message_type=MessageboxType.ERROR
-                        )
-                state.screen = copy.replace(
-                    self,
-                    app_startup_shortcuts=(
-                        SettingsScreen.get_app_startup_shortcuts()
-                    )
-                )
             case _, KeySet.CANCEL:
                 state.move_to_parent_screen()
-                try_saving = True
             case _:
-                pass
+                try_saving = False
         if try_saving:
             state.try_save_settings()
 
@@ -2803,13 +2786,11 @@ CREDITS_SCREEN = ShowTopTextBarCenterText(
 DISABLE_APP = YesNoScreen(
     "Disable app until reopening",
     rich_text.rich_text(
-        "Alarms will not go off until the app is reopened.\n"
-        "The timer will reset.\n"
         "Only use to delete the app from the system once it\n"
         "is closed."
     ),
     False,
-    sys.exit
+    State.disable_app
 )
 
 
@@ -2824,7 +2805,7 @@ MAIN_MENU = SelectScreen(
         ("Alarms", AlarmsScreen.from_state),
         ("Timer", ReturnArg(TimerScreen())),
         ("Stopwatch", ReturnArg(StopwatchScreen.START_STOP)),
-        ("Settings", SettingsScreen.from_state),
+        ("Settings", ReturnArg(SettingsScreen.TOGGLE_12_24_HOUR_TIME)),
         ("Credits", ReturnArg(CREDITS_SCREEN)),
         ("Disable app until reopening", ReturnArg(DISABLE_APP)),
     )
